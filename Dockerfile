@@ -1,31 +1,50 @@
-FROM node:20.13.1  as dependencies
+# Giai đoạn 1: Cài đặt dependencies
+FROM node:20.13.1 as dependencies
 
 WORKDIR /nextjs-app
 
+# Sao chép file package.json và package-lock.json
 COPY package.json package-lock.json ./
 
-RUN npm i install -f
+# Cài đặt dependencies
+RUN npm install --force
 
+# Giai đoạn 2: Build ứng dụng
 FROM node:20.13.1 as builder
 
 WORKDIR /nextjs-app
 
+# Sao chép toàn bộ mã nguồn
 COPY . .
 
+# Sao chép node_modules từ giai đoạn dependencies
 COPY --from=dependencies /nextjs-app/node_modules ./node_modules
 
-RUN npm run build:prod
+# Truyền biến môi trường vào build
+ARG NEXT_PUBLIC_SESSION_PASSWORD_KEY
+ENV NEXT_PUBLIC_SESSION_PASSWORD_KEY=${NEXT_PUBLIC_SESSION_PASSWORD_KEY}
 
-# FROM node:14.17.6-alpine as runner
-# WORKDIR /nextjs-app
-# ENV NODE_ENV production
-# If you are using a custom next.config.js file, uncomment this line.
-# COPY --from=builder /nextjs-app/next.config.js ./
-# COPY --from=builder /nextjs-app/public ./public
-# COPY --from=builder /nextjs-app/.next ./.next
-# COPY --from=builder /nextjs-app/node_modules ./node_modules
-# COPY --from=builder /nextjs-app/package.json ./package.json
-# COPY --from=builder /nextjs-app/pages ./pages
+# Build ứng dụng
+RUN echo "Building with NEXT_PUBLIC_SESSION_PASSWORD_KEY=${NEXT_PUBLIC_SESSION_PASSWORD_KEY}" \
+    && npm run build
 
+# Giai đoạn 3: Tạo môi trường chạy ứng dụng
+FROM node:20.13.1-alpine as runner
+
+WORKDIR /nextjs-app
+
+# Thiết lập môi trường production
+ENV NODE_ENV production
+
+# Sao chép các file cần thiết từ giai đoạn build
+COPY --from=builder /nextjs-app/next.config.js ./
+COPY --from=builder /nextjs-app/public ./public
+COPY --from=builder /nextjs-app/.next ./.next
+COPY --from=builder /nextjs-app/node_modules ./node_modules
+COPY --from=builder /nextjs-app/package.json ./package.json
+
+# Mở cổng 3000
 EXPOSE 3000
-CMD ["yarn", "start"]
+
+# Chạy ứng dụng
+CMD ["npm", "start"]
