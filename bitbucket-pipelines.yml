@@ -8,7 +8,7 @@ options:
 pipelines:
   default:
     - step:
-        size: 4x
+        size: 2x
         script:
           - echo "I use atlassian-ip-ranges"
 
