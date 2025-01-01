@@ -12,7 +12,9 @@ const DatePickerComponent = <TDate extends unknown>(props: Props<TDate>) => {
   const { value, helperText, error, onChange = () => {} } = props;
 
   return (
-    <LocalizationProvider dateAdapter={AdapterDateFns}>
+    <LocalizationProvider dateAdapter={AdapterDateFns} localeText={{
+      
+    }}>
       <DatePicker
         onChange={onChange}
         value={value}

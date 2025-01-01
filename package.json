@@ -12,8 +12,7 @@
     "lint": "next lint",
     "build:dev": "NODE_ENV=development next build",
     "build:staging": "NODE_ENV=staging next build",
-    "build:prod": "NODE_ENV=production next build",
-    "deploy:prod": "yarn build:prod && pm2 startOrRestart ecosystem.config.js --env prod"
+    "build:prod": "set NODE_ENV=production && next build"
   },
   "dependencies": {
     "@emotion/react": "^11.10.6",

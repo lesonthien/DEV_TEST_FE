@@ -8,6 +8,7 @@ import { PADDING, SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 import { validation } from './validation';
 import { useRefreshData } from 'src/context/dataContext/hooksContext';
+import DateField from 'src/components/material/form/DateField';
 
 export type FilterProductRequest = {
   name: string;
@@ -45,6 +46,8 @@ function FilterProduct() {
               label={t('common:amount')}
               placeholder={t('common:amount')}
             />
+
+            <DateField name='date' />
           </Box>
         </FormProvider>
       </Box>
