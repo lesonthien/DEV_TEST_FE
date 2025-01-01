@@ -1,7 +1,17 @@
 image: docker:20.10
 
+options:
+  runtime:
+    cloud:
+      atlassian-ip-ranges: true
+
 pipelines:
   default:
+   - step:
+        size: 4x
+        script:
+          - echo "I use atlassian-ip-ranges"
+
     - step:
         name: Build and Push Docker Image
         services:
