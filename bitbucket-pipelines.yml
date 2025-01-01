@@ -22,9 +22,7 @@ pipelines:
 
           # Build Docker image
           - echo "Building Docker image..."
-          - docker build \
-            --build-arg NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY \
-            -t tuyenlt1008/travel:nextjs-deploy-images .
+          - docker build --build-arg NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY \ -t tuyenlt1008/travel:nextjs-deploy-images .
 
           # Đăng nhập vào Docker Hub
           - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
