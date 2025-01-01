@@ -9,7 +9,7 @@ pipelines:
         script:
           # Build Docker image
           - echo "Building Docker image..."
-          - docker build -t tuyenlt1008travel:nextjs-deploy-images .
+          - docker build -t tuyenlt1008/travel:nextjs-deploy-images .
 
           # Đăng nhập vào Docker Hub
           - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
