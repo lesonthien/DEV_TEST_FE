@@ -1,5 +1,6 @@
-import { Box, colors } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { Box } from '@mui/material';
+import { GridRow } from '@mui/x-data-grid';
+import { useEffect } from 'react';
 import Table from 'src/components/material/Table';
 import { SPACING } from 'src/constants/grid';
 import { useData } from 'src/context/dataContext/hooksContext';
@@ -7,11 +8,10 @@ import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, useLoading, usePage } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import useListProduct from 'src/services/product/getListProduct';
-import { FilterProduct } from './components/FilterProduct';
-import useColumns from './columns';
-import { useAPISelectedProductContext } from '../../selectedProductContext/provider';
-import { GridRow } from '@mui/x-data-grid';
 import { useSelectedProduct } from '../../selectedProductContext/hooksContext';
+import { useAPISelectedProductContext } from '../../selectedProductContext/provider';
+import useColumns from './columns';
+import { FilterProduct } from './components/FilterProduct';
 
 const ProductTableContent = () => {
   const limit = useLimit();
@@ -64,21 +64,15 @@ const ProductTable = () => {
   useEffect(() => {
     if (data) {
       onUpdateData({ rows: data, total });
-      onSetFunctionRefreshData(others.refetch);
       onUpdateLoading(false);
     }
 
     onUpdateLoading(isFetching);
-  }, [
-    data,
-    total,
-    others.refetch,
-    others,
-    onUpdateLoading,
-    isFetching,
-    onUpdateData,
-    onSetFunctionRefreshData,
-  ]);
+  }, [data, total, others.refetch, others, onUpdateLoading, isFetching, onUpdateData]);
+
+  useEffect(() => {
+    onSetFunctionRefreshData(others.refetch);
+  }, [onSetFunctionRefreshData, others.refetch]);
 
   return <ProductTableContent />;
 };
