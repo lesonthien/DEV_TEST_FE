@@ -1,7 +1,6 @@
-import { Box, Button } from '@mui/material';
+import { Box } from '@mui/material';
 import { useEffect } from 'react';
 import { SPACING } from 'src/constants/grid';
-import { DataContextProvider } from 'src/context/dataContext/provider';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import TableData from './components/TableData/TableData';
 
@@ -17,10 +16,7 @@ const Table = (props: Props) => {
   );
 };
 
-const TableAgencyContainer = (props: Props) => {
-  const total = 0;
-  const data: any[] = [{ id: 1, order: 'create' }];
-  const refetch = () => {};
+const TableContainer = (props: Props) => {
   const isFetching = false;
   const { onUpdateLoading } = useAPIFilterContext();
 
@@ -31,4 +27,4 @@ const TableAgencyContainer = (props: Props) => {
   return <Table {...props} />;
 };
 
-export default TableAgencyContainer;
+export default TableContainer;

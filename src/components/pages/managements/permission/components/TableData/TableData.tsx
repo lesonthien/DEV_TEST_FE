@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Box,
   Paper,
@@ -15,7 +15,6 @@ import {
 import { UserRole } from 'src/types/user';
 import PermissionsCheckbox from './components/PermissionsCheckbox';
 
-// Sample data
 const modules = ['Dashboard', 'Users', 'Products', 'Orders', 'Reports', 'Settings', 'Sell'];
 const permissions = ['All', 'View', 'Create', 'Edit', 'Delete'];
 

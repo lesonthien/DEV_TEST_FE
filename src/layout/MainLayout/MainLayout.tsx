@@ -79,7 +79,7 @@ function ResponsiveDrawer(props: Props) {
         {
           icon: <Icon name='account' />,
           route: Routes.PERMISSION_MANAGEMENT,
-          title: t('menu.permission'),
+          title: t('menu.permissions'),
           module: ModulesName.PERMISSION_MANAGEMENT,
         },
       ],

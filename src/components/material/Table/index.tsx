@@ -10,14 +10,15 @@ export default function DataTable(
     return (
       <Box sx={{ height: props.height, ...props.sxBox }} component={Paper}>
         <DataGrid
+          paginationMode='client'
+          {...props}
           components={{
             LoadingOverlay: LinearProgress,
             Header(props) {
               return <Box>{props.children}</Box>;
             },
+            ...props.components,
           }}
-          paginationMode='client'
-          {...props}
         />
       </Box>
     );
@@ -31,16 +32,18 @@ export default function DataTable(
         </Box>
       )}
       <DataGrid
+        paginationMode='client'
+        disableSelectionOnClick
+        checkboxSelection
+        autoHeight
+        {...props}
         components={{
           LoadingOverlay: LinearProgress,
           Header(props) {
             return <Box bgcolor='red'>{props.children}</Box>;
           },
+          ...props.components,
         }}
-        paginationMode='client'
-        disableSelectionOnClick
-        checkboxSelection
-        {...props}
       />
     </Box>
   );

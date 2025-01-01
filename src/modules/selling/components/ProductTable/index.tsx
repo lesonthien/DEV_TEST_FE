@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, colors } from '@mui/material';
 import { useEffect, useState } from 'react';
 import Table from 'src/components/material/Table';
 import { SPACING } from 'src/constants/grid';
@@ -10,7 +10,7 @@ import useListProduct from 'src/services/product/getListProduct';
 import { FilterProduct } from './components/FilterProduct';
 import useColumns from './columns';
 import { useAPISelectedProductContext } from '../../selectedProductContext/provider';
-import { GridSelectionModel } from '@mui/x-data-grid';
+import { GridRow } from '@mui/x-data-grid';
 import { useSelectedProduct } from '../../selectedProductContext/hooksContext';
 
 const ProductTableContent = () => {
@@ -28,13 +28,12 @@ const ProductTableContent = () => {
       <FilterProduct />
       <Table
         selectionModel={selectedProducts.map((product) => product.id)}
-        sxBox={{ height: 'calc(100vh - 260px)' }}
         columns={columns}
         rows={data}
         loading={loading}
         onPageChange={(page) => onUpdatePage(page)}
         rowCount={total}
-        density='compact'
+        density='standard'
         pageSize={limit}
         page={page - 1}
         checkboxSelection={false}
@@ -46,6 +45,11 @@ const ProductTableContent = () => {
         disableColumnMenu
         onRowClick={(row) => {
           onSelectedProduct({ ...row.row, quantity: 1 });
+        }}
+        components={{
+          Row(props) {
+            return <GridRow {...props} />;
+          },
         }}
       />
     </Box>

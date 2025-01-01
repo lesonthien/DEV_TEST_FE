@@ -1,7 +1,7 @@
 export const Routes = {
   SIGN_IN: '/sign-in',
   FORGOT_PASSWORD: '/forgot-password',
-  PERMISSION_MANAGEMENT: '/permission-management',
+  PERMISSION_MANAGEMENT: '/managements/permissions',
   PROFILE: '/profile',
 
   HOME: '/',

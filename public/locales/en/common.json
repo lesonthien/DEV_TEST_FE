@@ -51,7 +51,7 @@
     "stock": "Stock",
     "import_stock": "Import Stock",
     "export_stock": "Export Stock",
-    "permission": "Permission"
+    "permissions": "Permissions"
   },
   "reset": "Reset",
   "sub_total": "Sub total",

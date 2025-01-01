@@ -3,9 +3,7 @@ import useTranslation from 'next-translate/useTranslation';
 import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
-import PermissionManagement from 'src/components/pages/permissionManagement';
-import { Routes } from 'src/constants/route';
-import { FilterContextProvider } from 'src/context/filterContext/provider';
+import PermissionManagement from 'src/components/pages/managements/permission';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import MainLayout from 'src/layout/MainLayout/MainLayout';
 
@@ -14,7 +12,7 @@ const Page = () => {
   const { onSetBreadcrum } = useLayoutAPI();
 
   useEffect(() => {
-    onSetBreadcrum([{ label: 'Permission Management', link: Routes.HOME }]);
+    onSetBreadcrum([{ label: 'Permission Management' }]);
   }, [onSetBreadcrum]);
 
   return (
