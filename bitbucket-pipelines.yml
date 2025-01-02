@@ -6,26 +6,25 @@ options:
       atlassian-ip-ranges: true
 
 pipelines:
-  default:
-    - step:
-        size: 2x
-        name: Build and Push Docker Image
-        services:
-          - docker
-        script:
-          # Display the environment variable for debugging
-          - echo "NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY"
+  branches:
+    main:
+      - step:
+          size: 2x
+          name: Build and Push Docker Image
+          services:
+            - docker
+          script:
+            # Display the environment variable for debugging
+            - echo "NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY"
 
-          # Build Docker image with the build argument
-          - docker build \
-            --build-arg NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY \
-            -t tuyenlt1008/travel:nextjs-deploy-images .
+            # Build Docker image with the build argument
+            - docker build --build-arg NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY -t tuyenlt1008/travel:nextjs-deploy-images .
 
-          # Log in to Docker Hub
-          - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+            # Log in to Docker Hub
+            - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
 
-          # Push Docker image to Docker Hub
-          - docker push tuyenlt1008/travel:nextjs-deploy-images
+            # Push Docker image to Docker Hub
+            - docker push tuyenlt1008/travel:nextjs-deploy-images
 
 definitions:
   services:
