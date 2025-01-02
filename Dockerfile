@@ -4,10 +4,10 @@ FROM node:20.13.1 as dependencies
 WORKDIR /nextjs-app
 
 # Sao chép file package.json và package-lock.json
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json ./ 
 
-# Cài đặt dependencies
-RUN npm install --force
+# Cài đặt dependencies với --legacy-peer-deps để tránh xung đột (nếu cần)
+RUN npm install --force --legacy-peer-deps
 
 # Giai đoạn 2: Build ứng dụng
 FROM node:20.13.1 as builder
@@ -15,10 +15,10 @@ FROM node:20.13.1 as builder
 WORKDIR /nextjs-app
 
 # Sao chép toàn bộ mã nguồn
-COPY . .
+COPY . . 
 
 # Sao chép node_modules từ giai đoạn dependencies
-COPY --from=dependencies /nextjs-app/node_modules ./node_modules
+COPY --from=dependencies /nextjs-app/node_modules ./node_modules 
 
 # Truyền biến môi trường vào build
 ARG NEXT_PUBLIC_SESSION_PASSWORD_KEY
@@ -39,14 +39,14 @@ WORKDIR /nextjs-app
 ENV NODE_ENV production
 
 # Sao chép các file cần thiết từ giai đoạn build
-COPY --from=builder /nextjs-app/next.config.js ./
-COPY --from=builder /nextjs-app/public ./public
-COPY --from=builder /nextjs-app/.next ./.next
-COPY --from=builder /nextjs-app/node_modules ./node_modules
-COPY --from=builder /nextjs-app/package.json ./package.json
+COPY --from=builder /nextjs-app/next.config.js ./ 
+COPY --from=builder /nextjs-app/public ./public 
+COPY --from=builder /nextjs-app/.next ./.next 
+COPY --from=builder /nextjs-app/node_modules ./node_modules 
+COPY --from=builder /nextjs-app/package.json ./package.json 
 
 # Mở cổng 3000
 EXPOSE 3000
 
-# Chạy ứng dụng
-CMD ["npm", "start"]
+# Hiển thị biến DB_NAME khi container bắt đầu chạy
+CMD echo "Running with DB_NAME=${DB_NAME}" && npm start
