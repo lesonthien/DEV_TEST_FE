@@ -28,6 +28,7 @@ ENV DB_NAME=${DB_NAME}
 
 # Build ứng dụng
 RUN echo "Building with NEXT_PUBLIC_SESSION_PASSWORD_KEY=${NEXT_PUBLIC_SESSION_PASSWORD_KEY}" \
+    && echo "DB_NAME=${DB_NAME}" \
     && npm run build
 
 # Giai đoạn 3: Tạo môi trường chạy ứng dụng
