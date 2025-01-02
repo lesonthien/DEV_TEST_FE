@@ -14,16 +14,20 @@ pipelines:
           services:
             - docker
           script:
-            # Display the environment variable for debugging
+            # Hiển thị các biến môi trường để kiểm tra
             - echo "NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY"
+            - echo "DB_NAME=$DB_NAME"
 
-            # Build Docker image with the build argument
-            - docker build --build-arg NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY -t tuyenlt1008/travel:nextjs-deploy-images .
+            # Build Docker image với các build arguments
+            - docker build \
+              --build-arg NEXT_PUBLIC_SESSION_PASSWORD_KEY=$NEXT_PUBLIC_SESSION_PASSWORD_KEY \
+              --build-arg DB_NAME=$DB_NAME \
+              -t tuyenlt1008/travel:nextjs-deploy-images .
 
-            # Log in to Docker Hub
+            # Đăng nhập vào Docker Hub
             - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
 
-            # Push Docker image to Docker Hub
+            # Đẩy Docker image lên Docker Hub
             - docker push tuyenlt1008/travel:nextjs-deploy-images
 
 definitions:
