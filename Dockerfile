@@ -22,7 +22,9 @@ COPY --from=dependencies /nextjs-app/node_modules ./node_modules
 
 # Truyền biến môi trường vào build
 ARG NEXT_PUBLIC_SESSION_PASSWORD_KEY
+ARG DB_NAME
 ENV NEXT_PUBLIC_SESSION_PASSWORD_KEY=${NEXT_PUBLIC_SESSION_PASSWORD_KEY}
+ENV DB_NAME=${DB_NAME}
 
 # Build ứng dụng
 RUN echo "Building with NEXT_PUBLIC_SESSION_PASSWORD_KEY=${NEXT_PUBLIC_SESSION_PASSWORD_KEY}" \
