@@ -156,21 +156,20 @@ function ResponsiveDrawer(props: Props) {
 
   return (
     <Box sx={{ display: 'flex' }}>
-      <CssBaseline />
       <Box
         position='fixed'
         sx={{
           left: 0,
-          width: { sm: `calc(100% - ${drawerWidth + 48}px)` },
+          width: { sm: `calc(100% - ${drawerWidth + 32}px)` },
           transition: 'width 0.3s ease-in-out, margin-left 0.3s ease-in-out',
           transform: 'translate3d(0, 0, 0)',
-          ml: { sm: `${drawerWidth + 24}px` },
+          ml: { sm: `${drawerWidth + 16}px` },
           background: '#eaeff1',
           zIndex: 1000,
         }}
       >
         <Box
-          mt={3}
+          mt={2}
           sx={{
             backgroundColor: (theme) => theme.palette.common.white,
           }}
@@ -203,14 +202,14 @@ function ResponsiveDrawer(props: Props) {
         component='main'
         sx={{
           flexGrow: 1,
-          p: 3,
+          px: 2,
           width: { sm: `calc(100% - ${drawerWidth}px)` },
           background: '#eaeff1',
           minHeight: '100vh',
         }}
       >
         <Toolbar />
-        <Box mt={6}>{children}</Box>
+        <Box mt={8}>{children}</Box>
       </Box>
     </Box>
   );

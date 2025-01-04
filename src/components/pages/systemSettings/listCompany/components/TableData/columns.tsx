@@ -19,7 +19,16 @@ const useColumns = () => {
       width: 70,
       disableColumnMenu: true,
     },
-
+    {
+      field: 'user.phone',
+      headerAlign: 'center',
+      align: 'center',
+      headerName: t('Company No'),
+      minWidth: 150,
+      renderCell: ({ row }) => {
+        return <Typography>{row.user.phone}</Typography>;
+      },
+    },
     {
       field: 'user.fullname',
       headerName: t('Company Name'),
@@ -27,58 +36,12 @@ const useColumns = () => {
     },
 
     {
-      field: 'user.phone',
-      headerName: t('common:phone_number'),
-      minWidth: 150,
-      renderCell: ({ row }) => {
-        return <Typography>{row.user.phone}</Typography>;
-      },
-    },
-    {
       field: 'user.email',
-      headerName: t('common:email'),
+      headerName: t('Phone Number'),
       renderCell: ({ row }) => {
         return <Typography>{row.user.email}</Typography>;
       },
       minWidth: 300,
-    },
-    {
-      field: 'level',
-      headerName: t('common:level'),
-      renderCell: ({ row }) => {
-        return <Typography>{t('common:level_agency', { level: row.level })}</Typography>;
-      },
-      width: 150,
-    },
-    {
-      field: 'statistic.revenue',
-      headerName: t('common:revenue'),
-      renderCell: ({ row }) => {
-        return <Typography color='success.main'>{formatMoney(row.statistic.revenue)}</Typography>;
-      },
-      width: 120,
-    },
-    {
-      field: 'statistic.discount',
-      headerName: t('common:discount'),
-      renderCell: ({ row }) => {
-        return <Typography color='error'>{formatMoney(row.statistic.discount)}</Typography>;
-      },
-      width: 120,
-    },
-    {
-      field: 'debtLimit',
-      headerName: t('common:debt_limit'),
-      renderCell: ({ row }) => {
-        if (row?.debtLimit?.amount) {
-          return (
-            <Typography color='success.main'>{formatMoney(row?.debtLimit?.amount)}</Typography>
-          );
-        }
-
-        return <Typography color='success.main'>0</Typography>;
-      },
-      width: 120,
     },
   ];
 
