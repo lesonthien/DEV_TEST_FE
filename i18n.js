@@ -1,6 +1,6 @@
 module.exports = {
-  locales: ['vn', 'en', 'es'],
-  defaultLocale: 'vn',
+  locales: ['vn', 'en'],
+  defaultLocale: 'en',
   pages: {
     '*': ['common'],
     '/sign-in': ['sign-in'],

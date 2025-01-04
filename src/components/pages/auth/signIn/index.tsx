@@ -16,12 +16,13 @@ import { validation } from './validation';
 export default function SignIn() {
   const router = useRouter();
   const { mutation, loading } = useSignIn();
+  const { t } = useTranslation('sign-in');
 
   const resolver = useYupValidationResolver(validation);
   const methods = useForm<SignFormRequest>({
     resolver,
   });
-  const { t } = useTranslation('sign-in');
+
   const handleSubmit = useCallback(
     (values: SignFormRequest) => {
       mutation(values).then(() => {
@@ -60,7 +61,7 @@ export default function SignIn() {
       </Box>
 
       <Box component={Paper} py={10} px={10}>
-        <Typography textAlign='center'>Welcome to the Esim Forfun management page</Typography>
+        <Typography textAlign='center'>Welcome to the Travel Management</Typography>
         <Box mt={2} component='form'>
           <FormProvider {...methods}>
             <FormTextField

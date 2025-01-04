@@ -1,6 +1,6 @@
 export const LANGUAGE_EN = 'en';
 export const LANGUAGE_VN = 'vn';
-export const DEFAULT_LANGUAGE = 'vn';
+export const DEFAULT_LANGUAGE = 'en';
 
 export const DATE_FIELD_FORMAT = 'yyyy-MM-dd';
 export const DATE_FORMAT = 'dd/MM/yyyy HH:mm aa';

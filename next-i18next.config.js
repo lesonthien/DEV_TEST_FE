@@ -1,6 +1,6 @@
 module.exports = {
   i18n: {
-    defaultLocale: 'vn',
+    defaultLocale: 'en',
     locales: ['vn', 'en', 'es'],
   },
 };

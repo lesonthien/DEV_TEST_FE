@@ -11,17 +11,7 @@ export type RequestSignIn = {
 
 export type ResponseSignIn = {
   data: {
-    access_expires: number;
     access_token: string;
-    profile: {
-      username: string;
-      email: string;
-      first_name: string;
-      last_name: string;
-      birthday: string;
-      id: number;
-    };
-    refresh_expires: number;
     refresh_token: string;
   };
 };
@@ -41,7 +31,7 @@ const useSignIn = () => {
 
       return signIn(request)
         .then((response) => {
-          enqueueSnackbar(t('messages.agencies_sign_in_success'), {
+          enqueueSnackbar(t('messages.sign_in_success'), {
             variant: 'success',
           });
           return response;

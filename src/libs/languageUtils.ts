@@ -1,6 +1,7 @@
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
+import { DEFAULT_LANGUAGE } from 'src/constants/constants';
 
 export const setLocale = (locale: string) => {
   Cookies.set('locale', locale, { expires: 365 });
@@ -12,7 +13,7 @@ export const getLocale = () => {
     return locale;
   }
 
-  return 'vn';
+  return DEFAULT_LANGUAGE;
 };
 
 export const useSetLocale = () => {

@@ -80,8 +80,6 @@ export const PermissionContextProvider: React.FC<{
     ...initialState,
   });
 
-  console.log({ ADMIN_PERMISSION });
-
   const actionContext: API = useMemo(() => {
     const onUpdatePermission = (payload: Permission) => {
       dispatch({ type: ActionsTypes.ON_UPDATE_PERMISSION, payload });

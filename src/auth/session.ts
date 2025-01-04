@@ -2,6 +2,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 import { Session, withIronSession } from 'next-iron-session';
 import { COOKIE_TOKEN_KEY, COOKIE_TOKEN_NAME } from './cookie';
 import { Routes } from 'src/constants/route';
+import { DEFAULT_LANGUAGE } from 'src/constants/constants';
 
 export type NextIronRequest = NextApiRequest & {
   session: Session;
@@ -19,10 +20,11 @@ const expirationTime = new Date(time);
 
 export const withSession = (handler: NextIronHandler) =>
   withIronSession(handler, {
-    password: process.env.NEXT_PUBLIC_SESSION_PASSWORD_KEY || '',
+    password: process.env.NEXT_PUBLIC_SESSION_PASSWORD_KEY || 'PASS_TEST_PRODUCTION_KEY_SESSION',
     cookieName: COOKIE_TOKEN_NAME,
     cookieOptions: {
-      secure: process.env.NODE_ENV === 'production',
+      // secure: process.env.NODE_ENV === 'production',
+      secure: false,
       expires: expirationTime,
     },
   });
@@ -50,7 +52,7 @@ export const serverSideUnAuthentication = (handler: NextIronHandler) => {
     if (access_token) {
       return {
         redirect: {
-          destination: '/' + request?.locale || 'vn',
+          destination: '/' + request?.locale || DEFAULT_LANGUAGE,
         },
       };
     }
