@@ -36,7 +36,11 @@ export enum ModulesName {
   DASHBOARD = 'dashboard',
 
   //SYSTEM_SETTING_MODULE
+  SYSTEM = 'system',
   PERMISSION_MANAGEMENT = 'system.permission_management',
+  COMPANY_LIST = 'system.company_list',
+  SCREEN = 'system.screen',
+  LOGS = 'system.logs',
 }
 
 export enum ActionEnum {

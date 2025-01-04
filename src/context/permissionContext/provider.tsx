@@ -5,49 +5,14 @@ import { ActionEnum, ActionForModules, ModulesName, Permission, UserRole } from 
 
 export const SELLER_PERMISSION = {
   role: UserRole.SELLER,
-  permissions: [
-    { module: ModulesName.ORDER, actions: ActionForModules.ORDER },
-    { module: ModulesName.PRODUCT, actions: [ActionEnum.CREATE] },
-    { module: ModulesName.SELL, actions: [ActionEnum.CREATE] },
-  ],
-};
-
-export const AGENCY_PERMISSION = {
-  role: UserRole.AGENCY,
-  permissions: [
-    { module: ModulesName.ORDER, actions: ActionForModules.ORDER },
-    { module: ModulesName.PRODUCT, actions: ['read'] },
-    { module: ModulesName.SELL, actions: ['read'] },
-  ],
+  permissions: [],
 };
 
 export const ADMIN_PERMISSION = {
   role: UserRole.ADMIN,
   permissions: [
-    { module: ModulesName.ORDER, actions: ActionForModules.ORDER },
-    { module: ModulesName.PRODUCT, actions: [ActionEnum.READ] },
-    {
-      module: ModulesName.SELL,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-    },
     {
       module: ModulesName.PERMISSION_MANAGEMENT,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-    },
-    {
-      module: ModulesName.STOCK,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-    },
-    {
-      module: ModulesName.IMPORT_STOCK,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-    },
-    {
-      module: ModulesName.EXPORT_STOCK,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-    },
-    {
-      module: ModulesName.SUPPLIER,
       actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
     },
   ],
@@ -57,10 +22,8 @@ export const SUPER_ADMIN_PERMISSION = {
   role: UserRole.SUPER_ADMIN,
   permissions: [
     { module: ModulesName.DASHBOARD, actions: ActionForModules.DASHBOARD },
-    { module: ModulesName.ORDER, actions: ActionForModules.ORDER },
-    { module: ModulesName.PRODUCT, actions: [ActionEnum.READ] },
     {
-      module: ModulesName.SELL,
+      module: ModulesName.SYSTEM,
       actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
     },
     {
@@ -68,19 +31,15 @@ export const SUPER_ADMIN_PERMISSION = {
       actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
     },
     {
-      module: ModulesName.STOCK,
+      module: ModulesName.COMPANY_LIST,
       actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
     },
     {
-      module: ModulesName.IMPORT_STOCK,
+      module: ModulesName.SCREEN,
       actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
     },
     {
-      module: ModulesName.EXPORT_STOCK,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-    },
-    {
-      module: ModulesName.SUPPLIER,
+      module: ModulesName.LOGS,
       actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
     },
   ],

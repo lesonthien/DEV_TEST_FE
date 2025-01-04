@@ -57,17 +57,52 @@ function ResponsiveDrawer(props: Props) {
           title: t('menu.permissions'),
           module: ModulesName.PERMISSION_MANAGEMENT,
         },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.COMPANY_SYSTEM_SETTINGS,
+          title: t('menu.company_list'),
+          module: ModulesName.COMPANY_LIST,
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.SCREEN_SYSTEM_SETTINGS,
+          title: t('menu.screen_list'),
+          module: ModulesName.SCREEN,
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.LOGS_SYSTEM_SETTINGS,
+          title: t('menu.logs'),
+          module: ModulesName.LOGS,
+        },
       ],
-      module: ModulesName.PERMISSION_MANAGEMENT,
+      module: ModulesName.SYSTEM,
       route: Routes.SYSTEM_SETTINGS,
     },
   ];
 
-  drawerItems = drawerItems.filter((item) =>
-    permissions.some(
-      (permission) => permission.module === item.module && permission.actions.length > 0,
-    ),
-  );
+  drawerItems = drawerItems
+    .map((item) => {
+      if (item.subItems && item.subItems.length > 0) {
+        const filteredSubItems = item.subItems.filter((subItem) =>
+          permissions.some(
+            (permission) => permission.module === subItem.module && permission.actions.length > 0,
+          ),
+        );
+        return {
+          ...item,
+          subItems: filteredSubItems,
+        };
+      }
+
+      const hasPermission = permissions.some(
+        (permission) => permission.module === item.module && permission.actions.length > 0,
+      );
+
+      return hasPermission ? item : null;
+    })
+    .filter((item) => item !== null);
+
   const { children } = props;
 
   const drawer = (

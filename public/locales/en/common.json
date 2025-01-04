@@ -47,7 +47,10 @@
     "order": "Order",
     "system_setting": "System Setting",
     "permissions": "Permissions",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "company_list": "List Company",
+    "screen_list": "List Screen",
+    "logs": "Logs"
   },
   "reset": "Reset",
   "sub_total": "Sub total",
