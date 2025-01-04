@@ -9,6 +9,7 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Typography,
 } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DrawerItemProps } from './types';
@@ -45,10 +46,11 @@ export default function DrawerItem(props: DrawerItemProps) {
   return (
     <>
       {showDivider && (
-        <Box my={2}>
+        <Box my={1}>
           <Divider />
         </Box>
       )}
+
       {subItems?.length ? (
         <ListItemButton
           onClick={() => setIsCollapsed(!isCollapsed)}
@@ -102,6 +104,7 @@ export default function DrawerItem(props: DrawerItemProps) {
       ) : (
         <NextLink href={route || ''}>
           <ListItemButton
+            dense={subItems?.length === 0 ? false : true}
             sx={{
               background: (theme) =>
                 isActive(route || '') ? theme.palette.primary.main : theme.palette.common.white,
@@ -163,6 +166,7 @@ export default function DrawerItem(props: DrawerItemProps) {
             {subItems.map((it) => (
               <NextLink href={it.route || ''} key={it.route}>
                 <ListItemButton
+                  dense
                   sx={{
                     background: (theme) =>
                       isActive(it.route || '')
@@ -205,7 +209,15 @@ export default function DrawerItem(props: DrawerItemProps) {
                   </ListItemIcon>
                   {!collapsible && (
                     <ListItemText
-                      primary={it.title}
+                      primary={
+                        <Typography
+                          sx={{
+                            fontSize: '14px !important',
+                          }}
+                        >
+                          {it.title}
+                        </Typography>
+                      }
                       sx={{
                         textTransform: 'capitalize',
                       }}

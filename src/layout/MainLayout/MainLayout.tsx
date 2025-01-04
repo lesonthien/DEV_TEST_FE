@@ -48,6 +48,7 @@ function ResponsiveDrawer(props: Props) {
     },
 
     {
+      showDivider: true,
       icon: <Icon name='settings' />,
       title: t('menu.system_setting'),
       subItems: [
@@ -80,6 +81,7 @@ function ResponsiveDrawer(props: Props) {
       route: Routes.SYSTEM_SETTINGS,
     },
     {
+      showDivider: true,
       icon: <Icon name='settings' />,
       title: t('menu.basic_data'),
       subItems: [
@@ -152,34 +154,6 @@ function ResponsiveDrawer(props: Props) {
 
   const { children } = props;
 
-  const drawer = (
-    <div>
-      <Toolbar />
-      <Divider />
-      <List>
-        {['Inbox', 'Starred', 'Send email', 'Drafts'].map((text, index) => (
-          <ListItem key={text} disablePadding>
-            <ListItemButton>
-              <ListItemIcon>{index % 2 === 0 ? <InboxIcon /> : <MailIcon />}</ListItemIcon>
-              <ListItemText primary={text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-      <Divider />
-      <List>
-        {['All mail', 'Trash', 'Spam'].map((text, index) => (
-          <ListItem key={text} disablePadding>
-            <ListItemButton>
-              <ListItemIcon>{index % 2 === 0 ? <InboxIcon /> : <MailIcon />}</ListItemIcon>
-              <ListItemText primary={text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </div>
-  );
-
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
@@ -211,21 +185,6 @@ function ResponsiveDrawer(props: Props) {
         sx={{ width: { sm: drawerWidth }, flexShrink: { sm: 0 } }}
         aria-label='mailbox folders'
       >
-        <Drawer
-          variant='temporary'
-          ModalProps={{
-            keepMounted: true,
-          }}
-          sx={{
-            display: { xs: 'block', sm: 'none' },
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
-              width: drawerWidth,
-            },
-          }}
-        >
-          {drawer}
-        </Drawer>
         <Drawer
           variant='permanent'
           sx={{
