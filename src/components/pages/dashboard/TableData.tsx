@@ -1,10 +1,7 @@
-import router from 'next/router';
 import Table from 'src/components/material/Table';
-import { Routes } from 'src/constants/route';
 import { useData } from 'src/context/dataContext/hooksContext';
 import { useLimit, useLoading, usePage } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
-import { formatString } from 'src/libs/utils';
 import useColumns from './columns';
 
 const TableData = () => {
