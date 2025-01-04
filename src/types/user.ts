@@ -33,15 +33,10 @@ export enum ModulesName {
   USER = 'user',
   ROLE = 'role',
   PERMISSION = 'permission',
-  ORDER = 'order',
-  PRODUCT = 'product',
-  SELL = 'sell',
   DASHBOARD = 'dashboard',
-  PERMISSION_MANAGEMENT = 'permission_management',
-  STOCK = 'stock',
-  IMPORT_STOCK = 'stock.import',
-  EXPORT_STOCK = 'stock.export',
-  SUPPLIER = 'supplier',
+
+  //SYSTEM_SETTING_MODULE
+  PERMISSION_MANAGEMENT = 'system.permission_management',
 }
 
 export enum ActionEnum {
@@ -58,48 +53,11 @@ export const ActionForModules = {
   USER: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
   ROLE: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
   PERMISSION: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-  ORDER: [
-    ActionEnum.CREATE,
-    ActionEnum.UPDATE,
-    ActionEnum.DELETE,
-    ActionEnum.PRINT,
-    ActionEnum.EXPORT,
-  ],
-  PRODUCT: [
-    ActionEnum.CREATE,
-    ActionEnum.UPDATE,
-    ActionEnum.DELETE,
-    ActionEnum.PRINT,
-    ActionEnum.EXPORT,
-  ],
-  SELL: [
-    ActionEnum.CREATE,
-    ActionEnum.UPDATE,
-    ActionEnum.DELETE,
-    ActionEnum.PRINT,
-    ActionEnum.EXPORT,
-  ],
-  DASHBOARD: [ActionEnum.READ],
+  DASHBOARD: [ActionEnum.READ, ActionEnum.CREATE, ActionEnum.UPDATE],
   PERMISSION_MANAGEMENT: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-  STOCK: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
 };
 
 export const permissions: Permission[] = [
-  {
-    role: UserRole.SELLER,
-    permissions: [
-      { module: ModulesName.ORDER, actions: ActionForModules.ORDER },
-      { module: ModulesName.SELL, actions: ActionForModules.SELL },
-    ],
-  },
-  {
-    role: UserRole.ADMIN,
-    permissions: [
-      { module: ModulesName.ORDER, actions: ActionForModules.ORDER },
-      { module: ModulesName.PRODUCT, actions: ActionForModules.PRODUCT },
-      { module: ModulesName.DASHBOARD, actions: ActionForModules.DASHBOARD },
-    ],
-  },
   {
     role: UserRole.SUPER_ADMIN,
     //ALL permissions

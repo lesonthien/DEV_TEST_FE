@@ -53,8 +53,41 @@ export const ADMIN_PERMISSION = {
   ],
 };
 
+export const SUPER_ADMIN_PERMISSION = {
+  role: UserRole.SUPER_ADMIN,
+  permissions: [
+    { module: ModulesName.DASHBOARD, actions: ActionForModules.DASHBOARD },
+    { module: ModulesName.ORDER, actions: ActionForModules.ORDER },
+    { module: ModulesName.PRODUCT, actions: [ActionEnum.READ] },
+    {
+      module: ModulesName.SELL,
+      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+    },
+    {
+      module: ModulesName.PERMISSION_MANAGEMENT,
+      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+    },
+    {
+      module: ModulesName.STOCK,
+      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+    },
+    {
+      module: ModulesName.IMPORT_STOCK,
+      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+    },
+    {
+      module: ModulesName.EXPORT_STOCK,
+      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+    },
+    {
+      module: ModulesName.SUPPLIER,
+      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+    },
+  ],
+};
+
 const initialState: State = {
-  permission: ADMIN_PERMISSION,
+  permission: SUPER_ADMIN_PERMISSION,
 };
 
 const reducer = (state: State, action: Actions): State => {

@@ -45,13 +45,9 @@
   "level": "Level",
   "menu": {
     "order": "Order",
-    "sell": "Sell",
-    "products": "Products",
-    "management": "Management",
-    "stock": "Stock",
-    "import_stock": "Import Stock",
-    "export_stock": "Export Stock",
-    "permissions": "Permissions"
+    "system_setting": "System Setting",
+    "permissions": "Permissions",
+    "dashboard": "Dashboard"
   },
   "reset": "Reset",
   "sub_total": "Sub total",

@@ -36,77 +36,30 @@ function ResponsiveDrawer(props: Props) {
   const { t } = useTranslation('common');
   const collapsible = useCollapsible();
   const drawerWidth = collapsible ? 110 : 260;
-
   const { permissions } = usePermissionContext();
 
   let drawerItems: DrawerItemProps[] = [
     {
       icon: <Icon name='home' />,
       route: Routes.HOME,
-      title: t('menu.sell'),
+      title: t('menu.dashboard'),
       subItems: [],
       module: ModulesName.DASHBOARD,
     },
 
     {
-      icon: <Icon name='order' />,
-      route: Routes.ORDER_LIST,
-      title: t('menu.order'),
-      subItems: [],
-      module: ModulesName.ORDER,
-    },
-
-    {
-      icon: <Icon name='group' />,
-      route: Routes.SELLING,
-      title: t('menu.sell'),
-      subItems: [],
-      module: ModulesName.SELL,
-    },
-
-    {
-      icon: <Icon name='rotate' />,
-      route: Routes.PRODUCT_LIST,
-      title: t('menu.products'),
-      subItems: [],
-      module: ModulesName.PRODUCT,
-    },
-
-    {
-      icon: <Icon name='support' />,
-      title: t('menu.management'),
+      icon: <Icon name='settings' />,
+      title: t('menu.system_setting'),
       subItems: [
         {
           icon: <Icon name='account' />,
-          route: Routes.PERMISSION_MANAGEMENT,
+          route: Routes.PERMISSIONS_SYSTEM_SETTINGS,
           title: t('menu.permissions'),
           module: ModulesName.PERMISSION_MANAGEMENT,
         },
       ],
       module: ModulesName.PERMISSION_MANAGEMENT,
-    },
-
-    {
-      icon: <Icon name='stock' />,
-      route: Routes.STOCK,
-      title: t('menu.stock'),
-      subItems: [
-        {
-          icon: <Icon name='account' />,
-          route: Routes.IMPORT_STOCK,
-          title: t('menu.import_stock'),
-          module: ModulesName.IMPORT_STOCK,
-        },
-      ],
-      module: ModulesName.STOCK,
-    },
-
-    {
-      icon: <Icon name='stock' />,
-      route: Routes.SUPPLIER,
-      title: t('Nhà cung cấp'),
-      subItems: [],
-      module: ModulesName.SUPPLIER,
+      route: Routes.SYSTEM_SETTINGS,
     },
   ];
 

@@ -16,7 +16,7 @@ const Table = (props: Props) => {
   );
 };
 
-const TableContainer = (props: Props) => {
+const PermissionsPage = (props: Props) => {
   const isFetching = false;
   const { onUpdateLoading } = useAPIFilterContext();
 
@@ -27,4 +27,4 @@ const TableContainer = (props: Props) => {
   return <Table {...props} />;
 };
 
-export default TableContainer;
+export default PermissionsPage;
