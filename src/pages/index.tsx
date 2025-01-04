@@ -3,12 +3,12 @@ import useTranslation from 'next-translate/useTranslation';
 import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
-import Dashboard from 'src/components/pages/systemSettings/listCompany/components/TableData';
+import DashboardPage from 'src/components/pages/dashboard';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import MainLayout from 'src/layout/MainLayout/MainLayout';
 
-const Home = () => {
+const Dashboard = () => {
   const { t } = useTranslation('home');
   const { onSetBreadcrum } = useLayoutAPI();
 
@@ -22,7 +22,7 @@ const Home = () => {
         <title>{t('title')}</title>
       </Head>
       <Box display='grid'>
-        <Dashboard />
+        <DashboardPage />
       </Box>
     </>
   );
@@ -34,6 +34,6 @@ export const getServerSideProps = serverSideAuthentication(async () => {
   };
 });
 
-Home.Layout = MainLayout;
+Dashboard.Layout = MainLayout;
 
-export default Home;
+export default Dashboard;

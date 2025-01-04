@@ -1,18 +1,28 @@
 import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from '../endpoints';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'src/redux/types';
 import { SET_USER_PROFILE } from 'src/redux/userProfile/userProfileType';
 
-export type ResponseRegister = {
-  data: {};
+export type ResponseUserProfile = {
+  data: {
+    id: number;
+    fullname: string;
+    email: string;
+    phone: null;
+    username: string;
+    state: number;
+    uid: number;
+    note: string;
+    role: string;
+  };
 };
 
-export function getProfile(): Promise<ResponseRegister> {
+export function getProfile(): Promise<ResponseUserProfile> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
-      url: endpoints.GET_PROFILE,
+      url: endpoints.PROFILE,
     },
   });
 }

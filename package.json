@@ -20,7 +20,7 @@
     "@mui/icons-material": "^5.11.16",
     "@mui/lab": "^5.0.0-alpha.129",
     "@mui/material": "^5.12.2",
-    "@mui/x-charts": "^7.9.0",
+    "@mui/x-charts": "^7.23.2",
     "@mui/x-data-grid": "^5.17.26",
     "@mui/x-date-pickers": "^6.4.0",
     "@tanstack/react-query": "^5.59.0",

@@ -203,6 +203,7 @@ function ResponsiveDrawer(props: Props) {
         sx={{
           flexGrow: 1,
           px: 2,
+          pb: 6,
           width: { sm: `calc(100% - ${drawerWidth}px)` },
           background: '#eaeff1',
           minHeight: '100vh',

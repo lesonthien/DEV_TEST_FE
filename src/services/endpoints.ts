@@ -6,7 +6,7 @@ export default {
   AGENCIES_REGISTER: '/agencies/register',
   SIGN_OUT: '/logout',
   SIGN_UP: '/sign-up',
-  PROFILE: '/profile',
+  PROFILE: '/users/my-profile',
   REFRESH: '/token-refresh',
   // Product
   PRODUCT_LIST: '/products',

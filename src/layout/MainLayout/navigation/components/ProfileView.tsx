@@ -1,19 +1,37 @@
 import { Avatar, Box, Typography } from '@mui/material';
+import { useEffect } from 'react';
+import { Icon } from 'src/components/icons';
+import Spinner from 'src/components/material/Spinner';
 import { useCollapsible } from 'src/context/layoutContext/hooksContext';
+import { useProfileContext } from 'src/context/profileContext/hooksContext';
+import { useProfileAPI } from 'src/context/profileContext/provider';
+import useProfile from 'src/services/auth/profile';
 
 function ProfileView() {
   const collapsible = useCollapsible();
-  // const { mutation } = useProfile();
-  // const { onUpdateLoading, onUpdateProfile } = useProfileAPI();
-  // const { profile } = useProfileContext();
+  const { mutation } = useProfile();
+  const { onUpdateLoading, onUpdateProfile } = useProfileAPI();
+  const { profile } = useProfileContext();
 
-  // useEffect(() => {
-  //   onUpdateLoading(true);
-  //   mutation().then((response) => {
-  //     onUpdateProfile(response.data);
-  //   });
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [onUpdateLoading, onUpdateProfile]);
+  useEffect(() => {
+    onUpdateLoading(true);
+    mutation().then((response) => {
+      onUpdateProfile({
+        profile: {
+          ...response.data,
+        },
+        permission: {
+          permissions: [],
+          role: 'super_admin',
+        },
+      });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onUpdateLoading, onUpdateProfile]);
+
+  if (!profile) {
+    return <Spinner />;
+  }
 
   return (
     <Box py={3}>
@@ -26,16 +44,11 @@ function ProfileView() {
           overflow: 'hidden',
         }}
       >
-        <Avatar alt='Administrator' sx={{ background: (theme) => theme.palette.secondary.main }}>
-          AD
+        <Avatar alt='Administrator' sx={{ background: (theme) => theme.palette.secondary.light }}>
+          <Icon name='user-interface' />
         </Avatar>
 
-        {!collapsible && (
-          <Typography>
-            {/* {[profile?.userInfo?.first_name, profile?.userInfo?.last_name].join(' ')} */}
-            Admin
-          </Typography>
-        )}
+        {!collapsible && <Typography>{profile?.profile.fullname}</Typography>}
       </Box>
     </Box>
   );

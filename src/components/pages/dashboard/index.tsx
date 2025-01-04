@@ -1,30 +1,33 @@
-import { Box, Button } from '@mui/material';
-import { useEffect } from 'react';
+import { Box, Grid } from '@mui/material';
 import { SPACING } from 'src/constants/grid';
-import { useAPIFilterContext } from 'src/context/filterContext/provider';
-import TableData from './TableData';
+import OrderTime from './components/BookTime';
+import Revenue from './components/Revenue';
+import Statistics from './components/Statistics';
+import UserBooking from './components/UserBooking';
+import Booking from './components/Booking';
 
-type Props = {
-  parentId?: string;
-};
-
-const TableAgency = (props: Props) => {
+export default function Dashboard() {
   return (
-    <Box display='grid' gap={SPACING}>
-      <TableData />
+    <Box>
+      <Grid container spacing={SPACING}>
+        <Grid item sm={12}>
+          <Statistics />
+        </Grid>
+
+        <Grid item sm={8}>
+          <Revenue />
+        </Grid>
+        <Grid item sm={4}>
+          <OrderTime />
+        </Grid>
+        <Grid item sm={3}>
+          <UserBooking />
+        </Grid>
+
+        <Grid item sm={9}>
+          <Booking />
+        </Grid>
+      </Grid>
     </Box>
   );
-};
-
-const TableAgencyContainer = (props: Props) => {
-  const isFetching = false;
-  const { onUpdateLoading } = useAPIFilterContext();
-
-  useEffect(() => {
-    onUpdateLoading(isFetching);
-  }, [isFetching, onUpdateLoading]);
-
-  return <TableAgency {...props} />;
-};
-
-export default TableAgencyContainer;
+}

@@ -1,17 +1,18 @@
 export type UserProfile = {
-  username: string;
-  userInfo: UserInfo;
-  phone: string;
+  profile: UserInfo;
   permission: Permission;
 };
 
 export type UserInfo = {
-  avatar: string;
-  dob: string;
-  first_name: string;
-  gender: number;
-  last_name: string;
-  user_id: string;
+  id: number;
+  fullname: string;
+  email: string;
+  phone: null;
+  username: string;
+  state: number;
+  uid: number;
+  note: string;
+  role: string;
 };
 
 export type Permission = {
