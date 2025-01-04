@@ -35,12 +35,14 @@ export enum ModulesName {
   PERMISSION = 'permission',
   DASHBOARD = 'dashboard',
 
-  //SYSTEM_SETTING_MODULE
+  // SYSTEM_SETTING_MODULE
   SYSTEM = 'system',
   PERMISSION_MANAGEMENT = 'system.permission_management',
   COMPANY_LIST = 'system.company_list',
   SCREEN = 'system.screen',
   LOGS = 'system.logs',
+  // BASIC_DATA_MODULE
+  BASIC_DATA = 'basic_data',
 }
 
 export enum ActionEnum {

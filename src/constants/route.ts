@@ -10,4 +10,8 @@ export const Routes = {
   COMPANY_SYSTEM_SETTINGS: '/system-settings/company-list',
   SCREEN_SYSTEM_SETTINGS: '/system-settings/screen',
   LOGS_SYSTEM_SETTINGS: '/system-settings/logs',
+
+  //BASIC DATA ROUTE
+  BASIC_DATA: '/basic-data',
+  CONTRY_BASIC_DATA: '/basic-data/country',
 };

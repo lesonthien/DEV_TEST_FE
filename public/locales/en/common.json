@@ -50,7 +50,15 @@
     "dashboard": "Dashboard",
     "company_list": "List Company",
     "screen_list": "List Screen",
-    "logs": "Logs"
+    "logs": "Logs",
+    "basic_data": "Basic Data",
+    "contry": "Contry",
+    "department": "Department",
+    "regional_market": "Regional Market",
+    "destination_route": "Destination Route",
+    "bank": "Bank",
+    "gift": "Gift",
+    "customer_source": "Customer Source"
   },
   "reset": "Reset",
   "sub_total": "Sub total",

@@ -25,7 +25,7 @@ import { FilterContextProvider } from 'src/context/filterContext/provider';
 import { PermissionContextProvider } from 'src/context/permissionContext/provider';
 import { useCollapsible } from 'src/context/layoutContext/hooksContext';
 import { usePermissionContext } from 'src/context/permissionContext/hooksContext';
-import { ModulesName } from 'src/types/user';
+import { ModulesName, UserRole } from 'src/types/user';
 
 interface Props {
   window?: () => Window;
@@ -36,7 +36,7 @@ function ResponsiveDrawer(props: Props) {
   const { t } = useTranslation('common');
   const collapsible = useCollapsible();
   const drawerWidth = collapsible ? 110 : 260;
-  const { permissions } = usePermissionContext();
+  const { permissions, role } = usePermissionContext();
 
   let drawerItems: DrawerItemProps[] = [
     {
@@ -79,29 +79,76 @@ function ResponsiveDrawer(props: Props) {
       module: ModulesName.SYSTEM,
       route: Routes.SYSTEM_SETTINGS,
     },
+    {
+      icon: <Icon name='settings' />,
+      title: t('menu.basic_data'),
+      subItems: [
+        {
+          icon: <Icon name='account' />,
+          route: Routes.CONTRY_BASIC_DATA,
+          title: t('menu.contry'),
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.CONTRY_BASIC_DATA,
+          title: t('menu.department'),
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.CONTRY_BASIC_DATA,
+          title: t('menu.regional_market'),
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.CONTRY_BASIC_DATA,
+          title: t('menu.destination_route'),
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.CONTRY_BASIC_DATA,
+          title: t('menu.bank'),
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.CONTRY_BASIC_DATA,
+          title: t('menu.gift'),
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.CONTRY_BASIC_DATA,
+          title: t('menu.customer_source'),
+        },
+      ],
+      module: ModulesName.BASIC_DATA,
+      route: Routes.BASIC_DATA,
+    },
   ];
 
-  drawerItems = drawerItems
-    .map((item) => {
-      if (item.subItems && item.subItems.length > 0) {
-        const filteredSubItems = item.subItems.filter((subItem) =>
-          permissions.some(
-            (permission) => permission.module === subItem.module && permission.actions.length > 0,
-          ),
-        );
-        return {
-          ...item,
-          subItems: filteredSubItems,
-        };
-      }
+  drawerItems =
+    role === UserRole.SUPER_ADMIN
+      ? drawerItems
+      : drawerItems
+          .map((item) => {
+            if (item.subItems && item.subItems.length > 0) {
+              const filteredSubItems = item.subItems.filter((subItem) =>
+                permissions.some(
+                  (permission) =>
+                    permission.module === subItem.module && permission.actions.length > 0,
+                ),
+              );
+              return {
+                ...item,
+                subItems: filteredSubItems,
+              };
+            }
 
-      const hasPermission = permissions.some(
-        (permission) => permission.module === item.module && permission.actions.length > 0,
-      );
+            const hasPermission = permissions.some(
+              (permission) => permission.module === item.module && permission.actions.length > 0,
+            );
 
-      return hasPermission ? item : null;
-    })
-    .filter((item) => item !== null);
+            return hasPermission ? item : null;
+          })
+          .filter((item) => item !== null);
 
   const { children } = props;
 

@@ -9,6 +9,7 @@ import { IThemeOption } from './types';
 export default function themeTypography(theme: IThemeOption): TypographyOptions {
   return {
     fontFamily: 'Myriad Pro',
+    fontSize: 12,
     h6: {
       color: theme.heading,
       fontWeight: 400,
