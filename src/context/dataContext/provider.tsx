@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
+import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { API, Actions, ActionsTypes, RefetchFunction, State } from './actions';
 import { DataContext, RefreshDataContext } from './hooksContext';
 import { Data } from './types';

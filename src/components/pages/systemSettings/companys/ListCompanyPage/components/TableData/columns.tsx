@@ -1,12 +1,11 @@
 import { Typography } from '@mui/material';
-import { GridColumns } from '@mui/x-data-grid';
 import useTranslation from 'next-translate/useTranslation';
 import { formatMoney } from 'src/libs/utils';
 
 const useColumns = () => {
   const { t } = useTranslation();
 
-  const columns: GridColumns<any> = [
+  const columns = [
     {
       field: 'action',
       sortable: false,
@@ -25,9 +24,6 @@ const useColumns = () => {
       align: 'center',
       headerName: t('Company No'),
       minWidth: 150,
-      renderCell: ({ row }) => {
-        return <Typography>{row.user.phone}</Typography>;
-      },
     },
     {
       field: 'user.fullname',
@@ -38,9 +34,6 @@ const useColumns = () => {
     {
       field: 'user.email',
       headerName: t('Phone Number'),
-      renderCell: ({ row }) => {
-        return <Typography>{row.user.email}</Typography>;
-      },
       minWidth: 300,
     },
   ];

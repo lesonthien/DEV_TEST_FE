@@ -26,11 +26,14 @@ function ProfileView() {
         },
       });
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onUpdateLoading, onUpdateProfile]);
+  }, [mutation, onUpdateLoading, onUpdateProfile]);
 
   if (!profile) {
-    return <Spinner />;
+    return (
+      <Box display='flex' alignItems='center'>
+        <Spinner size='24px' />
+      </Box>
+    );
   }
 
   return (

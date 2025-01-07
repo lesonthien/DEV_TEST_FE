@@ -8,7 +8,7 @@ export const Routes = {
   SYSTEM_SETTINGS: '/system-settings',
   PERMISSIONS_SYSTEM_SETTINGS: '/system-settings/permissions',
   COMPANY_SYSTEM_SETTINGS: '/system-settings/companys',
-  SCREEN_SYSTEM_SETTINGS: '/system-settings/screen',
+  SCREEN_SYSTEM_SETTINGS: '/system-settings/screens',
   LOGS_SYSTEM_SETTINGS: '/system-settings/logs',
 
   //BASIC DATA ROUTE

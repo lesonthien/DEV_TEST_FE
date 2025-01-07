@@ -8,6 +8,8 @@ export default {
   SIGN_UP: '/sign-up',
   PROFILE: '/users/my-profile',
   REFRESH: '/token-refresh',
-  // Product
-  PRODUCT_LIST: '/products',
+  // SYSTEM SETTINGS
+  SYSTEM_SETTINGS: '/system-settings',
+  // SCREEN
+  GET_LIST_SCREEN: '/system-settings/objm',
 };

@@ -3,9 +3,8 @@ import useTranslation from 'next-translate/useTranslation';
 import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
-import ListCompanyPage from 'src/components/pages/systemSettings/listCompany';
+import ListCompanyPage from 'src/components/pages/systemSettings/companys/ListCompanyPage';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
-import MainLayout from 'src/layout/MainLayout/MainLayout';
 
 const Page = () => {
   const { t } = useTranslation('home');
@@ -33,7 +32,5 @@ export const getServerSideProps = serverSideAuthentication(async () => {
     props: {},
   };
 });
-
-Page.Layout = MainLayout;
 
 export default Page;

@@ -1,50 +1,51 @@
-import * as React from 'react';
-import { DataGrid, DataGridProps } from '@mui/x-data-grid';
-import { Box, Paper, SxProps, Theme, Typography } from '@mui/material';
-import LinearProgress from '@mui/material/LinearProgress';
+import { useMemo, useRef } from 'react';
+import {
+  MaterialReactTable,
+  useMaterialReactTable,
+  MRT_ColumnDef,
+  MRT_RowData,
+  MRT_TableOptions,
+  MRT_ColumnVirtualizer,
+} from 'material-react-table';
+import PagingTable from './PagingTable';
 
-export default function DataTable(
-  props: DataGridProps & { title?: string; height?: number | string; sxBox?: SxProps<Theme> },
-) {
-  if (props?.height) {
-    return (
-      <Box sx={{ height: props.height, ...props.sxBox }} component={Paper}>
-        <DataGrid
-          paginationMode='client'
-          {...props}
-          components={{
-            LoadingOverlay: LinearProgress,
-            Header(props) {
-              return <Box>{props.children}</Box>;
-            },
-            ...props.components,
-          }}
-        />
-      </Box>
-    );
-  }
+export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {};
+
+export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
+  const columnVirtualizerInstanceRef = useRef<MRT_ColumnVirtualizer>(null);
+  const columns = useMemo<MRT_ColumnDef<T>[]>(() => props.columns, [props.columns]);
+  const table = useMaterialReactTable({
+    ...props,
+    enableColumnOrdering: false,
+    enableGlobalFilter: false,
+    columns,
+    muiPaginationProps: {
+      color: 'primary',
+      shape: 'rounded',
+      showRowsPerPage: false,
+      variant: 'outlined',
+    },
+    paginationDisplayMode: 'pages',
+    manualPagination: true,
+    enablePagination: false,
+    enableStickyHeader: true,
+    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 370px)' } },
+    state: {
+      density: 'compact',
+    },
+    columnVirtualizerOptions: { overscan: 2 },
+    columnVirtualizerInstanceRef,
+    enableColumnVirtualization: true,
+    enableColumnPinning: true,
+    enableColumnResizing: false,
+    enableRowNumbers: true,
+  });
 
   return (
-    <Box sx={{ width: '100%', ...props.sxBox }} component={Paper}>
-      {props?.title && (
-        <Box p={2}>
-          <Typography variant='h4'>{props.title}</Typography>
-        </Box>
-      )}
-      <DataGrid
-        paginationMode='client'
-        disableSelectionOnClick
-        checkboxSelection
-        autoHeight
-        {...props}
-        components={{
-          LoadingOverlay: LinearProgress,
-          Header(props) {
-            return <Box bgcolor='red'>{props.children}</Box>;
-          },
-          ...props.components,
-        }}
-      />
-    </Box>
+    <>
+      <MaterialReactTable table={table} />
+
+      <PagingTable />
+    </>
   );
 }

@@ -16,9 +16,6 @@ export const usePage = () => useContext(PageContext);
 export const SortContext = createContext<State['sort']>(undefined);
 export const useSort = () => useContext(SortContext);
 
-export const TotalContext = createContext<State['total']>(0);
-export const useTotal = () => useContext(TotalContext);
-
 const createStateContext = <T>() => createContext({} as T);
 
 export const FilterObjectContext = createStateContext<State['filter']>();

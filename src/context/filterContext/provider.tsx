@@ -6,7 +6,6 @@ import {
   LoadingContext,
   PageContext,
   SortContext,
-  TotalContext,
   FilterObjectContext,
 } from './hooksContext';
 
@@ -28,13 +27,10 @@ const filterReducer = (state: State, action: Actions): State => {
       return { ...state, limit: action.payload };
 
     case ActionsTypes.ON_UPDATE_PAGE:
-      return { ...state, page: action.payload + 1 };
+      return { ...state, page: action.payload };
 
     case ActionsTypes.ON_UPDATE_SORT:
       return { ...state, sort: action.payload };
-
-    case ActionsTypes.ON_UPDATE_TOTAL:
-      return { ...state, total: action.payload };
 
     case ActionsTypes.UPDATE_LOADING:
       return { ...state, loading: action.payload };
@@ -78,10 +74,6 @@ export const FilterContextProvider = ({ children }: { children: React.ReactNode 
       dispatch({ type: ActionsTypes.ON_UPDATE_SORT, payload });
     };
 
-    const onUpdateTotal = (payload: number) => {
-      dispatch({ type: ActionsTypes.ON_UPDATE_TOTAL, payload });
-    };
-
     const onUpdateFilterObject = (payload: Object) => {
       dispatch({ type: ActionsTypes.ON_UPDATE_FILTER_OBJECT, payload });
     };
@@ -96,7 +88,6 @@ export const FilterContextProvider = ({ children }: { children: React.ReactNode 
       onUpdateLoading,
       onUpdatePage,
       onUpdateSort,
-      onUpdateTotal,
       onUpdateFilterObject,
       onResetFilterObject,
     };
@@ -109,11 +100,9 @@ export const FilterContextProvider = ({ children }: { children: React.ReactNode 
           <LoadingContext.Provider value={state.loading}>
             <PageContext.Provider value={state.page}>
               <SortContext.Provider value={state.sort}>
-                <TotalContext.Provider value={state.total}>
-                  <FilterObjectContext.Provider value={state.filter}>
-                    {children}
-                  </FilterObjectContext.Provider>
-                </TotalContext.Provider>
+                <FilterObjectContext.Provider value={state.filter}>
+                  {children}
+                </FilterObjectContext.Provider>
               </SortContext.Provider>
             </PageContext.Provider>
           </LoadingContext.Provider>
