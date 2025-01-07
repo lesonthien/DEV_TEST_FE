@@ -15,7 +15,7 @@ export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {};
 
 export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
   const columns = useMemo<MRT_ColumnDef<T>[]>(() => props.columns, [props.columns]);
-  const [sorting, setSorting] = useState([]);
+  const [sorting, setSorting] = useState<any[]>([]);
   const isLoading = useLoading();
   const { onUpdateSort } = useAPIFilterContext();
 

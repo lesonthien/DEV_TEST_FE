@@ -1,5 +1,7 @@
+import { Typography } from '@mui/material';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
+import { formatDate } from 'src/libs/date';
 import { Country } from 'src/types/basicData/country';
 
 const useColumns = () => {
@@ -25,6 +27,11 @@ const useColumns = () => {
     {
       accessorKey: 'timeUpdate',
       header: t('Time Update'),
+      Cell: ({ renderedCellValue }) => {
+        return (
+          <Typography>{formatDate(new Date(Number(renderedCellValue)).toString())}</Typography>
+        );
+      },
     },
   ];
 
