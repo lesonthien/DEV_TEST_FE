@@ -8,10 +8,14 @@ export default {
   SIGN_UP: '/sign-up',
   PROFILE: '/users/my-profile',
   REFRESH: '/token-refresh',
+
   // SYSTEM SETTINGS
   SYSTEM_SETTINGS: '/system-settings',
   // SCREEN
   GET_LIST_SCREEN: '/system-settings/objm',
   // COMPANY
   GET_LIST_COMPANY: '/system-settings/factm',
+
+  // BASIC DATA
+  GET_LIST_COUNTRY: '/basic-data/country',
 };

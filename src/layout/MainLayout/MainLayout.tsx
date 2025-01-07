@@ -83,32 +83,32 @@ function ResponsiveDrawer(props: Props) {
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.CONTRY_BASIC_DATA,
+          route: Routes.DEPARTMENT_BASIC_DATA,
           title: t('menu.department'),
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.CONTRY_BASIC_DATA,
+          route: Routes.DEPARTMENT_BASIC_DATA,
           title: t('menu.regional_market'),
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.CONTRY_BASIC_DATA,
+          route: Routes.DEPARTMENT_BASIC_DATA,
           title: t('menu.destination_route'),
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.CONTRY_BASIC_DATA,
+          route: Routes.DEPARTMENT_BASIC_DATA,
           title: t('menu.bank'),
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.CONTRY_BASIC_DATA,
+          route: Routes.DEPARTMENT_BASIC_DATA,
           title: t('menu.gift'),
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.CONTRY_BASIC_DATA,
+          route: Routes.DEPARTMENT_BASIC_DATA,
           title: t('menu.customer_source'),
         },
       ],

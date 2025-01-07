@@ -14,8 +14,6 @@ const ListCompanyPage = (props: Props) => {
   const limit = useLimit();
   const { data, isFetching, total } = useListCompany({ limit: limit, page: page });
 
-  console.log(data);
-
   useEffect(() => {
     if (data) {
       onUpdateData({ rows: data, total });

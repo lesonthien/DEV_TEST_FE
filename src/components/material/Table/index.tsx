@@ -7,11 +7,14 @@ import {
 } from 'material-react-table';
 import { useMemo } from 'react';
 import PagingTable from './PagingTable';
+import { colors } from '@mui/material';
+import { useLoading } from 'src/context/filterContext/hooksContext';
 
 export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {};
 
 export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
   const columns = useMemo<MRT_ColumnDef<T>[]>(() => props.columns, [props.columns]);
+  const isLoading = useLoading();
 
   const table = useMaterialReactTable({
     ...props,
@@ -31,6 +34,16 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 330px)' } },
     enableColumnPinning: true,
     enableRowNumbers: true,
+    muiTableBodyRowProps: ({ staticRowIndex }) => {
+      return {
+        sx: {
+          backgroundColor: staticRowIndex % 2 === 0 ? colors.grey[100] : 'white',
+        },
+      };
+    },
+    state: {
+      isLoading,
+    },
   });
 
   return (

@@ -14,4 +14,5 @@ export const Routes = {
   //BASIC DATA ROUTE
   BASIC_DATA: '/basic-data',
   CONTRY_BASIC_DATA: '/basic-data/country',
+  DEPARTMENT_BASIC_DATA: '/basic-data/department',
 };
