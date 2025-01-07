@@ -12,4 +12,6 @@ export default {
   SYSTEM_SETTINGS: '/system-settings',
   // SCREEN
   GET_LIST_SCREEN: '/system-settings/objm',
+  // COMPANY
+  GET_LIST_COMPANY: '/system-settings/factm',
 };

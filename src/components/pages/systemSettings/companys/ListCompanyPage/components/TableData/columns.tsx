@@ -1,40 +1,30 @@
-import { Typography } from '@mui/material';
+import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
-import { formatMoney } from 'src/libs/utils';
+import { Company } from 'src/types/systemSettings/company';
 
 const useColumns = () => {
   const { t } = useTranslation();
 
-  const columns = [
+  const columns: MRT_ColumnDef<Company>[] = [
     {
-      field: 'action',
-      sortable: false,
-      headerName: t('common:action'),
-      filterable: false,
-      hideable: false,
-      groupable: false,
-      headerAlign: 'left',
-      align: 'left',
-      width: 70,
-      disableColumnMenu: true,
+      accessorKey: 'factId',
+      header: t('Comany ID'),
     },
     {
-      field: 'user.phone',
-      headerAlign: 'center',
-      align: 'center',
-      headerName: t('Company No'),
-      minWidth: 150,
+      accessorKey: 'factName',
+      header: t('Name'),
     },
     {
-      field: 'user.fullname',
-      headerName: t('Company Name'),
-      minWidth: 300,
+      accessorKey: 'ipUpd',
+      header: t('IP Update'),
     },
-
     {
-      field: 'user.email',
-      headerName: t('Phone Number'),
-      minWidth: 300,
+      accessorKey: 'taxNo',
+      header: t('Tax No'),
+    },
+    {
+      accessorKey: 'userId',
+      header: t('User ID'),
     },
   ];
 
