@@ -4,13 +4,13 @@ import endpoints from 'src/services/endpoints';
 import { ScreenRecord } from 'src/types/systemSettings/screen';
 import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 
-export type GetListScreenRequest = PagingDataRequest & {};
+export type Request = PagingDataRequest & {};
 
-export type GetListScreenResponse = {
+export type Response = {
   data: PagingDataResponse<ScreenRecord>;
 };
 
-export function getListScreen(request: GetListScreenRequest): Promise<GetListScreenResponse> {
+export function getListScreen(request: Request): Promise<Response> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
       url: endpoints.GET_LIST_SCREEN,
@@ -19,7 +19,7 @@ export function getListScreen(request: GetListScreenRequest): Promise<GetListScr
   });
 }
 
-const useListScreen = (request: GetListScreenRequest) => {
+const useListScreen = (request: Request) => {
   const { data, ...others } = useQuery({
     queryKey: [endpoints.GET_LIST_SCREEN, request],
     queryFn: () => getListScreen(request),

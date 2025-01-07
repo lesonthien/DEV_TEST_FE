@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import TableData from './components/TableData';
-import useListScreen from 'src/services/systemSettings/permissions/screen/getListScreen';
+import useListScreen from 'src/services/systemSettings/screen/getListScreen';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage } from 'src/context/filterContext/hooksContext';
 
