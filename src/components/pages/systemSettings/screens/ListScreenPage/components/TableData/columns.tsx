@@ -27,8 +27,12 @@ const useColumns = () => {
       header: t('User Name'),
     },
     {
-      accessorKey: 'eMail',
+      accessorKey: 'email',
       header: t('Email'),
+    },
+    {
+      accessorKey: 'imgPath',
+      header: t('Img Path'),
     },
   ];
 

@@ -1,19 +1,18 @@
-import { useMemo, useRef } from 'react';
 import {
   MaterialReactTable,
-  useMaterialReactTable,
   MRT_ColumnDef,
   MRT_RowData,
   MRT_TableOptions,
-  MRT_ColumnVirtualizer,
+  useMaterialReactTable,
 } from 'material-react-table';
+import { useMemo } from 'react';
 import PagingTable from './PagingTable';
 
 export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {};
 
 export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
-  const columnVirtualizerInstanceRef = useRef<MRT_ColumnVirtualizer>(null);
   const columns = useMemo<MRT_ColumnDef<T>[]>(() => props.columns, [props.columns]);
+
   const table = useMaterialReactTable({
     ...props,
     enableColumnOrdering: false,
@@ -29,15 +28,8 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     manualPagination: true,
     enablePagination: false,
     enableStickyHeader: true,
-    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 370px)' } },
-    state: {
-      density: 'compact',
-    },
-    columnVirtualizerOptions: { overscan: 2 },
-    columnVirtualizerInstanceRef,
-    enableColumnVirtualization: true,
+    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 330px)' } },
     enableColumnPinning: true,
-    enableColumnResizing: false,
     enableRowNumbers: true,
   });
 
