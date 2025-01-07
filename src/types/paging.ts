@@ -8,4 +8,11 @@ export type PagingDataResponse<T> = {
 export type PagingDataRequest = {
   limit: number;
   page: number;
+  keySort?: string;
+  typeSort?: SortType;
 };
+
+export enum SortType {
+  DESC = 'DESC',
+  ASC = 'ASC',
+}
