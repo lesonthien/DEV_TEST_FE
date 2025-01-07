@@ -37,11 +37,13 @@ export enum ModulesName {
   DASHBOARD = 'dashboard',
 
   // SYSTEM_SETTING_MODULE
-  SYSTEM = 'system',
-  PERMISSION_MANAGEMENT = 'system.permission_management',
-  COMPANY_LIST = 'system.company_list',
-  SCREEN = 'system.screen',
-  LOGS = 'system.logs',
+  SYSTEM_SETTINGS = 'system_settings',
+  SYSTEM_SETTINGS_PERMISSIONS = 'system_settings.permissions',
+  SYSTEM_SETTINGS_LIST_COMPANYS = 'system_settings.companys',
+  SYSTEM_SETTINGS_SCREENS = 'system_settings.screens',
+  SYSTEM_SETTINGS_LOGS = 'system_settings.logs',
+  SYSTEM_SETTINGS_ROLES = 'system_settings.roles',
+  SYSTEM_SETTINGS_ROLE_USERS = 'system_settings.role_users',
   // BASIC_DATA_MODULE
   BASIC_DATA = 'basic_data',
 }
@@ -57,11 +59,27 @@ export enum ActionEnum {
 }
 
 export const ActionForModules = {
-  USER: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-  ROLE: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-  PERMISSION: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-  DASHBOARD: [ActionEnum.READ, ActionEnum.CREATE, ActionEnum.UPDATE],
-  PERMISSION_MANAGEMENT: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+  ALL: [
+    ActionEnum.CREATE,
+    ActionEnum.UPDATE,
+    ActionEnum.DELETE,
+    ActionEnum.PRINT,
+    ActionEnum.EXPORT,
+    ActionEnum.READ,
+    ActionEnum.IMPORT
+  ],
+  CREATE: [
+    ActionEnum.CREATE,
+  ],
+  CREATE_UPDATE: [
+    ActionEnum.CREATE,
+    ActionEnum.UPDATE,
+  ],
+  CREATE_UPDATE_DELETE: [
+    ActionEnum.CREATE,
+    ActionEnum.UPDATE,
+    ActionEnum.DELETE,
+  ],
 };
 
 export const permissions: Permission[] = [

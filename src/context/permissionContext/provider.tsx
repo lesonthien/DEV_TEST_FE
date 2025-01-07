@@ -12,7 +12,7 @@ export const ADMIN_PERMISSION = {
   role: UserRole.ADMIN,
   permissions: [
     {
-      module: ModulesName.PERMISSION_MANAGEMENT,
+      module: ModulesName.SYSTEM_SETTINGS_PERMISSIONS,
       actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
     },
   ],
@@ -21,26 +21,34 @@ export const ADMIN_PERMISSION = {
 export const SUPER_ADMIN_PERMISSION = {
   role: UserRole.SUPER_ADMIN,
   permissions: [
-    { module: ModulesName.DASHBOARD, actions: ActionForModules.DASHBOARD },
+    { module: ModulesName.DASHBOARD, actions: ActionForModules.ALL },
     {
-      module: ModulesName.SYSTEM,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+      module: ModulesName.SYSTEM_SETTINGS,
+      actions: ActionForModules.ALL,
     },
     {
-      module: ModulesName.PERMISSION_MANAGEMENT,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+      module: ModulesName.SYSTEM_SETTINGS_PERMISSIONS,
+      actions: ActionForModules.ALL,
     },
     {
-      module: ModulesName.COMPANY_LIST,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+      module: ModulesName.SYSTEM_SETTINGS_LIST_COMPANYS,
+      actions: ActionForModules.ALL,
     },
     {
-      module: ModulesName.SCREEN,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+      module: ModulesName.SYSTEM_SETTINGS_SCREENS,
+      actions: ActionForModules.ALL,
     },
     {
-      module: ModulesName.LOGS,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
+      module: ModulesName.SYSTEM_SETTINGS_LOGS,
+      actions: ActionForModules.ALL,
+    },
+    {
+      module: ModulesName.SYSTEM_SETTINGS_ROLES,
+      actions: ActionForModules.ALL,
+    },
+    {
+      module: ModulesName.SYSTEM_SETTINGS_ROLE_USERS,
+      actions: ActionForModules.ALL,
     },
   ],
 };

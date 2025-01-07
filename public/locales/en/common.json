@@ -58,7 +58,9 @@
     "destination_route": "Destination Route",
     "bank": "Bank",
     "gift": "Gift",
-    "customer_source": "Customer Source"
+    "customer_source": "Customer Source",
+    "roles": "Roles",
+    "role_users": "Role Users"
   },
   "reset": "Reset",
   "sub_total": "Sub total",

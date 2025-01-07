@@ -6,13 +6,15 @@ export const Routes = {
 
   // SYSTEM SETTING ROUTE
   SYSTEM_SETTINGS: '/system-settings',
-  PERMISSIONS_SYSTEM_SETTINGS: '/system-settings/permissions',
-  COMPANY_SYSTEM_SETTINGS: '/system-settings/companys',
-  SCREEN_SYSTEM_SETTINGS: '/system-settings/screens',
-  LOGS_SYSTEM_SETTINGS: '/system-settings/logs',
+  SYSTEM_SETTINGS_PERMISSIONS: '/system-settings/permissions',
+  SYSTEM_SETTINGS_COMPANYS: '/system-settings/companys',
+  SYSTEM_SETTINGS_SCREENS: '/system-settings/screens',
+  SYSTEM_SETTINGS_LOGS: '/system-settings/logs',
+  SYSTEM_SETTINGS_ROLES: '/system-settings/roles',
+  SYSTEM_SETTINGS_ROLE_USERS: '/system-settings/role-users',
 
   //BASIC DATA ROUTE
   BASIC_DATA: '/basic-data',
-  CONTRY_BASIC_DATA: '/basic-data/country',
-  DEPARTMENT_BASIC_DATA: '/basic-data/department',
+  BASIC_DATA_COUNTRY: '/basic-data/country',
+  BASIC_DATA_DEPARTMENT: '/basic-data/department',
 };
