@@ -15,7 +15,7 @@ const useColumns = () => {
       header: t('Role Name'),
     },
     {
-      accessorKey: 'userUpdated',
+      accessorKey: 'userUpdate',
       header: t('User Update'),
     },
     {
@@ -23,8 +23,8 @@ const useColumns = () => {
       header: t('Create Date'),
     },
     {
-      accessorKey: 'updatedDate',
-      header: t('Update Date'),
+      accessorKey: 'updateDate',
+      header: t('Update Time'),
     },
   ];
 

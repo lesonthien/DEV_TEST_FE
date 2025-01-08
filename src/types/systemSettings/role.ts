@@ -1,7 +1,7 @@
 export type Role = {
-    id: string
-    roleName: string
-    createdDate: string
-    userUpdated: string
-    updatedDate: string
-}
+  id: string;
+  roleName: string;
+  createdDate: string;
+  userUpdate: string;
+  updateDate: string;
+};

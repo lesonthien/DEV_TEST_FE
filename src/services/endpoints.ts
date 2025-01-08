@@ -15,8 +15,10 @@ export default {
   GET_LIST_SCREEN: '/system-settings/objm',
   // COMPANY
   GET_LIST_COMPANY: '/system-settings/factm',
-  // COMPANY
+  // ROLE
   GET_LIST_ROLE: '/system-settings/role',
+  // ROLE
+  GET_LIST_ROLE_USER: '/system-settings/role-user',
 
   // BASIC DATA
   GET_LIST_COUNTRY: '/basic-data/country',
