@@ -4,7 +4,9 @@ import endpoints from 'src/services/endpoints';
 import { ScreenRecord } from 'src/types/systemSettings/screen';
 import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 
-export type Request = PagingDataRequest & {};
+export type Request = PagingDataRequest & {
+  anceObj?: string;
+};
 
 export type Response = {
   data: PagingDataResponse<ScreenRecord>;

@@ -4,6 +4,7 @@ import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
 import PermissionsPage from 'src/components/pages/systemSettings/permissions';
+import { ScreenContextProvider } from 'src/components/pages/systemSettings/permissions/context/provider';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import MainLayout from 'src/layout/MainLayout/MainLayout';
 
@@ -21,7 +22,9 @@ const Page = () => {
         <title>{t('title')}</title>
       </Head>
       <Box display='grid'>
-        <PermissionsPage />
+        <ScreenContextProvider>
+          <PermissionsPage />
+        </ScreenContextProvider>
       </Box>
     </>
   );
