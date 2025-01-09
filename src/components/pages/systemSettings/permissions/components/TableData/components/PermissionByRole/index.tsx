@@ -51,6 +51,7 @@ export default function PermissionByRole() {
             ))}
           </TableRow>
         </TableHead>
+
         <TableBody>
           {screens.map((user) => (
             <TableRow key={user.id} hover sx={{ py: 2 }}>

@@ -1,19 +1,16 @@
 'use client';
 
-import React from 'react';
-import { Box, Paper, Grid, Typography } from '@mui/material';
-import useListRole from 'src/services/systemSettings/role/getListRole';
-import useListScreen from 'src/services/systemSettings/screen/getListScreen';
-import Spinner from 'src/components/material/Spinner';
-import { PADDING, SPACING } from 'src/constants/grid';
+import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
+import { Box, Paper, Typography } from '@mui/material';
+import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-import Divider from '@mui/material/Divider';
-import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
-import { useSelectedScreen } from '../../../../context/hooksContext';
+import Spinner from 'src/components/material/Spinner';
+import useListScreen from 'src/services/systemSettings/screen/getListScreen';
 import { ScreenRecord } from 'src/types/systemSettings/screen';
+import { useSelectedScreen } from '../../../../context/hooksContext';
 import { useAPIScreenContext } from '../../../../context/provider';
 
 export default function ScreenList() {
