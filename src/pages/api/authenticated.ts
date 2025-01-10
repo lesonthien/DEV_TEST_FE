@@ -14,7 +14,7 @@ export default withSession(async (request: NextIronRequest, res: NextApiResponse
       body = others;
     }
 
-    if (request.method == 'POST' || request.method == 'PUT') {
+    if (request.method == 'POST' || request.method == 'PUT' || request.method == 'PATCH') {
       const { url: link, ...others } = request.body;
       url = link;
       body = others;
@@ -33,8 +33,6 @@ export default withSession(async (request: NextIronRequest, res: NextApiResponse
       res.end();
       return;
     }
-
-    console.log(error.response.data);
 
     return res
       .status(error?.response?.data.statusCode || error?.response?.status || 500)

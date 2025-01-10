@@ -1,3 +1,5 @@
+import { ActionEnum, ScreenName, UserRole } from '../user';
+
 export type ScreenRecord = {
   id: string;
   objName: string;
@@ -16,4 +18,10 @@ export type ScreenRecord = {
   addTime: string;
   usrUpd: string;
   updTime: string;
+};
+
+export type PermissionByScreenNo = {
+  roleNo: UserRole;
+  objNo: ScreenName;
+  permissions: ActionEnum[];
 };

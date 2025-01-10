@@ -22,7 +22,7 @@ function ProfileView() {
         },
         permission: {
           permissions: [],
-          role: response.data.role,
+          role: response?.data?.role,
         },
       });
     });

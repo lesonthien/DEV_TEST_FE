@@ -14,6 +14,10 @@ export default {
   // SCREEN
   SYSTEM_SETTINGS_GET_LIST_SCREEN: '/system-settings/objm',
   SYSTEM_SETTINGS_CREATE_SCREEN: '/system-settings/objm',
+  // ROLE SAFE
+  SYSTEM_SETTINGS_GET_PERMISSION_SCREEN_BY_ROLE:
+    '/system-settings/role-safe/permission-by-screen-no/{objNo}',
+  SYSTEM_SETTINGS_UPDATE_PERMISSION_SCREEN_BY_ROLE: '/system-settings/role-safe/{id}/{objNo}',
   // COMPANY
   SYSTEM_SETTINGS_GET_LIST_COMPANY: '/system-settings/factm',
   // ROLE

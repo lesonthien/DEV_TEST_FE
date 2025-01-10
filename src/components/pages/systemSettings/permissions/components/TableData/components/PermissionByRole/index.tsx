@@ -16,6 +16,7 @@ import useListScreen from 'src/services/systemSettings/screen/getListScreen';
 import { ActionForModules } from 'src/types/user';
 import { useSelectedScreen } from '../../../../context/hooksContext';
 import PermissionsCheckbox from '../PermissionsCheckbox';
+import ScreenPermission from '../ScreenPermission';
 
 function PermissionByRole() {
   const screen = useSelectedScreen();
@@ -53,23 +54,8 @@ function PermissionByRole() {
         </TableHead>
 
         <TableBody>
-          {screens.map((user) => (
-            <TableRow key={user.id} hover sx={{ py: 2 }}>
-              <TableCell>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <Box>
-                    <Typography color='primary'>{user.objName}</Typography>
-                  </Box>
-                </Box>
-              </TableCell>
-              {roles.map((role) => (
-                <TableCell sx={{ py: 2 }} key={`${user.id}-${module}`}>
-                  <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                    <PermissionsCheckbox permissions={ActionForModules.ALL} role={role} />
-                  </Box>
-                </TableCell>
-              ))}
-            </TableRow>
+          {screens.map((screen) => (
+            <ScreenPermission screen={screen} key={screen.id} />
           ))}
         </TableBody>
       </Table>

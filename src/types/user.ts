@@ -88,17 +88,17 @@ export enum ActionEnum {
   EXPORT = 'export',
   READ = 'read',
   IMPORT = 'import',
+  ALL = 'all',
 }
 
 export const ActionForModules = {
   ALL: [
+    ActionEnum.ALL,
     ActionEnum.CREATE,
     ActionEnum.UPDATE,
     ActionEnum.DELETE,
     ActionEnum.PRINT,
     ActionEnum.EXPORT,
-    ActionEnum.READ,
-    ActionEnum.IMPORT,
   ],
   CREATE: [ActionEnum.CREATE],
   CREATE_UPDATE: [ActionEnum.CREATE, ActionEnum.UPDATE],
