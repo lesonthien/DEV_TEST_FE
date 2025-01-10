@@ -21,7 +21,7 @@ function ProfileView() {
           ...response.data,
         },
         permission: {
-          permissions: [],
+          permissions: response?.data?.permissions,
           role: response?.data?.role,
         },
       });

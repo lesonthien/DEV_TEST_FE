@@ -1,46 +1,7 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
-import { PermissionContext } from './hooksContext';
+import { Permission } from 'src/types/user';
 import { API, Actions, ActionsTypes, State } from './actions';
-import { ActionForModules, ScreenName, Permission, UserRole } from 'src/types/user';
-
-export const SUPER_ADMIN_PERMISSION = {
-  role: UserRole.SUPER_ADMIN,
-  permissions: [
-    { module: ScreenName.DASHBOARD, actions: ActionForModules.ALL },
-    {
-      module: ScreenName.SYSTEM_SETTINGS,
-      actions: ActionForModules.ALL,
-    },
-    {
-      module: ScreenName.SYSTEM_SETTINGS_PERMISSIONS,
-      actions: ActionForModules.ALL,
-    },
-    {
-      module: ScreenName.SYSTEM_SETTINGS_LIST_COMPANYS,
-      actions: ActionForModules.ALL,
-    },
-    {
-      module: ScreenName.SYSTEM_SETTINGS_SCREENS,
-      actions: ActionForModules.ALL,
-    },
-    {
-      module: ScreenName.SYSTEM_SETTINGS_LOGS,
-      actions: ActionForModules.ALL,
-    },
-    {
-      module: ScreenName.SYSTEM_SETTINGS_ROLES,
-      actions: ActionForModules.ALL,
-    },
-    {
-      module: ScreenName.SYSTEM_SETTINGS_ROLE_USERS,
-      actions: ActionForModules.ALL,
-    },
-    {
-      module: ScreenName.SYSTEM_SETTINGS_USERS,
-      actions: ActionForModules.ALL,
-    },
-  ],
-};
+import { PermissionContext } from './hooksContext';
 
 const initialState: State = {
   permission: {

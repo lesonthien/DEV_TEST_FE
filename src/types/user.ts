@@ -38,6 +38,7 @@ export enum UserRole {
 
 export enum ScreenName {
   DASHBOARD = 'dashboard',
+  DASHBOARD_PAGE = 'dashboard.page',
 
   // SYSTEM_SETTING_MODULE
   SYSTEM_SETTINGS = 'system_settings',
@@ -62,6 +63,8 @@ export enum ScreenName {
 
 export const ScreenOptions = [
   { value: ScreenName.DASHBOARD, label: 'Dashboard' },
+  { value: ScreenName.DASHBOARD_PAGE, label: 'Dashboard Page' },
+
   { value: ScreenName.SYSTEM_SETTINGS, label: 'System Settings' },
   { value: ScreenName.SYSTEM_SETTINGS_PERMISSIONS, label: 'System Settings Permissions' },
   { value: ScreenName.SYSTEM_SETTINGS_LIST_COMPANYS, label: 'System Settings Companys' },

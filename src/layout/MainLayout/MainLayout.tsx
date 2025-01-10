@@ -35,7 +35,7 @@ function ResponsiveDrawer(props: Props) {
       route: Routes.HOME,
       title: t('menu.dashboard'),
       subItems: [],
-      module: ScreenName.DASHBOARD,
+      module: ScreenName.DASHBOARD_PAGE,
     },
 
     {
@@ -49,12 +49,12 @@ function ResponsiveDrawer(props: Props) {
           title: t('menu.roles'),
           module: ScreenName.SYSTEM_SETTINGS_ROLES,
         },
-        {
-          icon: <Icon name='account' />,
-          route: Routes.SYSTEM_SETTINGS_ROLE_USERS,
-          title: t('menu.role_users'),
-          module: ScreenName.SYSTEM_SETTINGS_ROLE_USERS,
-        },
+        // {
+        //   icon: <Icon name='account' />,
+        //   route: Routes.SYSTEM_SETTINGS_ROLE_USERS,
+        //   title: t('menu.role_users'),
+        //   module: ScreenName.SYSTEM_SETTINGS_ROLE_USERS,
+        // },
         {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_USERS,
@@ -98,35 +98,42 @@ function ResponsiveDrawer(props: Props) {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_COUNTRY,
           title: t('menu.contry'),
+          module: ScreenName.BASIC_DATA_COUNTRY,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_DEPARTMENT,
           title: t('menu.department'),
+          module: ScreenName.BASIC_DATA_DEPARTMENT,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_DEPARTMENT,
           title: t('menu.regional_market'),
+          module: ScreenName.BASIC_DATA_REGIONAL_MARKET,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_DEPARTMENT,
+          module: ScreenName.BASIC_DATA_DESTINATION_ROUTE,
           title: t('menu.destination_route'),
         },
         {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_DEPARTMENT,
           title: t('menu.bank'),
+          module: ScreenName.BASIC_DATA_CBANK,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_DEPARTMENT,
+          module: ScreenName.BASIC_DATA_GIFT,
           title: t('menu.gift'),
         },
         {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_DEPARTMENT,
+          module: ScreenName.BASIC_DATA_CUSTOMER_SOURCE,
           title: t('menu.customer_source'),
         },
       ],
