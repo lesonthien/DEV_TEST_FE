@@ -8,7 +8,10 @@ export const Routes = {
   SYSTEM_SETTINGS: '/system-settings',
   SYSTEM_SETTINGS_PERMISSIONS: '/system-settings/permissions',
   SYSTEM_SETTINGS_COMPANYS: '/system-settings/companys',
+  // SCREEN
   SYSTEM_SETTINGS_SCREENS: '/system-settings/screens',
+  SYSTEM_SETTINGS_SCREEN_CREATE: '/system-settings/screens/create',
+
   SYSTEM_SETTINGS_LOGS: '/system-settings/logs',
   SYSTEM_SETTINGS_ROLES: '/system-settings/roles',
   SYSTEM_SETTINGS_ROLE_USERS: '/system-settings/role-users',

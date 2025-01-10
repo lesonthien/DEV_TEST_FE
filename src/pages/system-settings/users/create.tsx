@@ -3,7 +3,7 @@ import useTranslation from 'next-translate/useTranslation';
 import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
-import CreateUserPage from 'src/components/pages/systemSettings/users/createUserPage';
+import CreateUserPage from 'src/components/pages/systemSettings/users/CreatedUserPage';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import { ModuleContextProvider } from 'src/context/moduleContext/provider';
