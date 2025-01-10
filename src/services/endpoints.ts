@@ -17,8 +17,10 @@ export default {
   GET_LIST_COMPANY: '/system-settings/factm',
   // ROLE
   GET_LIST_ROLE: '/system-settings/role',
-  // ROLE
+  // ROLE_USER
   GET_LIST_ROLE_USER: '/system-settings/role-user',
+  // USER
+  GET_LIST_USER: '/users',
 
   // BASIC DATA
   GET_LIST_COUNTRY: '/basic-data/country',

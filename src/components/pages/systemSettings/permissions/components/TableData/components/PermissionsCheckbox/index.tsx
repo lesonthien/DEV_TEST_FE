@@ -4,6 +4,8 @@ import { startCase } from 'lodash';
 import { Role } from 'src/types/systemSettings/role';
 
 const PermissionsCheckbox = ({ role, permissions }: { role: Role; permissions: string[] }) => {
+  console.log({ role });
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column' }}>
       {permissions.map((permission) => (

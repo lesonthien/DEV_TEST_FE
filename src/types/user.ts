@@ -1,3 +1,5 @@
+import { Role } from './systemSettings/role';
+
 export type UserProfile = {
   profile: UserInfo;
   permission: Permission;
@@ -13,6 +15,10 @@ export type UserInfo = {
   uid: number;
   note: string;
   role: string;
+};
+
+export type UserRecord = UserInfo & {
+  roleInfo?: Role;
 };
 
 export type Permission = {
@@ -44,6 +50,8 @@ export enum ModulesName {
   SYSTEM_SETTINGS_LOGS = 'system_settings.logs',
   SYSTEM_SETTINGS_ROLES = 'system_settings.roles',
   SYSTEM_SETTINGS_ROLE_USERS = 'system_settings.role_users',
+  SYSTEM_SETTINGS_USERS = 'system_settings.users',
+
   // BASIC_DATA_MODULE
   BASIC_DATA = 'basic_data',
 }
@@ -66,20 +74,11 @@ export const ActionForModules = {
     ActionEnum.PRINT,
     ActionEnum.EXPORT,
     ActionEnum.READ,
-    ActionEnum.IMPORT
+    ActionEnum.IMPORT,
   ],
-  CREATE: [
-    ActionEnum.CREATE,
-  ],
-  CREATE_UPDATE: [
-    ActionEnum.CREATE,
-    ActionEnum.UPDATE,
-  ],
-  CREATE_UPDATE_DELETE: [
-    ActionEnum.CREATE,
-    ActionEnum.UPDATE,
-    ActionEnum.DELETE,
-  ],
+  CREATE: [ActionEnum.CREATE],
+  CREATE_UPDATE: [ActionEnum.CREATE, ActionEnum.UPDATE],
+  CREATE_UPDATE_DELETE: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
 };
 
 export const permissions: Permission[] = [

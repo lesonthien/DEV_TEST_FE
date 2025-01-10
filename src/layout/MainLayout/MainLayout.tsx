@@ -57,6 +57,12 @@ function ResponsiveDrawer(props: Props) {
         },
         {
           icon: <Icon name='account' />,
+          route: Routes.SYSTEM_SETTINGS_USERS,
+          title: t('menu.users'),
+          module: ModulesName.SYSTEM_SETTINGS_USERS,
+        },
+        {
+          icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_PERMISSIONS,
           title: t('menu.permissions'),
           module: ModulesName.SYSTEM_SETTINGS_PERMISSIONS,

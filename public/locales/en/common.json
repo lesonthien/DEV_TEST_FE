@@ -60,7 +60,8 @@
     "gift": "Gift",
     "customer_source": "Customer Source",
     "roles": "Roles",
-    "role_users": "Role Users"
+    "role_users": "Role Users",
+    "users": "Users"
   },
   "reset": "Reset",
   "sub_total": "Sub total",
