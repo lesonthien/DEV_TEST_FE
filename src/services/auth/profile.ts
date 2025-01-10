@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'src/redux/types';
 import { SET_USER_PROFILE } from 'src/redux/userProfile/userProfileType';
+import { UserRole } from 'src/types/user';
 
 export type ResponseUserProfile = {
   data: {
@@ -15,7 +16,7 @@ export type ResponseUserProfile = {
     state: number;
     uid: number;
     note: string;
-    role: string;
+    role: UserRole;
   };
 };
 

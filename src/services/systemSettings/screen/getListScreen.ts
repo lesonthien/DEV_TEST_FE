@@ -15,7 +15,7 @@ export type Response = {
 export function getListScreen(request: Request): Promise<Response> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
-      url: endpoints.GET_LIST_SCREEN,
+      url: endpoints.SYSTEM_SETTINGS_GET_LIST_SCREEN,
       ...request,
     },
   });
@@ -23,7 +23,7 @@ export function getListScreen(request: Request): Promise<Response> {
 
 const useListScreen = (request: Request) => {
   const { data, ...others } = useQuery({
-    queryKey: [endpoints.GET_LIST_SCREEN, request],
+    queryKey: [endpoints.SYSTEM_SETTINGS_GET_LIST_SCREEN, request],
     queryFn: () => getListScreen(request),
   });
 

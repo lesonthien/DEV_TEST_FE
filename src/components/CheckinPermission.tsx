@@ -1,6 +1,6 @@
 import { useModuleContext } from 'src/context/moduleContext/hooksContext';
 import { usePermissionContext } from 'src/context/permissionContext/hooksContext';
-import { ModulesName, ActionEnum } from 'src/types/user';
+import { ModulesName, ActionEnum, UserRole } from 'src/types/user';
 
 const CheckinPermission = ({
   children,
@@ -13,16 +13,19 @@ const CheckinPermission = ({
 }) => {
   const contextModule = useModuleContext();
   const selectedModule = module || contextModule;
-  const { permissions } = usePermissionContext();
-
+  const { permissions, role } = usePermissionContext();
   const permission = permissions.find((permission) => permission.module === selectedModule);
+
+  if (role === UserRole.SUPER_ADMIN) {
+    return children;
+  }
 
   if (!permission || !permission.actions.length) {
     return null;
   }
 
   if (permission.actions.some((action) => actions.includes(action))) {
-    return <div>{children}</div>;
+    return children;
   }
 
   return null;

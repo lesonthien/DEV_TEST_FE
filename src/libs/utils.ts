@@ -1,4 +1,5 @@
 import Cookies from 'js-cookie';
+import { replace } from 'lodash';
 import { LANGUAGE_EN } from 'src/constants/constants';
 
 export const formatString = (value: string, variables: any) => {
@@ -89,3 +90,7 @@ export function convertMoneyToNumber(stringWithCommas = '0'): number {
 
   return number;
 }
+
+export const phoneNumberToString = (phoneNumber: string) => {
+  return phoneNumber.replaceAll(' ', '');
+};

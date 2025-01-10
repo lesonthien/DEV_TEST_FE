@@ -12,15 +12,16 @@ export default {
   // SYSTEM SETTINGS
   SYSTEM_SETTINGS: '/system-settings',
   // SCREEN
-  GET_LIST_SCREEN: '/system-settings/objm',
+  SYSTEM_SETTINGS_GET_LIST_SCREEN: '/system-settings/objm',
   // COMPANY
-  GET_LIST_COMPANY: '/system-settings/factm',
+  SYSTEM_SETTINGS_GET_LIST_COMPANY: '/system-settings/factm',
   // ROLE
-  GET_LIST_ROLE: '/system-settings/role',
+  SYSTEM_SETTINGS_GET_LIST_ROLE: '/system-settings/role',
   // ROLE_USER
-  GET_LIST_ROLE_USER: '/system-settings/role-user',
+  SYSTEM_SETTINGS_GET_LIST_ROLE_USER: '/system-settings/role-user',
   // USER
-  GET_LIST_USER: '/users',
+  SYSTEM_SETTINGS_GET_LIST_USER: '/users',
+  SYSTEM_SETTINGS_CREATE_USER: '/users/create',
 
   // BASIC DATA
   GET_LIST_COUNTRY: '/basic-data/country',

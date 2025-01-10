@@ -12,7 +12,9 @@ export const Routes = {
   SYSTEM_SETTINGS_LOGS: '/system-settings/logs',
   SYSTEM_SETTINGS_ROLES: '/system-settings/roles',
   SYSTEM_SETTINGS_ROLE_USERS: '/system-settings/role-users',
+  //USER
   SYSTEM_SETTINGS_USERS: '/system-settings/users',
+  SYSTEM_SETTINGS_CREATE_USER: '/system-settings/users/create',
 
   //BASIC DATA ROUTE
   BASIC_DATA: '/basic-data',

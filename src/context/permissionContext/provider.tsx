@@ -1,22 +1,7 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { PermissionContext } from './hooksContext';
 import { API, Actions, ActionsTypes, State } from './actions';
-import { ActionEnum, ActionForModules, ModulesName, Permission, UserRole } from 'src/types/user';
-
-export const SELLER_PERMISSION = {
-  role: UserRole.SELLER,
-  permissions: [],
-};
-
-export const ADMIN_PERMISSION = {
-  role: UserRole.ADMIN,
-  permissions: [
-    {
-      module: ModulesName.SYSTEM_SETTINGS_PERMISSIONS,
-      actions: [ActionEnum.CREATE, ActionEnum.UPDATE, ActionEnum.DELETE],
-    },
-  ],
-};
+import { ActionForModules, ModulesName, Permission, UserRole } from 'src/types/user';
 
 export const SUPER_ADMIN_PERMISSION = {
   role: UserRole.SUPER_ADMIN,
@@ -50,11 +35,18 @@ export const SUPER_ADMIN_PERMISSION = {
       module: ModulesName.SYSTEM_SETTINGS_ROLE_USERS,
       actions: ActionForModules.ALL,
     },
+    {
+      module: ModulesName.SYSTEM_SETTINGS_USERS,
+      actions: ActionForModules.ALL,
+    },
   ],
 };
 
 const initialState: State = {
-  permission: SUPER_ADMIN_PERMISSION,
+  permission: {
+    permissions: [],
+    role: '',
+  },
 };
 
 const reducer = (state: State, action: Actions): State => {

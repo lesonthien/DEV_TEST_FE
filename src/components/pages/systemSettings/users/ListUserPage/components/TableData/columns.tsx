@@ -1,3 +1,4 @@
+import { Typography } from '@mui/material';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
 import { UserRecord } from 'src/types/user';
@@ -7,8 +8,11 @@ const useColumns = () => {
 
   const columns: MRT_ColumnDef<UserRecord>[] = [
     {
-      accessorKey: 'roleInfo.roleName',
+      accessorKey: 'role.roleName',
       header: t('Role'),
+      Cell: ({ row }) => {
+        return <Typography>{row.original.roleInfo?.roleName}</Typography>;
+      },
     },
     {
       accessorKey: 'username',

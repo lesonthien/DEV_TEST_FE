@@ -1,3 +1,4 @@
+import { colors } from '@mui/material';
 import {
   MaterialReactTable,
   MRT_ColumnDef,
@@ -6,17 +7,26 @@ import {
   useMaterialReactTable,
 } from 'material-react-table';
 import { useEffect, useMemo, useState } from 'react';
-import PagingTable from './PagingTable';
-import { colors } from '@mui/material';
-import { useLoading } from 'src/context/filterContext/hooksContext';
+import { useData } from 'src/context/dataContext/hooksContext';
+import { useLimit, useLoading } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
+import PagingTable from './PagingTable';
 
 export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {};
 
 export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
+  // const page = usePage();
+  const limit = useLimit();
+  const { total } = useData();
+  const isLoading = useLoading();
+
   const columns = useMemo<MRT_ColumnDef<T>[]>(() => props.columns, [props.columns]);
   const [sorting, setSorting] = useState<any[]>([]);
-  const isLoading = useLoading();
+  // const [pagination, setPagination] = useState<MRT_PaginationState>({
+  //   pageIndex: page,
+  //   pageSize: 20,
+  // });
+
   const { onUpdateSort } = useAPIFilterContext();
 
   const table = useMaterialReactTable({
@@ -50,6 +60,8 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
       sorting,
     },
     onSortingChange: setSorting as any,
+    // onPaginationChange: setPagination as any,
+    pageCount: Math.round(total / limit) + 1,
   });
 
   useEffect(() => {
@@ -61,7 +73,6 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
   return (
     <>
       <MaterialReactTable table={table} />
-
       <PagingTable />
     </>
   );

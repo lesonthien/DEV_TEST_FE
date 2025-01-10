@@ -59,7 +59,6 @@ const AutoComplete = <E extends unknown = string | number>(props: Props<E>) => {
         <TextField
           {...params}
           label={label}
-          variant='outlined'
           required={required}
           error={error}
           helperText={helperText}

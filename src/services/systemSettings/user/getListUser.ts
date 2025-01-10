@@ -13,7 +13,7 @@ export type Response = {
 export function getListUser(request: Request): Promise<Response> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
-      url: endpoints.GET_LIST_USER,
+      url: endpoints.SYSTEM_SETTINGS_GET_LIST_USER,
       ...request,
     },
   });
@@ -21,7 +21,7 @@ export function getListUser(request: Request): Promise<Response> {
 
 const useListUser = (request: Request) => {
   const { data, ...others } = useQuery({
-    queryKey: [endpoints.GET_LIST_USER, request],
+    queryKey: [endpoints.SYSTEM_SETTINGS_GET_LIST_USER, request],
     queryFn: () => getListUser(request),
   });
 

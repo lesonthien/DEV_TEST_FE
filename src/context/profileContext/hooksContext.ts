@@ -3,20 +3,11 @@ import { State } from './actions';
 
 export const ProfileContext = createContext<State['data']>({
   profile: {
-    userInfo: {
-      avatar: '',
-      dob: '',
-      first_name: '',
-      gender: 0,
-      last_name: '',
-      user_id: '',
-    },
     permission: {
-      role: '',
       permissions: [],
+      role: '',
     },
-    username: '',
-    phone: '',
+    profile: {} as any,
   },
   loading: false,
 });

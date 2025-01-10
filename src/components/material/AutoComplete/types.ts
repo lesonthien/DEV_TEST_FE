@@ -10,7 +10,7 @@ export type Props<E> = Omit<
   itemProps?: any;
   options: E[];
   getItemLabel?: (e: E) => React.ReactNode;
-  getItemValue?: (e: E) => string | number;
+  getItemValue?: (e: E) => string | number | E;
   error?: boolean;
   helperText?: React.ReactNode;
   label?: React.ReactNode;
