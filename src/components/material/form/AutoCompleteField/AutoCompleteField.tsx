@@ -4,7 +4,7 @@ import AutoComplete from 'src/components/material/AutoComplete';
 import { Props } from './types';
 
 const AutoCompleteField = <E extends unknown = string | number>(props: Props<E>) => {
-  const { name, helperText, ...others } = props;
+  const { name, helperText, onChange: onChangeProps = () => {}, ...others } = props;
 
   return (
     <Controller
@@ -15,7 +15,11 @@ const AutoCompleteField = <E extends unknown = string | number>(props: Props<E>)
           error={invalid}
           helperText={invalid ? error?.message || '' : helperText}
           value={value}
-          onChange={(_e, newVal) => onChange(newVal)}
+          onChange={(_e, newVal) => {
+            onChangeProps(_e, newVal);
+
+            onChange(newVal);
+          }}
           onBlur={onBlur}
         />
       )}

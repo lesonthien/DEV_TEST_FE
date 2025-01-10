@@ -35,7 +35,6 @@ const PickLayout = ({ isPublic, children }: { isPublic: boolean; children: React
 function App({ Component, pageProps, router }: AppProps) {
   useSetLocale();
 
-
   return (
     <>
       <Head>

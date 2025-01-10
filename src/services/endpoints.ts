@@ -13,6 +13,7 @@ export default {
   SYSTEM_SETTINGS: '/system-settings',
   // SCREEN
   SYSTEM_SETTINGS_GET_LIST_SCREEN: '/system-settings/objm',
+  SYSTEM_SETTINGS_CREATE_SCREEN: '/system-settings/objm',
   // COMPANY
   SYSTEM_SETTINGS_GET_LIST_COMPANY: '/system-settings/factm',
   // ROLE

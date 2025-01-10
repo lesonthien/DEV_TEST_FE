@@ -13,11 +13,11 @@ import {
 import Spinner from 'src/components/material/Spinner';
 import useListRole from 'src/services/systemSettings/role/getListRole';
 import useListScreen from 'src/services/systemSettings/screen/getListScreen';
-import { ActionEnum, ActionForModules } from 'src/types/user';
+import { ActionForModules } from 'src/types/user';
 import { useSelectedScreen } from '../../../../context/hooksContext';
 import PermissionsCheckbox from '../PermissionsCheckbox';
 
-export default function PermissionByRole() {
+function PermissionByRole() {
   const screen = useSelectedScreen();
   const {
     data: screens,
@@ -75,4 +75,10 @@ export default function PermissionByRole() {
       </Table>
     </TableContainer>
   );
+}
+
+export default function PermissionByRoleContainer() {
+  const screen = useSelectedScreen();
+
+  if (screen) return <PermissionByRole />;
 }

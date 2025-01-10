@@ -1,118 +1,102 @@
 import { Box, Paper, Typography } from '@mui/material';
 import useTranslation from 'next-translate/useTranslation';
-import { useRouter } from 'next/router';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import CheckinPermission from 'src/components/CheckinPermission';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
+import AutoCompleteField from 'src/components/material/form/AutoCompleteField';
 import FormTextField from 'src/components/material/form/FormTextField';
-import PasswordField from 'src/components/material/form/PasswordField';
-import PhoneNumberField from 'src/components/material/form/PhoneNumberField';
-import { AutoCompleteCompanyField } from 'src/components/ui/AutoCompleteCompany';
-import { AutoCompleteRoleField } from 'src/components/ui/AutoCompleteRole';
+import { AutoCompleteScreenField } from 'src/components/ui/AutoCompleteScreen';
 import { SPACING } from 'src/constants/grid';
-import { Routes } from 'src/constants/route';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
-import useCreateUser from 'src/services/systemSettings/user/createUser';
-import { ActionEnum } from 'src/types/user';
-import { CreateUserFormRequest } from './types';
+import { ScreenOptions } from 'src/types/user';
+import { CreateScreenFormRequest } from './types';
 import { validation } from './validation';
-import { phoneNumberToString } from 'src/libs/utils';
+import useCreateScreen from 'src/services/systemSettings/screen/createScreen';
+import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
+import { isArray } from 'lodash';
 
 export default function CreateScreenPage() {
-  const router = useRouter();
-  const { mutation, loading } = useCreateUser();
   const { t } = useTranslation();
-
   const resolver = useYupValidationResolver(validation);
-  const methods = useForm<CreateUserFormRequest>({
+  const methods = useForm<CreateScreenFormRequest>({
     resolver,
-    defaultValues: {
-      confirmPassword: '',
-      firstName: '',
-      lastName: '',
-      username: '',
-      password: '',
-      fact: {
-        factId: '',
-        factName: '',
-      },
-      email: '',
-      phoneNumber: '',
-    },
   });
+  const { mutateAsync, status } = useCreateScreen();
+  const { enqueueSnackbar } = useSnackbar();
 
   const handleSubmit = useCallback(
-    (values: CreateUserFormRequest) => {
-      mutation({
-        ...values,
-        role: values.role.id,
-        factNo: values.fact.factId,
-        phoneNumber: phoneNumberToString(values.phoneNumber),
-      }).then(() => {
-        router.push(Routes.SYSTEM_SETTINGS_USERS);
-      });
+    (values: CreateScreenFormRequest) => {
+      mutateAsync({
+        anceObj: values.anceObj?.id,
+        id: values.id,
+        objLevel: Number(values.objLevel),
+        objName: values.obj.label,
+      })
+        .then(() => {
+          enqueueSnackbar('Create screen success!', { variant: 'success' });
+        })
+        .catch((error) => {
+          if (isArray(error.response.data.message)) {
+            error.response.data.message.forEach((item: string) => {
+              enqueueSnackbar(item, {
+                variant: 'error',
+              });
+            });
+            return;
+          }
+          enqueueSnackbar('Create screen failed!', {
+            variant: 'error',
+          });
+        });
     },
-    [mutation, router],
+    [enqueueSnackbar, mutateAsync],
   );
 
   return (
     <Box sx={{ position: 'relative' }}>
       <Box component={Paper} py={5} px={10}>
         <Typography textAlign='center' variant='h2'>
-          Create User
+          Create Screen
         </Typography>
 
         <Box mt={2} component='form'>
           <FormProvider {...methods}>
             <Box display='grid' gap={SPACING.md}>
               <FormTextField
-                name='firstName'
-                label={t('common:first_name')}
+                name='id'
+                label={t('Screen No')}
+                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
+                disabled
+              />
+
+              <AutoCompleteField
+                name='obj'
+                options={ScreenOptions}
+                label={t('Screen Name')}
+                getItemLabel={(item) => item.label}
+                getItemValue={(item) => item}
+                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
+                onChange={(_e, value: any) => {
+                  if (value) {
+                    methods.setValue('id', value?.value);
+                  }
+                }}
+              />
+
+              <FormTextField
+                name='winNo'
+                label={t('Win No')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
 
               <FormTextField
-                name='lastName'
-                label={t('common:last_name')}
-                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
-              />
-              <FormTextField
-                name='username'
-                label={t('common:username')}
+                name='objLevel'
+                label={t('Level Screen')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
 
-              <PasswordField
-                name='password'
-                label={t('common:password')}
-                InputProps={{ startAdornment: <Icon name='password' /> }}
-              />
-
-              <PasswordField
-                name='confirmPassword'
-                label={t('common:confirm_password')}
-                InputProps={{ startAdornment: <Icon name='password' /> }}
-              />
-
-              <FormTextField
-                name='email'
-                label={t('common:email')}
-                InputProps={{ startAdornment: <Icon name='mail' /> }}
-              />
-
-              <AutoCompleteRoleField name='role' />
-
-              <PhoneNumberField
-                name='phoneNumber'
-                label={t('common:phone_number')}
-                InputProps={{ startAdornment: <Icon name='phone' /> }}
-              />
-
-              <CheckinPermission actions={[ActionEnum.CREATE, ActionEnum.UPDATE]}>
-                <AutoCompleteCompanyField name='fact' />
-              </CheckinPermission>
+              <AutoCompleteScreenField name='anceObj' label={t('Parent Screen')} />
             </Box>
 
             <Box mt={2}>
@@ -121,7 +105,7 @@ export default function CreateScreenPage() {
                 fullWidth
                 type='submit'
                 onClick={methods.handleSubmit(handleSubmit)}
-                loading={loading}
+                loading={status === 'pending'}
               />
             </Box>
           </FormProvider>

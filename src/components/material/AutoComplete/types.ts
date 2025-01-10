@@ -16,4 +16,5 @@ export type Props<E> = Omit<
   label?: React.ReactNode;
   required?: boolean;
   InputProps?: InputProps;
+  onChange?(e: any, value: E | NonNullable<string | E> | (string | E)[] | null): void;
 };

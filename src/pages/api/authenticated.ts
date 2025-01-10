@@ -25,7 +25,7 @@ export default withSession(async (request: NextIronRequest, res: NextApiResponse
       url,
       data: body,
     });
-    res.status(data?.status).send(data?.data || []);
+    return res.status(data?.status).send(data?.data || []);
   } catch (error: any) {
     if (error?.response?.data.statusCode === 401 || error?.response?.status === 401) {
       request.session?.destroy();
@@ -34,8 +34,10 @@ export default withSession(async (request: NextIronRequest, res: NextApiResponse
       return;
     }
 
-    res
-      .status(error?.response?.data.statusCode || error?.response.status || 500)
+    console.log(error.response.data);
+
+    return res
+      .status(error?.response?.data.statusCode || error?.response?.status || 500)
       .send(error?.response?.data || []);
   }
 });

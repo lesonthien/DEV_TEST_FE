@@ -1,9 +1,8 @@
 import { createContext, useContext } from 'react';
-import { ModulesName, } from 'src/types/user';
-
+import { ScreenName } from 'src/types/user';
 
 export interface State {
-  module?: ModulesName;
+  module?: ScreenName;
 }
 
 export const ModuleContext = createContext<State['module']>(undefined);

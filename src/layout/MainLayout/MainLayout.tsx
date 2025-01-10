@@ -13,7 +13,7 @@ import { LayoutContextProvider } from 'src/context/layoutContext/provider';
 import { usePermissionContext } from 'src/context/permissionContext/hooksContext';
 import { PermissionContextProvider } from 'src/context/permissionContext/provider';
 import { ProfileContextProvider } from 'src/context/profileContext/provider';
-import { ModulesName, UserRole } from 'src/types/user';
+import { ScreenName, UserRole } from 'src/types/user';
 import Header from './header/header';
 import { DrawerItemProps } from './navigation/components/drawerItem/types';
 import Navigation from './navigation/navigation';
@@ -35,7 +35,7 @@ function ResponsiveDrawer(props: Props) {
       route: Routes.HOME,
       title: t('menu.dashboard'),
       subItems: [],
-      module: ModulesName.DASHBOARD,
+      module: ScreenName.DASHBOARD,
     },
 
     {
@@ -47,46 +47,46 @@ function ResponsiveDrawer(props: Props) {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_ROLES,
           title: t('menu.roles'),
-          module: ModulesName.SYSTEM_SETTINGS_ROLES,
+          module: ScreenName.SYSTEM_SETTINGS_ROLES,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_ROLE_USERS,
           title: t('menu.role_users'),
-          module: ModulesName.SYSTEM_SETTINGS_ROLE_USERS,
+          module: ScreenName.SYSTEM_SETTINGS_ROLE_USERS,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_USERS,
           title: t('menu.users'),
-          module: ModulesName.SYSTEM_SETTINGS_USERS,
+          module: ScreenName.SYSTEM_SETTINGS_USERS,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_PERMISSIONS,
           title: t('menu.permissions'),
-          module: ModulesName.SYSTEM_SETTINGS_PERMISSIONS,
+          module: ScreenName.SYSTEM_SETTINGS_PERMISSIONS,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_COMPANYS,
           title: t('menu.company_list'),
-          module: ModulesName.SYSTEM_SETTINGS_LIST_COMPANYS,
+          module: ScreenName.SYSTEM_SETTINGS_LIST_COMPANYS,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_SCREENS,
           title: t('menu.screen_list'),
-          module: ModulesName.SYSTEM_SETTINGS_SCREENS,
+          module: ScreenName.SYSTEM_SETTINGS_SCREENS,
         },
         {
           icon: <Icon name='account' />,
           route: Routes.SYSTEM_SETTINGS_LOGS,
           title: t('menu.logs'),
-          module: ModulesName.SYSTEM_SETTINGS_LOGS,
+          module: ScreenName.SYSTEM_SETTINGS_LOGS,
         },
       ],
-      module: ModulesName.SYSTEM_SETTINGS,
+      module: ScreenName.SYSTEM_SETTINGS,
       route: Routes.SYSTEM_SETTINGS,
     },
     {
@@ -130,7 +130,7 @@ function ResponsiveDrawer(props: Props) {
           title: t('menu.customer_source'),
         },
       ],
-      module: ModulesName.BASIC_DATA,
+      module: ScreenName.BASIC_DATA,
       route: Routes.BASIC_DATA,
     },
   ];

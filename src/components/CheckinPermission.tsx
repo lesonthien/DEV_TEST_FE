@@ -1,6 +1,6 @@
 import { useModuleContext } from 'src/context/moduleContext/hooksContext';
 import { usePermissionContext } from 'src/context/permissionContext/hooksContext';
-import { ModulesName, ActionEnum, UserRole } from 'src/types/user';
+import { ScreenName, ActionEnum, UserRole } from 'src/types/user';
 
 const CheckinPermission = ({
   children,
@@ -8,7 +8,7 @@ const CheckinPermission = ({
   actions,
 }: {
   children: React.ReactNode;
-  module?: ModulesName;
+  module?: ScreenName;
   actions: ActionEnum[];
 }) => {
   const contextModule = useModuleContext();

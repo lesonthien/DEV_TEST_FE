@@ -36,10 +36,7 @@ export enum UserRole {
   SUPER_ADMIN = 'super_admin',
 }
 
-export enum ModulesName {
-  USER = 'user',
-  ROLE = 'role',
-  PERMISSION = 'permission',
+export enum ScreenName {
   DASHBOARD = 'dashboard',
 
   // SYSTEM_SETTING_MODULE
@@ -54,7 +51,34 @@ export enum ModulesName {
 
   // BASIC_DATA_MODULE
   BASIC_DATA = 'basic_data',
+  BASIC_DATA_COUNTRY = 'basic_data.country',
+  BASIC_DATA_DEPARTMENT = 'basic_data.department',
+  BASIC_DATA_REGIONAL_MARKET = 'basic_data.regional_market',
+  BASIC_DATA_DESTINATION_ROUTE = 'basic_data.destination_route',
+  BASIC_DATA_CBANK = 'basic_data.bank',
+  BASIC_DATA_GIFT = 'basic_data.gift',
+  BASIC_DATA_CUSTOMER_SOURCE = 'basic_data.customer_source',
 }
+
+export const ScreenOptions = [
+  { value: ScreenName.DASHBOARD, label: 'Dashboard' },
+  { value: ScreenName.SYSTEM_SETTINGS, label: 'System Settings' },
+  { value: ScreenName.SYSTEM_SETTINGS_PERMISSIONS, label: 'System Settings Permissions' },
+  { value: ScreenName.SYSTEM_SETTINGS_LIST_COMPANYS, label: 'System Settings Companys' },
+  { value: ScreenName.SYSTEM_SETTINGS_SCREENS, label: 'System Settings Screens' },
+  { value: ScreenName.SYSTEM_SETTINGS_LOGS, label: 'System Settings Logs' },
+  { value: ScreenName.SYSTEM_SETTINGS_ROLES, label: 'System Settings Roles' },
+  { value: ScreenName.SYSTEM_SETTINGS_ROLE_USERS, label: 'System Settings Role Users' },
+  { value: ScreenName.SYSTEM_SETTINGS_USERS, label: 'System Settings Users' },
+  { value: ScreenName.BASIC_DATA, label: 'Basic Data' },
+  { value: ScreenName.BASIC_DATA_COUNTRY, label: 'Basic Country' },
+  { value: ScreenName.BASIC_DATA_DEPARTMENT, label: 'Basic Department' },
+  { value: ScreenName.BASIC_DATA_REGIONAL_MARKET, label: 'Basic Regional Market' },
+  { value: ScreenName.BASIC_DATA_DESTINATION_ROUTE, label: 'Basic Destination Route' },
+  { value: ScreenName.BASIC_DATA_CBANK, label: 'Basic Bank' },
+  { value: ScreenName.BASIC_DATA_GIFT, label: 'Basic Gift' },
+  { value: ScreenName.BASIC_DATA_CUSTOMER_SOURCE, label: 'Basic Customer Source' },
+];
 
 export enum ActionEnum {
   CREATE = 'create',

@@ -7,7 +7,7 @@ import CreateScreenPage from 'src/components/pages/systemSettings/screens/Create
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import { ModuleContextProvider } from 'src/context/moduleContext/provider';
-import { ModulesName } from 'src/types/user';
+import { ScreenName } from 'src/types/user';
 
 const Page = () => {
   const { t } = useTranslation('home');
@@ -26,7 +26,7 @@ const Page = () => {
         <title>{t('title')}</title>
       </Head>
 
-      <ModuleContextProvider module={ModulesName.SYSTEM_SETTINGS_SCREENS}>
+      <ModuleContextProvider module={ScreenName.SYSTEM_SETTINGS_SCREENS}>
         <Box display='grid' justifyContent='center'>
           <Box width={600}>
             <CreateScreenPage />
