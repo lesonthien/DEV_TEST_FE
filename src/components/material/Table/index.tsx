@@ -40,7 +40,7 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
       };
     },
     enableRowNumbers: true,
-    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 330px)' } },
+    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 240px)' } },
     enableBottomToolbar: false,
     ...props,
     enableColumnOrdering: false,

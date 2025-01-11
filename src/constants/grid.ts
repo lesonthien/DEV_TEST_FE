@@ -1,7 +1,7 @@
 export const SPACING = {
   xs: 1,
   sm: 1,
-  md: 2,
+  md: 1.5,
   lg: 2,
 };
 

@@ -26,7 +26,7 @@ const data = [
 const Destination = () => {
   return (
     <Table
-      columns={[{ header: 'Tour Name', accessorKey: 'name', enableColumnActions: false }]}
+      columns={[{ header: 'Destination', accessorKey: 'name', enableColumnActions: false }]}
       data={data}
       enableExpandAll={true}
       enableToolbarInternalActions={false}

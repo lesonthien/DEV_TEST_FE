@@ -14,7 +14,16 @@ export default function PagingTable() {
   const { total } = useData();
 
   return (
-    <Box component={Paper} display='flex' justifyContent='center'>
+    <Box
+      component={Paper}
+      display='flex'
+      justifyContent='center'
+      sx={{
+        '& .MuiToolbar-root': {
+          p: 0,
+        },
+      }}
+    >
       <TablePagination
         component='div'
         count={total}
