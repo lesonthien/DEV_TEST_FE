@@ -59,6 +59,10 @@ export enum ScreenName {
   BASIC_DATA_CBANK = 'basic_data.bank',
   BASIC_DATA_GIFT = 'basic_data.gift',
   BASIC_DATA_CUSTOMER_SOURCE = 'basic_data.customer_source',
+
+  // MANAGEMENT_TOUR
+  MANAGEMENT_TOUR = 'managenment_tour',
+  MANAGEMENT_TOUR_LIST = 'managenment_tour.tour_list',
 }
 
 export const ScreenOptions = [
@@ -73,6 +77,7 @@ export const ScreenOptions = [
   { value: ScreenName.SYSTEM_SETTINGS_ROLES, label: 'System Settings Roles' },
   { value: ScreenName.SYSTEM_SETTINGS_ROLE_USERS, label: 'System Settings Role Users' },
   { value: ScreenName.SYSTEM_SETTINGS_USERS, label: 'System Settings Users' },
+
   { value: ScreenName.BASIC_DATA, label: 'Basic Data' },
   { value: ScreenName.BASIC_DATA_COUNTRY, label: 'Basic Country' },
   { value: ScreenName.BASIC_DATA_DEPARTMENT, label: 'Basic Department' },
@@ -81,6 +86,9 @@ export const ScreenOptions = [
   { value: ScreenName.BASIC_DATA_CBANK, label: 'Basic Bank' },
   { value: ScreenName.BASIC_DATA_GIFT, label: 'Basic Gift' },
   { value: ScreenName.BASIC_DATA_CUSTOMER_SOURCE, label: 'Basic Customer Source' },
+
+  { value: ScreenName.MANAGEMENT_TOUR, label: 'Management Tour' },
+  { value: ScreenName.MANAGEMENT_TOUR_LIST, label: 'Management Tour List' },
 ];
 
 export enum ActionEnum {
@@ -111,7 +119,6 @@ export const ActionForModules = {
 export const permissions: Permission[] = [
   {
     role: UserRole.SUPER_ADMIN,
-    //ALL permissions
     permissions: [],
   },
 ];

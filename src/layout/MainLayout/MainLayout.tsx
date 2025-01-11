@@ -139,6 +139,20 @@ function ResponsiveDrawer(props: Props) {
       ],
       module: ScreenName.BASIC_DATA,
     },
+    {
+      showDivider: true,
+      icon: <Icon name='settings' />,
+      title: t('Manage Tour'),
+      subItems: [
+        {
+          icon: <Icon name='account' />,
+          route: Routes.MANAGEMENT_TOUR_LIST,
+          title: t('Tour List'),
+          module: ScreenName.MANAGEMENT_TOUR_LIST,
+        },
+      ],
+      module: ScreenName.BASIC_DATA,
+    },
   ];
 
   drawerItems =

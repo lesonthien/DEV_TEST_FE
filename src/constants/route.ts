@@ -15,12 +15,16 @@ export const Routes = {
   SYSTEM_SETTINGS_LOGS: '/system-settings/logs',
   SYSTEM_SETTINGS_ROLES: '/system-settings/roles',
   SYSTEM_SETTINGS_ROLE_USERS: '/system-settings/role-users',
-  //USER
+  // USER
   SYSTEM_SETTINGS_USERS: '/system-settings/users',
   SYSTEM_SETTINGS_CREATE_USER: '/system-settings/users/create',
 
-  //BASIC DATA ROUTE
+  // BASIC DATA ROUTE
   BASIC_DATA: '/basic-data',
   BASIC_DATA_COUNTRY: '/basic-data/country',
   BASIC_DATA_DEPARTMENT: '/basic-data/department',
+
+  // MANAGEMENT TOUR
+  MANAGEMENT_TOUR: '/management-tour',
+  MANAGEMENT_TOUR_LIST: '/management-tour/tours',
 };

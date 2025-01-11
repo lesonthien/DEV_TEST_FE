@@ -1,4 +1,4 @@
-import { colors } from '@mui/material';
+import { Box, colors } from '@mui/material';
 import {
   MaterialReactTable,
   MRT_ColumnDef,
@@ -12,7 +12,9 @@ import { useLimit, useLoading } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import PagingTable from './PagingTable';
 
-export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {};
+export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {
+  hiddenFooter?: boolean;
+};
 
 export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
   // const page = usePage();
@@ -30,6 +32,16 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
   const { onUpdateSort } = useAPIFilterContext();
 
   const table = useMaterialReactTable({
+    muiTableBodyRowProps: ({ staticRowIndex }) => {
+      return {
+        sx: {
+          backgroundColor: staticRowIndex % 2 === 0 ? colors.grey[100] : 'white',
+        },
+      };
+    },
+    enableRowNumbers: true,
+    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 330px)' } },
+    enableBottomToolbar: false,
     ...props,
     enableColumnOrdering: false,
     enableGlobalFilter: false,
@@ -45,16 +57,7 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     manualSorting: true,
     enablePagination: false,
     enableStickyHeader: true,
-    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 330px)' } },
     enableColumnPinning: true,
-    enableRowNumbers: true,
-    muiTableBodyRowProps: ({ staticRowIndex }) => {
-      return {
-        sx: {
-          backgroundColor: staticRowIndex % 2 === 0 ? colors.grey[100] : 'white',
-        },
-      };
-    },
     state: {
       isLoading,
       sorting,
@@ -71,9 +74,9 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
   }, [onUpdateSort, sorting]);
 
   return (
-    <>
+    <Box display='grid' gap={1}>
       <MaterialReactTable table={table} />
-      <PagingTable />
-    </>
+      {!props?.hiddenFooter && <PagingTable />}
+    </Box>
   );
 }

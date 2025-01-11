@@ -14,7 +14,7 @@ export default function PagingTable() {
   const { total } = useData();
 
   return (
-    <Box component={Paper} mt={1} display='flex' justifyContent='center'>
+    <Box component={Paper} display='flex' justifyContent='center'>
       <TablePagination
         component='div'
         count={total}
