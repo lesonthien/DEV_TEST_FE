@@ -239,7 +239,7 @@ function ResponsiveDrawer(props: Props) {
         }}
       >
         <Toolbar />
-        <Box mt={8}>{children}</Box>
+        <Box mt={5}>{children}</Box>
       </Box>
     </Box>
   );

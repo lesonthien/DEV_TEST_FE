@@ -1,5 +1,6 @@
 export type Tour = {
   tourCode: string;
+  tourName: string;
   departDate: string;
   returnDay: string;
   priceSell: string;

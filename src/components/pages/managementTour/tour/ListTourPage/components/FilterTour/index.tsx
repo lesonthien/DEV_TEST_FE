@@ -44,6 +44,20 @@ export default function FilterTour() {
 
             <Grid item sm={3}>
               <DropdownField
+                name='typeTour'
+                label={t('Tour Type')}
+                options={[
+                  { label: 'Group Tour', value: 1 },
+                  { label: 'Single Tour', value: 2 },
+                ]}
+                getItemLabel={(item) => item.label}
+                getItemValue={(item) => item}
+              />
+              <FormTextField name='name' label={t('Tour ')} />
+            </Grid>
+
+            <Grid item sm={3}>
+              <DropdownField
                 name='status'
                 label={t('Trạng thái')}
                 options={[
@@ -54,7 +68,6 @@ export default function FilterTour() {
                 getItemLabel={(item) => item.label}
                 getItemValue={(item) => item}
               />
-
               <FormTextField name='priceprice' label={t('Giá')} />
             </Grid>
           </Grid>

@@ -9,7 +9,7 @@ import FilterTour from './components/FilterTour';
 const ListTourPage = () => {
   return (
     <Box display='flex' gap={SPACING.md}>
-      <Box width='400px'>
+      <Box width='450px'>
         <FilterContextProvider key='filter-destination-context'>
           <DataContextProvider key='destination-context-data'>
             <Destination />

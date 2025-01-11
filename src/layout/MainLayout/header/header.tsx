@@ -38,7 +38,7 @@ function Header(_props: HeaderProps) {
     <Toolbar
       sx={{
         position: 'relative',
-        padding: PADDING,
+        padding: 1,
       }}
     >
       <Grid container alignItems='center'>

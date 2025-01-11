@@ -1,7 +1,5 @@
-import { Typography } from '@mui/material';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
-import { formatDate } from 'src/libs/date';
 import { Tour } from 'src/types/managementTour/tour';
 
 const useColumns = () => {
@@ -11,6 +9,10 @@ const useColumns = () => {
     {
       accessorKey: 'tourCode',
       header: t('Tour Code'),
+    },
+    {
+      accessorKey: 'tourName',
+      header: t('Tour Name'),
     },
     {
       accessorKey: 'departDate',
