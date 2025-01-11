@@ -2,11 +2,12 @@ import { FormControlLabel, Checkbox } from '@mui/material';
 import Box from '@mui/material/Box';
 import { startCase } from 'lodash';
 import { useState } from 'react';
+import { useProfileContext } from 'src/context/profileContext/hooksContext';
 import { useDebouncedCallback } from 'src/hooks/useDebounceCallback';
 import useUpdatePerimissionByScreen from 'src/services/systemSettings/screen/updatePerimissionByScreen';
 import { Role } from 'src/types/systemSettings/role';
 import { ScreenRecord } from 'src/types/systemSettings/screen';
-import { ActionEnum, ActionForModules } from 'src/types/user';
+import { ActionEnum, ActionForModules, UserRole } from 'src/types/user';
 
 const PermissionsCheckbox = ({
   role,
@@ -19,6 +20,7 @@ const PermissionsCheckbox = ({
 }) => {
   const [selected, setSelected] = useState<ActionEnum[]>(permissions);
   const { mutateAsync } = useUpdatePerimissionByScreen();
+  const { profile } = useProfileContext();
 
   const debounceUpdate = useDebouncedCallback((value) => {
     mutateAsync({
@@ -58,6 +60,9 @@ const PermissionsCheckbox = ({
             control={
               <Checkbox
                 size='small'
+                disabled={
+                  role.id === UserRole.ADMIN && profile?.permission.role !== UserRole.SUPER_ADMIN
+                }
                 sx={{ p: 0.5 }}
                 checked={selected.includes(permission)}
                 onChange={(_e, checked) => handleChecked(checked, permission)}

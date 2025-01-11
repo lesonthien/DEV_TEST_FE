@@ -17,6 +17,7 @@ import { ScreenName, UserRole } from 'src/types/user';
 import Header from './header/header';
 import { DrawerItemProps } from './navigation/components/drawerItem/types';
 import Navigation from './navigation/navigation';
+import { ModuleContextProvider } from 'src/context/moduleContext/provider';
 
 interface Props {
   window?: () => Window;
@@ -36,6 +37,7 @@ function ResponsiveDrawer(props: Props) {
       title: t('menu.dashboard'),
       subItems: [],
       module: ScreenName.DASHBOARD_PAGE,
+      isMenu: true,
     },
 
     {
@@ -87,7 +89,6 @@ function ResponsiveDrawer(props: Props) {
         },
       ],
       module: ScreenName.SYSTEM_SETTINGS,
-      route: Routes.SYSTEM_SETTINGS,
     },
     {
       showDivider: true,
@@ -138,7 +139,6 @@ function ResponsiveDrawer(props: Props) {
         },
       ],
       module: ScreenName.BASIC_DATA,
-      route: Routes.BASIC_DATA,
     },
   ];
 
@@ -149,7 +149,7 @@ function ResponsiveDrawer(props: Props) {
           .map((item) => {
             if (item.subItems && item.subItems.length > 0) {
               const filteredSubItems = item.subItems.filter((subItem) =>
-                permissions.some(
+                permissions?.some(
                   (permission) =>
                     permission.module === subItem.module && permission.actions.length > 0,
                 ),
@@ -160,7 +160,7 @@ function ResponsiveDrawer(props: Props) {
               };
             }
 
-            const hasPermission = permissions.some(
+            const hasPermission = permissions?.some(
               (permission) => permission.module === item.module && permission.actions.length > 0,
             );
 
@@ -226,11 +226,14 @@ function ResponsiveDrawer(props: Props) {
         }}
       >
         <Toolbar />
-        <Box mt={8}>{children}</Box>
+        <ModuleContextProvider>
+          <Box mt={8}>{children}</Box>
+        </ModuleContextProvider>
       </Box>
     </Box>
   );
 }
+
 const MainLayoutContainer = (props: Props) => {
   return (
     <PermissionContextProvider>

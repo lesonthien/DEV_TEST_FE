@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
 import ListScreenPage from 'src/components/pages/systemSettings/screens/ListScreenPage';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
-import { ModuleContextProvider } from 'src/context/moduleContext/provider';
 import { ScreenName } from 'src/types/user';
 
 const Page = () => {
@@ -23,9 +22,7 @@ const Page = () => {
       </Head>
 
       <Box display='grid'>
-        <ModuleContextProvider module={ScreenName.SYSTEM_SETTINGS_SCREENS}>
-          <ListScreenPage />
-        </ModuleContextProvider>
+        <ListScreenPage />
       </Box>
     </>
   );

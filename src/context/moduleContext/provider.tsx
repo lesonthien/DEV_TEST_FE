@@ -1,10 +1,71 @@
-import React from 'react';
 import { ScreenName } from 'src/types/user';
+
+import React, { createContext, useContext, useMemo, useReducer } from 'react';
+import { API, Actions, ActionsTypes, State } from './actions';
 import { ModuleContext } from './hooksContext';
+import { useProfileContext } from '../profileContext/hooksContext';
+
+const initialState: State = {
+  module: undefined,
+};
+
+const reducer = (state: State, action: Actions): State => {
+  switch (action.type) {
+    case ActionsTypes.ON_SET_MODULE:
+      return {
+        ...state,
+        module: action.payload,
+      };
+
+    default:
+      return state;
+  }
+};
+
+const APIContext = createContext<API>({} as API);
+export const useAPIModuleContext = () => useContext(APIContext);
 
 export const ModuleContextProvider: React.FC<{
   children: React.ReactNode;
-  module?: ScreenName;
-}> = ({ children, module }) => {
-  return <ModuleContext.Provider value={module}>{children}</ModuleContext.Provider>;
+}> = ({ children }) => {
+  const [state, dispatch] = useReducer(reducer, {
+    ...initialState,
+  });
+  const { profile } = useProfileContext();
+
+  const actionContext: API = useMemo(() => {
+    const onSetModuleName = (payload: ScreenName) => {
+      dispatch({ type: ActionsTypes.ON_SET_MODULE, payload });
+    };
+
+    return {
+      onSetModuleName,
+    };
+  }, []);
+
+  const hasPermissionView = profile?.permission.permissions.some(
+    (item) => item.module === state.module,
+  );
+
+  return (
+    <APIContext.Provider value={actionContext}>
+      <ModuleContext.Provider value={state.module}>
+        {!hasPermissionView ? (
+          <div
+            style={{
+              width: 'calc(100vw - 300px)',
+              height: 'calc(100vh - 300px)',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
+            No permission view page
+          </div>
+        ) : (
+          children
+        )}
+      </ModuleContext.Provider>
+    </APIContext.Provider>
+  );
 };

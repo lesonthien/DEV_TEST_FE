@@ -6,8 +6,6 @@ import { serverSideAuthentication } from 'src/auth/session';
 import CreateScreenPage from 'src/components/pages/systemSettings/screens/CreateScreenPage';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
-import { ModuleContextProvider } from 'src/context/moduleContext/provider';
-import { ScreenName } from 'src/types/user';
 
 const Page = () => {
   const { t } = useTranslation('home');
@@ -26,13 +24,11 @@ const Page = () => {
         <title>{t('title')}</title>
       </Head>
 
-      <ModuleContextProvider module={ScreenName.SYSTEM_SETTINGS_SCREENS}>
-        <Box display='grid' justifyContent='center'>
-          <Box width={600}>
-            <CreateScreenPage />
-          </Box>
+      <Box display='grid' justifyContent='center'>
+        <Box width={600}>
+          <CreateScreenPage />
         </Box>
-      </ModuleContextProvider>
+      </Box>
     </>
   );
 };
