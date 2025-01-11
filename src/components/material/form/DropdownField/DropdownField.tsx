@@ -15,7 +15,7 @@ const DropdownField = <E extends unknown = string | number>(props: Props<E>) => 
           inputRef={ref}
           error={invalid}
           helperText={invalid ? error?.message || '' : helperText}
-          value={value || ''}
+          value={value}
           onChange={onChange}
           onBlur={onBlur}
         />

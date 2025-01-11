@@ -7,7 +7,7 @@ export type Props<E> = SelectProps & {
   itemProps?: any;
   options: E[] | (() => Promise<E[]>);
   getItemLabel?: (e: E) => React.ReactNode;
-  getItemValue?: (e: E) => string | number;
+  getItemValue?: (e: E) => string | number | E;
   error?: boolean;
   helperText?: React.ReactNode;
 };

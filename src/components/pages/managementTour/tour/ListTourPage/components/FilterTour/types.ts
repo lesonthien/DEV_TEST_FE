@@ -1,4 +1,8 @@
 export type FilterFormRequest = {
-  username: string;
-  password: string;
+  startDate: Date;
+  endDate: Date;
+  status: {
+    label: string;
+    value: string;
+  };
 };

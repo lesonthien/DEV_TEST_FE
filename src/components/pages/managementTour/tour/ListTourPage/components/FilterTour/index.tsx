@@ -7,13 +7,24 @@ import { PADDING, SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 import { FilterFormRequest } from './types';
 import { validation } from './validation';
+import DateField from 'src/components/material/form/DateField';
+import { endOfMonth, startOfMonth } from 'date-fns';
+import DropdownField from 'src/components/material/form/DropdownField';
 
 export default function FilterTour() {
   const { t } = useTranslation();
 
+  const today = new Date();
+  const startOfCurrentMonth = startOfMonth(today);
+  const endOfCurrentMonth = endOfMonth(today);
+
   const resolver = useYupValidationResolver(validation);
   const methods = useForm<FilterFormRequest>({
     resolver,
+    defaultValues: {
+      startDate: startOfCurrentMonth,
+      endDate: endOfCurrentMonth,
+    },
   });
 
   return (
@@ -22,19 +33,27 @@ export default function FilterTour() {
         <FormProvider {...methods}>
           <Grid container spacing={SPACING}>
             <Grid item sm={3}>
+              <DateField name='startDate' label={t('Từ ngày')} />
               <FormTextField name='username' label={t('Tour Code')} />
+            </Grid>
 
+            <Grid item sm={3}>
+              <DateField name='endDate' label={t('Đến ngày')} />
               <FormTextField name='name' label={t('Tour Name')} />
             </Grid>
 
             <Grid item sm={3}>
-              <FormTextField name='date1' label={t('Từ ngày')} />
-
-              <FormTextField name='date2' label={t('Đến ngày')} />
-            </Grid>
-
-            <Grid item sm={3}>
-              <FormTextField name='status' label={t('Trạng thái')} />
+              <DropdownField
+                name='status'
+                label={t('Trạng thái')}
+                options={[
+                  { label: 'status 1', value: 1 },
+                  { label: 'status 2', value: 2 },
+                  { label: 'status 3', value: 3 },
+                ]}
+                getItemLabel={(item) => item.label}
+                getItemValue={(item) => item}
+              />
 
               <FormTextField name='priceprice' label={t('Giá')} />
             </Grid>
