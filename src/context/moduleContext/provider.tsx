@@ -1,4 +1,4 @@
-import { ScreenName } from 'src/types/user';
+import { ActionEnum, ScreenName } from 'src/types/user';
 
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { API, Actions, ActionsTypes, State } from './actions';
@@ -45,8 +45,10 @@ export const ModuleContextProvider: React.FC<{
     };
   }, []);
 
+  const findModule = profile?.permission.permissions.find((item) => item.module === state.module);
+
   const hasPermissionView =
-    state.module && profile?.permission.permissions.some((item) => item.module === state.module);
+    state.module && findModule && findModule.actions.includes(ActionEnum.READ);
 
   return (
     <APIContext.Provider value={actionContext}>
