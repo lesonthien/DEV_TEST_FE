@@ -17,7 +17,6 @@ import { ScreenName, UserRole } from 'src/types/user';
 import Header from './header/header';
 import { DrawerItemProps } from './navigation/components/drawerItem/types';
 import Navigation from './navigation/navigation';
-import { ModuleContextProvider } from 'src/context/moduleContext/provider';
 
 interface Props {
   window?: () => Window;
@@ -226,9 +225,7 @@ function ResponsiveDrawer(props: Props) {
         }}
       >
         <Toolbar />
-        <ModuleContextProvider>
-          <Box mt={8}>{children}</Box>
-        </ModuleContextProvider>
+        <Box mt={8}>{children}</Box>
       </Box>
     </Box>
   );

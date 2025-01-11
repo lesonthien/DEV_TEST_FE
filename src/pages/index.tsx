@@ -6,28 +6,28 @@ import { serverSideAuthentication } from 'src/auth/session';
 import DashboardPage from 'src/components/pages/dashboard';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
-import { useAPIModuleContext } from 'src/context/moduleContext/provider';
+import { ModuleContextProvider } from 'src/context/moduleContext/provider';
 import MainLayout from 'src/layout/MainLayout/MainLayout';
 import { ScreenName } from 'src/types/user';
 
 const Dashboard = () => {
   const { t } = useTranslation('home');
   const { onSetBreadcrum } = useLayoutAPI();
-  const { onSetModuleName } = useAPIModuleContext();
 
   useEffect(() => {
     onSetBreadcrum([{ label: 'Dashboard', link: Routes.HOME }]);
-    onSetModuleName(ScreenName.DASHBOARD_PAGE);
-  }, [onSetBreadcrum, onSetModuleName]);
+  }, [onSetBreadcrum]);
 
   return (
     <>
       <Head>
         <title>{t('title')}</title>
       </Head>
-      <Box display='grid'>
-        <DashboardPage />
-      </Box>
+      <ModuleContextProvider module={ScreenName.DASHBOARD_PAGE}>
+        <Box display='grid'>
+          <DashboardPage />
+        </Box>
+      </ModuleContextProvider>
     </>
   );
 };

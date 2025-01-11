@@ -1,8 +1,11 @@
-import React, { createContext, useContext, useMemo, useReducer } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 import { ProfileContext } from './hooksContext';
 import { API, Actions, ActionsTypes, State } from './actions';
 import { UserProfile } from 'src/types/user';
 import { usePermissionAPIContext } from '../permissionContext/provider';
+import useProfile from 'src/services/auth/profile';
+import { Box, Typography } from '@mui/material';
+import Spinner from 'src/components/material/Spinner';
 
 const initialState: State = {
   data: {
@@ -45,6 +48,8 @@ export const ProfileContextProvider: React.FC<{
     ...initialState,
   });
 
+  const { mutation } = useProfile();
+
   const { onUpdatePermission } = usePermissionAPIContext();
 
   const actionContext: API = useMemo(() => {
@@ -62,6 +67,36 @@ export const ProfileContextProvider: React.FC<{
       onUpdateProfile,
     };
   }, [onUpdatePermission]);
+
+  useEffect(() => {
+    actionContext.onUpdateLoading(true);
+    mutation().then((response) => {
+      actionContext.onUpdateProfile({
+        profile: {
+          ...response.data,
+        },
+        permission: {
+          permissions: response?.data?.permissions,
+          role: response?.data?.role,
+        },
+      });
+    });
+  }, [actionContext, mutation]);
+
+  if (!state.data.profile?.profile) {
+    return (
+      <Box display={'flex'} height={'100vh'} justifyContent={'center'} alignItems={'center'}>
+        <Box display='grid' alignItems='center' gap={2}>
+          <Box m='auto'>
+            <Spinner />
+          </Box>
+          <Typography variant='h5' color='info'>
+            Loading Seting Permission User
+          </Typography>
+        </Box>
+      </Box>
+    );
+  }
 
   return (
     <ProfileAPIContext.Provider value={actionContext}>

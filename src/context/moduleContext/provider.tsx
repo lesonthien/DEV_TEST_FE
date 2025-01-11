@@ -27,9 +27,11 @@ export const useAPIModuleContext = () => useContext(APIContext);
 
 export const ModuleContextProvider: React.FC<{
   children: React.ReactNode;
-}> = ({ children }) => {
+  module: ScreenName;
+}> = ({ children, module }) => {
   const [state, dispatch] = useReducer(reducer, {
     ...initialState,
+    module,
   });
   const { profile } = useProfileContext();
 
@@ -43,9 +45,8 @@ export const ModuleContextProvider: React.FC<{
     };
   }, []);
 
-  const hasPermissionView = profile?.permission.permissions.some(
-    (item) => item.module === state.module,
-  );
+  const hasPermissionView =
+    state.module && profile?.permission.permissions.some((item) => item.module === state.module);
 
   return (
     <APIContext.Provider value={actionContext}>

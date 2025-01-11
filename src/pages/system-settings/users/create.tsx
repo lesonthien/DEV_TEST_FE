@@ -6,6 +6,7 @@ import { serverSideAuthentication } from 'src/auth/session';
 import CreateUserPage from 'src/components/pages/systemSettings/users/CreatedUserPage';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
+import { ModuleContextProvider } from 'src/context/moduleContext/provider';
 import { ScreenName } from 'src/types/user';
 
 const Page = () => {
@@ -21,12 +22,13 @@ const Page = () => {
       <Head>
         <title>{t('title')}</title>
       </Head>
-
-      <Box display='grid' justifyContent='center'>
-        <Box width={600}>
-          <CreateUserPage />
+      <ModuleContextProvider module={ScreenName.SYSTEM_SETTINGS_USERS}>
+        <Box display='grid' justifyContent='center'>
+          <Box width={600}>
+            <CreateUserPage />
+          </Box>
         </Box>
-      </Box>
+      </ModuleContextProvider>
     </>
   );
 };

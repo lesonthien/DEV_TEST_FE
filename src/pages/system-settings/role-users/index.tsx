@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
 import ListRoleUserPage from 'src/components/pages/systemSettings/rolesUsers/ListRoleUserPage';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
+import { ModuleContextProvider } from 'src/context/moduleContext/provider';
+import { ScreenName } from 'src/types/user';
 
 const Page = () => {
   const { t } = useTranslation('home');
@@ -19,10 +21,11 @@ const Page = () => {
       <Head>
         <title>{t('title')}</title>
       </Head>
-
-      <Box display='grid'>
-        <ListRoleUserPage />
-      </Box>
+      <ModuleContextProvider module={ScreenName.SYSTEM_SETTINGS_ROLE_USERS}>
+        <Box display='grid'>
+          <ListRoleUserPage />
+        </Box>
+      </ModuleContextProvider>
     </>
   );
 };
