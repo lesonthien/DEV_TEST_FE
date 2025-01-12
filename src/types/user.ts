@@ -15,6 +15,7 @@ export type UserInfo = {
   uid: number;
   note: string;
   role: string;
+  factNo?: string;
 };
 
 export type UserRecord = UserInfo & {

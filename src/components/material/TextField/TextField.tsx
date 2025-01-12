@@ -19,6 +19,7 @@ export const TextField = (props: Props) => {
       }}
       helperText={t(helperText as string)}
       variant='standard'
+      size='small'
       {...others}
     />
   );

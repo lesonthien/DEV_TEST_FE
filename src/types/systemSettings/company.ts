@@ -42,3 +42,15 @@ export type Company = {
   timeCrt: string;
   updated: null;
 };
+
+export type Branch = {
+  factId: string;
+  branchId: string;
+  name: string;
+  address: string;
+  phone: string;
+  fax: string;
+  useBranchIdPrintAtOrder: string;
+  location: string;
+  noUse: number;
+};

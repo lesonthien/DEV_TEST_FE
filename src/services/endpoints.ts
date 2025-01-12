@@ -20,6 +20,7 @@ export default {
   SYSTEM_SETTINGS_UPDATE_PERMISSION_SCREEN_BY_ROLE: '/system-settings/role-safe/{id}/{objNo}',
   // COMPANY
   SYSTEM_SETTINGS_GET_LIST_COMPANY: '/system-settings/factm',
+  SYSTEM_SETTINGS_GET_LIST_COMPANY_BRANCH: '/system-settings/branch',
   // ROLE
   SYSTEM_SETTINGS_GET_LIST_ROLE: '/system-settings/role',
   // ROLE_USER
@@ -30,4 +31,8 @@ export default {
 
   // BASIC DATA
   GET_LIST_COUNTRY: '/basic-data/country',
+
+  // MANAGEMENT TOUR
+  // DESTINATION
+  GET_LIST_DESTINATION: '/tour-retail/destination-route',
 };

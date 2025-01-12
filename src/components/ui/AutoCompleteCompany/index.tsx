@@ -42,7 +42,7 @@ const AutoCompleteCompany = (props: Omit<Props<Company>, 'options'>) => {
 
 export default AutoCompleteCompany;
 
-export type AutoCompleteCompanyFieldProps = Omit<Props<Role>, 'options'> & {
+export type AutoCompleteCompanyFieldProps = Omit<Props<Company>, 'options'> & {
   name: string;
 };
 
@@ -62,6 +62,7 @@ export const AutoCompleteCompanyField = (props: AutoCompleteCompanyFieldProps) =
             value={value}
             onChange={(_e, value) => {
               onChange(value);
+              props.onChange && props.onChange(_e, value);
             }}
           />
         );

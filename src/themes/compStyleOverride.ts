@@ -163,8 +163,6 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
     MuiInputBase: {
       styleOverrides: {
         input: {
-          fontSize: '1rem',
-          fontWeight: 700,
           borderRadius: variables.borderRadius,
           marginLeft: '8px',
           color: 'primary.light',
@@ -232,7 +230,7 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
           lineHeight: 1,
           textTransform: 'none',
           fontSize: '1rem',
-          padding: '15px 20px',
+          padding: '12px 16px',
         },
         endIcon: {
           marginLeft: 12,

@@ -1,32 +1,22 @@
 import Table from 'src/components/material/Table';
+import useListDestination from 'src/services/managementTour/destination/getListDestination';
+import { Destination } from 'src/types/managementTour/destination';
 
-const data = [
-  {
-    name: 'Úc',
-    destinationId: '1',
-  },
-  {
-    name: 'Mỹ',
-    destinationId: '2',
-  },
-  {
-    name: 'Việt Nam',
-    destinationId: '3',
-  },
-  {
-    name: 'Hàn Quốc',
-    destinationId: '4',
-  },
-  {
-    name: 'Nhật bản',
-    destinationId: '5',
-  },
-];
+const DestinationFilter = () => {
+  const { data } = useListDestination({
+    branchId: 'CN01',
+    deptNo: 'OB',
+    factId: 'F001',
+    limit: 100,
+    page: 1,
+    startDate: '2025-01-01',
+  });
 
-const Destination = () => {
   return (
     <Table
-      columns={[{ header: 'Destination', accessorKey: 'name', enableColumnActions: false }]}
+      columns={[
+        { header: 'Destination', accessorKey: 'destinationName', enableColumnActions: false },
+      ]}
       data={data}
       enableExpandAll={true}
       enableToolbarInternalActions={false}
@@ -35,21 +25,31 @@ const Destination = () => {
       enableBottomToolbar={false}
       enableTopToolbar={false}
       renderDetailPanel={({ row }) => {
-        return <DetailDestination />;
+        return <DetailDestination {...row.original} />;
       }}
       muiTableBodyRowProps={undefined}
       muiTableContainerProps={{
-        sx: { maxHeight: 'calc(100vh - 130px)' },
+        sx: { maxHeight: 'calc(100vh - 260px)' },
       }}
     />
   );
 };
 
-const DetailDestination = () => {
+const DetailDestination = (row: Destination) => {
+  const { data } = useListDestination({
+    branchId: 'CN01',
+    deptNo: 'OB',
+    factId: 'F001',
+    limit: 100,
+    page: 1,
+    startDate: '2025-01-01',
+    destinationId: row.destinationId,
+  });
+
   return (
     <Table
-      columns={[{ header: 'Tour Name', accessorKey: 'name' }]}
-      data={[{ name: '1231' }, { name: '1231' }, { name: '1231' }]}
+      columns={[{ header: 'Destination', accessorKey: 'destinationName' }]}
+      data={data}
       enableTableHead={false}
       enableToolbarInternalActions={false}
       enableRowNumbers={false}
@@ -62,4 +62,4 @@ const DetailDestination = () => {
   );
 };
 
-export default Destination;
+export default DestinationFilter;

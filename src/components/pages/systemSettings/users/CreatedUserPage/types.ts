@@ -1,4 +1,4 @@
-import { Company } from 'src/types/systemSettings/company';
+import { Branch, Company } from 'src/types/systemSettings/company';
 import { Role } from 'src/types/systemSettings/role';
 
 export type CreateUserFormRequest = {
@@ -11,4 +11,5 @@ export type CreateUserFormRequest = {
   email: string;
   role: Role;
   phoneNumber: string;
+  branch?: Branch;
 };

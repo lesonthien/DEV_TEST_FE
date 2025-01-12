@@ -3,27 +3,27 @@ import useTranslation from 'next-translate/useTranslation';
 import { useRouter } from 'next/router';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import CheckinPermission from 'src/components/CheckinPermission';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
 import FormTextField from 'src/components/material/form/FormTextField';
 import PasswordField from 'src/components/material/form/PasswordField';
 import PhoneNumberField from 'src/components/material/form/PhoneNumberField';
-import { AutoCompleteCompanyField } from 'src/components/ui/AutoCompleteCompany';
 import { AutoCompleteRoleField } from 'src/components/ui/AutoCompleteRole';
 import { SPACING } from 'src/constants/grid';
 import { Routes } from 'src/constants/route';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
+import { phoneNumberToString } from 'src/libs/utils';
 import useCreateUser from 'src/services/systemSettings/user/createUser';
-import { ActionEnum } from 'src/types/user';
+import SelectCompany from './components/SelectCompany';
 import { CreateUserFormRequest } from './types';
 import { validation } from './validation';
-import { phoneNumberToString } from 'src/libs/utils';
+import { useProfileContext } from 'src/context/profileContext/hooksContext';
 
 export default function CreateUserPage() {
   const router = useRouter();
   const { mutation, loading } = useCreateUser();
   const { t } = useTranslation();
+  const { profile } = useProfileContext();
 
   const resolver = useYupValidationResolver(validation);
   const methods = useForm<CreateUserFormRequest>({
@@ -35,7 +35,7 @@ export default function CreateUserPage() {
       username: '',
       password: '',
       fact: {
-        factId: '',
+        factId: profile?.profile.factNo,
         factName: '',
       },
       email: '',
@@ -110,9 +110,7 @@ export default function CreateUserPage() {
                 InputProps={{ startAdornment: <Icon name='phone' /> }}
               />
 
-              <CheckinPermission actions={[ActionEnum.CREATE, ActionEnum.UPDATE]}>
-                <AutoCompleteCompanyField name='fact' />
-              </CheckinPermission>
+              <SelectCompany />
             </Box>
 
             <Box mt={2}>
