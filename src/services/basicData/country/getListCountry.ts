@@ -13,7 +13,7 @@ export type Response = {
 export function getListCountry(request: Request): Promise<Response> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
-      url: endpoints.GET_LIST_COUNTRY,
+      url: endpoints.BASIC_DATA_GET_LIST_COUNTRY,
       ...request,
     },
   });
@@ -21,10 +21,9 @@ export function getListCountry(request: Request): Promise<Response> {
 
 const useListCountry = (request: Request) => {
   const { data, ...others } = useQuery({
-    queryKey: [endpoints.GET_LIST_COUNTRY, request],
+    queryKey: [endpoints.BASIC_DATA_GET_LIST_COUNTRY, request],
     queryFn: () => getListCountry(request),
   });
-
   return {
     data: data?.data.rows || [],
     total: data?.data.total || 0,

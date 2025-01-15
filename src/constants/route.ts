@@ -21,8 +21,12 @@ export const Routes = {
 
   // BASIC DATA ROUTE
   BASIC_DATA: '/basic-data',
+  // COUNTRY
   BASIC_DATA_COUNTRY: '/basic-data/country',
+  BASIC_DATA_COUNTRY_CREATE: '/basic-data/country/create',
+  // DEPARTMENT
   BASIC_DATA_DEPARTMENT: '/basic-data/department',
+  BASIC_DATA_DEPARTMENT_CREATE: '/basic-data/department/create',
 
   // MANAGEMENT TOUR
   MANAGEMENT_TOUR: '/management-tour',

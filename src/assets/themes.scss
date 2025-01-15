@@ -23,3 +23,28 @@
     transform: rotate(360deg);
   }
 }
+
+/* Thay đổi kiểu thanh cuộn cho toàn bộ trang web */
+* {
+  /* Đặt chiều rộng cho thanh cuộn */
+  scrollbar-width: thin; /* Có thể là thin, medium, hoặc thick */
+  scrollbar-color: #f1f1f1; /* Màu của thanh cuộn và nền */
+}
+
+/* Dành cho các trình duyệt Webkit như Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 8px; /* Chiều rộng thanh cuộn */
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Màu nền của thanh cuộn */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f1f1f1; /* Màu của thanh cuộn */
+  border-radius: 10px; /* Tạo góc bo cho thanh cuộn */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f1f1f1; /* Màu của thanh cuộn khi hover */
+}

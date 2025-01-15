@@ -97,7 +97,7 @@ function ResponsiveDrawer(props: Props) {
         {
           icon: <Icon name='account' />,
           route: Routes.BASIC_DATA_COUNTRY,
-          title: t('menu.contry'),
+          title: t('menu.Country'),
           module: ScreenName.BASIC_DATA_COUNTRY,
         },
         {

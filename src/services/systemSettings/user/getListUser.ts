@@ -24,7 +24,6 @@ const useListUser = (request: Request) => {
     queryKey: [endpoints.SYSTEM_SETTINGS_GET_LIST_USER, request],
     queryFn: () => getListUser(request),
   });
-
   return {
     data: data?.data.rows || [],
     total: data?.data.total || 0,

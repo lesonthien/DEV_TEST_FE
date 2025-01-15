@@ -31,6 +31,7 @@ const useSignIn = () => {
 
       return signIn(request)
         .then((response) => {
+          // console.log('Access Token:', response.data.access_token);
           enqueueSnackbar(t('messages.sign_in_success'), {
             variant: 'success',
           });

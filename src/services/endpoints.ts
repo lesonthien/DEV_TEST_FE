@@ -30,7 +30,10 @@ export default {
   SYSTEM_SETTINGS_CREATE_USER: '/users/create',
 
   // BASIC DATA
-  GET_LIST_COUNTRY: '/basic-data/country',
+  BASIC_DATA_GET_LIST_COUNTRY: '/basic-data/country',
+  BASIC_DATA_CREATE_COUNTRY: '/basic-data/country',
+  BASIC_DATA_GET_LIST_DEPT: '/basic-data/dept',
+  BASIC_DATA_CREATE_DEPT: '/basic-data/dept',
 
   // MANAGEMENT TOUR
   // DESTINATION

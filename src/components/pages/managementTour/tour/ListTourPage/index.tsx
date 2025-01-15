@@ -5,6 +5,7 @@ import { DataContextProvider } from 'src/context/dataContext/provider';
 import { FilterContextProvider } from 'src/context/filterContext/provider';
 import { SPACING } from 'src/constants/grid';
 import FilterTour from './components/FilterTour';
+import CustomerTable from './components/CustomerTable';
 
 const ListTourPage = () => {
   return (
@@ -22,6 +23,10 @@ const ListTourPage = () => {
 
         <Box>
           <TableData />
+
+          <Box mt={1}>
+            <CustomerTable />
+          </Box>
         </Box>
       </Box>
     </Box>
