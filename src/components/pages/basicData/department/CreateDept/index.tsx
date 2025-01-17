@@ -28,12 +28,11 @@ export default function CreateDeptPage() {
 
   const handleSubmit = useCallback(
     (values: CreateDeptFormRequest) => {
-      console.log(values);
       mutateAsync({
         id: values.id,
         deptName: values.deptName,
-        factId: values.factId,
-        branchId: values.branchId,
+        factNo: values.factNo,
+        branchNo: values.branchNo,
         use: values.use,
         dateStop: new Date().toISOString(),
         userUpdate: values.userUpdate,
@@ -93,8 +92,8 @@ export default function CreateDeptPage() {
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
               <FormTextField
-                name='factId'
-                label={t('Fact Id')}
+                name='factNo'
+                label={t('Fact No')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
               <FormTextField
@@ -109,7 +108,7 @@ export default function CreateDeptPage() {
               />
 
               <FormTextField
-                name='branchId'
+                name='branchNo'
                 label={t('Branch Id')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />

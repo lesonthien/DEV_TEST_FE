@@ -15,8 +15,7 @@ import { ActionEnum } from 'src/types/user';
 type Props = {};
 
 const ListDepartmentPage = (props: Props) => {
-  const { onUpdateLoading } = useAPIFilterContext();
-  const { onUpdateData } = useAPIDataContext();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
   const page = usePage();
   const limit = useLimit();
   const sort = useSort();

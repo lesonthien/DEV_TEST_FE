@@ -14,8 +14,7 @@ import { Routes } from 'src/constants/route';
 type Props = {};
 
 const ListCountryPage = (props: Props) => {
-  const { onUpdateLoading } = useAPIFilterContext();
-  const { onUpdateData } = useAPIDataContext();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
   const page = usePage();
   const limit = useLimit();
   const sort = useSort();

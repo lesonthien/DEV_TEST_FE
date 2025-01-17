@@ -1,3 +1,5 @@
+import { DestinationEnum } from './destination';
+
 export type Tour = {
   tourCode: string;
   tourName: string;
@@ -15,4 +17,12 @@ export type Tour = {
   askTotal: number;
   totalPrice: string;
   note: string;
+};
+
+export type FilterTourRequest = {
+  destinationId: string;
+  startDate: string;
+  endDate: string;
+  routeId: string;
+  destinationType: DestinationEnum;
 };

@@ -13,8 +13,7 @@ import { Routes } from 'src/constants/route';
 import { ActionEnum } from 'src/types/user';
 
 const ListScreenPage = () => {
-  const { onUpdateLoading } = useAPIFilterContext();
-  const { onUpdateData } = useAPIDataContext();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
   const page = usePage();
   const limit = useLimit();
   const { data, isFetching, total } = useListScreen({ limit: limit, page: page });

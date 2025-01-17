@@ -1,7 +1,5 @@
 import { Box } from '@mui/material';
-import { useEffect } from 'react';
 import { SPACING } from 'src/constants/grid';
-import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import TableData from './components/TableData/TableData';
 
 type Props = {
@@ -17,13 +15,6 @@ const Table = (props: Props) => {
 };
 
 const PermissionsPage = (props: Props) => {
-  const isFetching = false;
-  const { onUpdateLoading } = useAPIFilterContext();
-
-  useEffect(() => {
-    onUpdateLoading(isFetching);
-  }, [isFetching, onUpdateLoading]);
-
   return <Table {...props} />;
 };
 

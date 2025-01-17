@@ -9,5 +9,10 @@ export const DataContext = createContext<State['data']>({
 export const useData = () => useContext(DataContext);
 
 // eslint-disable-next-line max-len
-export const RefreshDataContext = createContext<State['refreshData']>(() => Promise.resolve({} as QueryObserverResult<any, Error>));
+export const RefreshDataContext = createContext<State['refreshData']>(() =>
+  Promise.resolve({} as QueryObserverResult<any, Error>),
+);
 export const useRefreshData = () => useContext(RefreshDataContext);
+
+export const LoadingContext = createContext<State['loading']>(false);
+export const useLoading = () => useContext(LoadingContext);

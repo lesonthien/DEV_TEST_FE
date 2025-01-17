@@ -1,5 +1,5 @@
 export type Company = {
-  factId: string;
+  factNo: string;
   factName: string;
   factShort: string;
   factCode: string;
@@ -44,8 +44,8 @@ export type Company = {
 };
 
 export type Branch = {
-  factId: string;
-  branchId: string;
+  factNo: string;
+  branchNo: string;
   name: string;
   address: string;
   phone: string;

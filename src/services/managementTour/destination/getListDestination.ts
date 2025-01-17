@@ -5,9 +5,7 @@ import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 import { Destination } from 'src/types/managementTour/destination';
 
 export type GetListRequest = PagingDataRequest & {
-  factId: string;
   deptNo: string;
-  branchId: string;
   startDate: string;
   destinationId?: string;
 };

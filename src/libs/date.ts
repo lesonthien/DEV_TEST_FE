@@ -1,9 +1,9 @@
 import { differenceInCalendarDays, format, formatDistance } from 'date-fns';
-import { DATE_FORMAT } from 'src/constants/constants';
+import { DATE_FORMAT_VIEW } from 'src/constants/constants';
 
 export const formatDate = (
   value: string | null | undefined | Date,
-  formatString: string = DATE_FORMAT,
+  formatString: string = DATE_FORMAT_VIEW,
 ) => {
   if (!value) return '';
 

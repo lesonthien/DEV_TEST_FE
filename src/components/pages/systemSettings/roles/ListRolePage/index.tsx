@@ -6,8 +6,7 @@ import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage } from 'src/context/filterContext/hooksContext';
 
 const ListRolePage = () => {
-  const { onUpdateLoading } = useAPIFilterContext();
-  const { onUpdateData } = useAPIDataContext();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
   const page = usePage();
   const limit = useLimit();
   const { data, isFetching, total } = useListRole({ limit: limit, page: page });

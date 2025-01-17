@@ -2,12 +2,10 @@ import { useEffect } from 'react';
 import Table from 'src/components/material/Table';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
 // import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
-import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import useColumns from './columns';
 
 const CustomerTable = () => {
-  const { onUpdateLoading } = useAPIFilterContext();
-  const { onUpdateData } = useAPIDataContext();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
   // const page = usePage();
   // const limit = useLimit();
   // const sort = useSort();
@@ -24,7 +22,16 @@ const CustomerTable = () => {
     onUpdateData({ rows: [], total: 0 });
   }, [onUpdateData, onUpdateLoading]);
 
-  return <Table data={[]} columns={columns} enableRowVirtualization={true} />;
+  return (
+    <Table
+      data={[]}
+      columns={columns}
+      enableRowVirtualization={true}
+      enableToolbarInternalActions={false}
+      enableTopToolbar={false}
+      hiddenFooter
+    />
+  );
 };
 
 export default CustomerTable;

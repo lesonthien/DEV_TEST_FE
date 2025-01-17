@@ -5,7 +5,7 @@ import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 import { Branch } from 'src/types/systemSettings/company';
 
 export type GetListRequest = PagingDataRequest & {
-  factId?: string;
+  factNo?: string;
 };
 
 export type GetListResponse = {

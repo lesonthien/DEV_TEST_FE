@@ -38,4 +38,6 @@ export default {
   // MANAGEMENT TOUR
   // DESTINATION
   GET_LIST_DESTINATION: '/tour-retail/destination-route',
+  // TOUR
+  GET_LIST_TOUR: '/tour-retail/tour/combined-data',
 };

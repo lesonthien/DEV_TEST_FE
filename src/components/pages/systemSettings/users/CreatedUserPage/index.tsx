@@ -35,7 +35,7 @@ export default function CreateUserPage() {
       username: '',
       password: '',
       fact: {
-        factId: profile?.profile.factNo,
+        factNo: profile?.profile.factNo,
         factName: '',
       },
       email: '',
@@ -48,7 +48,7 @@ export default function CreateUserPage() {
       mutation({
         ...values,
         role: values.role.id,
-        factNo: values.fact.factId,
+        factNo: values.fact.factNo,
         phoneNumber: phoneNumberToString(values.phoneNumber),
       }).then(() => {
         router.push(Routes.SYSTEM_SETTINGS_USERS);

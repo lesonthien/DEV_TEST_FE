@@ -10,6 +10,10 @@ import { validation } from './validation';
 import DateField from 'src/components/material/form/DateField';
 import { endOfMonth, startOfMonth } from 'date-fns';
 import DropdownField from 'src/components/material/form/DropdownField';
+import { useAPIFilterContext } from 'src/context/filterContext/provider';
+import { formatDate } from 'src/libs/date';
+import { DATE_FORMAT_API } from 'src/constants/constants';
+import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 
 export default function FilterTour() {
   const { t } = useTranslation();
@@ -17,6 +21,7 @@ export default function FilterTour() {
   const today = new Date();
   const startOfCurrentMonth = startOfMonth(today);
   const endOfCurrentMonth = endOfMonth(today);
+  const { onUpdateFilterObject } = useAPIFilterContext();
 
   const resolver = useYupValidationResolver(validation);
   const methods = useForm<FilterFormRequest>({
@@ -27,13 +32,23 @@ export default function FilterTour() {
     },
   });
 
+  const handleChangeFilter = (name: string, value: any) => {
+    onUpdateFilterObject({ [name]: value });
+  };
+
   return (
     <Box component={Paper} p={PADDING}>
       <Box component='form'>
         <FormProvider {...methods}>
           <Grid container spacing={SPACING}>
             <Grid item sm={3}>
-              <DateField name='startDate' label={t('Từ ngày')} />
+              <DateField
+                name='startDate'
+                label={t('Từ ngày')}
+                onChange={(value) =>
+                  handleChangeFilter('startDate', formatDate(value as string, DATE_FORMAT_API))
+                }
+              />
               <FormTextField name='username' label={t('Tour Code')} />
             </Grid>
 

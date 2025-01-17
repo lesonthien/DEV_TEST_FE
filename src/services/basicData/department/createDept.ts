@@ -9,8 +9,8 @@ export type RequestCreateDept = {
   dateStop: string;
   userUpdate: string;
   timeUpdate: string;
-  factId: string;
-  branchId: string;
+  factNo: string;
+  branchNo: string;
   manager: string;
 };
 

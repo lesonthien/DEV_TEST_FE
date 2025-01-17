@@ -7,7 +7,7 @@ const useColumns = () => {
 
   const columns: MRT_ColumnDef<Company>[] = [
     {
-      accessorKey: 'factId',
+      accessorKey: 'factNo',
       header: t('Comany ID'),
     },
     {

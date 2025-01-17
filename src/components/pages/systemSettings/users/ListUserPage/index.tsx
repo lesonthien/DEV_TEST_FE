@@ -14,8 +14,7 @@ import CheckinPermission from 'src/components/CheckinPermission';
 import { ActionEnum } from 'src/types/user';
 
 const ListUserPage = () => {
-  const { onUpdateLoading } = useAPIFilterContext();
-  const { onUpdateData } = useAPIDataContext();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
   const page = usePage();
   const limit = useLimit();
   const sort = useSort();

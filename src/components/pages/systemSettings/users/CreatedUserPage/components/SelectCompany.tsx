@@ -23,7 +23,7 @@ export default function SelectCompany() {
         />
       </CheckinPermission>
 
-      <AutoCompleteBranchCompanyField name='branch' factId={fact?.factCode} />
+      <AutoCompleteBranchCompanyField name='branch' factNo={fact?.factCode} />
     </>
   );
 }

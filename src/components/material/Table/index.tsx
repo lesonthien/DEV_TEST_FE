@@ -7,8 +7,8 @@ import {
   useMaterialReactTable,
 } from 'material-react-table';
 import { useEffect, useMemo, useState } from 'react';
-import { useData } from 'src/context/dataContext/hooksContext';
-import { useLimit, useLoading } from 'src/context/filterContext/hooksContext';
+import { useData, useLoading } from 'src/context/dataContext/hooksContext';
+import { useLimit } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import PagingTable from './PagingTable';
 
@@ -17,35 +17,26 @@ export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {
 };
 
 export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
-  // const page = usePage();
   const limit = useLimit();
   const { total } = useData();
   const isLoading = useLoading();
 
   const columns = useMemo<MRT_ColumnDef<T>[]>(() => props.columns, [props.columns]);
   const [sorting, setSorting] = useState<any[]>([]);
-  // const [pagination, setPagination] = useState<MRT_PaginationState>({
-  //   pageIndex: page,
-  //   pageSize: 20,
-  // });
-
   const { onUpdateSort } = useAPIFilterContext();
 
   const table = useMaterialReactTable({
+    enableRowNumbers: true,
+    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 240px)' } },
     muiTableBodyRowProps: ({ staticRowIndex }) => {
       return {
         sx: {
-          backgroundColor: staticRowIndex % 2 === 0 ? colors.grey[100] : 'white',
+          backgroundColor: staticRowIndex % 2 === 0 ? colors.grey[50] : 'white',
         },
       };
     },
-    enableRowNumbers: true,
-    muiTableContainerProps: { sx: { maxHeight: 'calc(100vh - 240px)' } },
-    enableBottomToolbar: false,
-    ...props,
     enableColumnOrdering: false,
     enableGlobalFilter: false,
-    columns,
     muiPaginationProps: {
       color: 'primary',
       shape: 'rounded',
@@ -58,13 +49,17 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     enablePagination: false,
     enableStickyHeader: true,
     enableColumnPinning: true,
+
+    onSortingChange: setSorting as any,
+    pageCount: Math.round(total / limit) + 1,
+    ...props,
     state: {
       isLoading,
       sorting,
+      ...props.state,
     },
-    onSortingChange: setSorting as any,
-    // onPaginationChange: setPagination as any,
-    pageCount: Math.round(total / limit) + 1,
+    columns,
+    renderBottomToolbar: !props.hiddenFooter && <PagingTable />,
   });
 
   useEffect(() => {
@@ -76,7 +71,6 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
   return (
     <Box display='grid' gap={1}>
       <MaterialReactTable table={table} />
-      {!props?.hiddenFooter && <PagingTable />}
     </Box>
   );
 }

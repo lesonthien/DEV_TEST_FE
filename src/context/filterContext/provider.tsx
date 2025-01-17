@@ -48,9 +48,16 @@ const filterReducer = (state: State, action: Actions): State => {
 
 const FilterAPIContext = createContext<API>({} as API);
 
-export const FilterContextProvider = ({ children }: { children: React.ReactNode }) => {
+export const FilterContextProvider = ({
+  children,
+  filter,
+}: {
+  children: React.ReactNode;
+  filter?: Object;
+}) => {
   const [state, dispatch] = useReducer(filterReducer, {
     ...initialState,
+    filter,
   });
 
   const actionContext: API = useMemo(() => {

@@ -34,7 +34,7 @@ const ScrollableTabs = (props: Props) => {
           value={value}
           onChange={handleChange}
           sx={{
-            margin: '8px 6px',
+            margin: '2px 2px',
             '& .MuiTab-root': {
               paddingRight: (theme) => theme.spacing(3),
               paddingLeft: (theme) => theme.spacing(3),
@@ -80,19 +80,12 @@ const ScrollableTabs = (props: Props) => {
           ...tabProps,
           sx: {
             width: 1,
-            px: 2,
             borderTopLeftRadius: 0,
             borderTopRightRadius: 0,
           },
         }}
       >
-        <Box
-          sx={{
-            py: 2,
-          }}
-        >
-          {tabs[value].component}
-        </Box>
+        <Box>{tabs[value].component}</Box>
       </TabPanel>
     </Box>
   );

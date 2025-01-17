@@ -1,16 +1,27 @@
+import { MRT_RowSelectionState } from 'material-react-table';
+import { useEffect, useState } from 'react';
 import Table from 'src/components/material/Table';
+import { DATE_FORMAT_API } from 'src/constants/constants';
+import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
+import { useAPIFilterContext } from 'src/context/filterContext/provider';
+import { formatDate } from 'src/libs/date';
 import useListDestination from 'src/services/managementTour/destination/getListDestination';
-import { Destination } from 'src/types/managementTour/destination';
+import { Destination, DestinationEnum } from 'src/types/managementTour/destination';
 
-const DestinationFilter = () => {
+const DestinationFilter = ({ destinationType }: { destinationType: DestinationEnum }) => {
+  const [rowSelection, setRowSelection] = useState<MRT_RowSelectionState>({});
+  const { startDate } = useFilterObjectContext<{ startDate: string }>();
+  const { onUpdateFilterObject } = useAPIFilterContext();
   const { data } = useListDestination({
-    branchId: 'CN01',
-    deptNo: 'OB',
-    factId: 'F001',
+    deptNo: destinationType,
     limit: 100,
     page: 1,
-    startDate: '2025-01-01',
+    startDate: formatDate(startDate, DATE_FORMAT_API),
   });
+
+  useEffect(() => {
+    setRowSelection({});
+  }, [destinationType]);
 
   return (
     <Table
@@ -25,24 +36,47 @@ const DestinationFilter = () => {
       enableBottomToolbar={false}
       enableTopToolbar={false}
       renderDetailPanel={({ row }) => {
-        return <DetailDestination {...row.original} />;
+        return <DetailDestination row={row.original} destinationType={destinationType} />;
       }}
-      muiTableBodyRowProps={undefined}
+      muiTableBodyRowProps={({ row }) => {
+        return {
+          onClick: () => {
+            if (Object.keys(rowSelection).includes(row.id)) {
+              return;
+            }
+
+            onUpdateFilterObject({ destinationId: row.original.destinationId });
+
+            setRowSelection((prev) => ({
+              [row.id]: !prev[row.id],
+            }));
+          },
+          selected: rowSelection[row.id],
+        };
+      }}
+      state={{ rowSelection }}
       muiTableContainerProps={{
-        sx: { maxHeight: 'calc(100vh - 260px)' },
+        sx: { maxHeight: 'calc(100vh - 340px)' },
       }}
+      enableSorting={false}
     />
   );
 };
 
-const DetailDestination = (row: Destination) => {
+const DetailDestination = ({
+  row,
+  destinationType,
+}: {
+  row: Destination;
+  destinationType: DestinationEnum;
+}) => {
+  const { startDate } = useFilterObjectContext<{ startDate: string }>();
+
   const { data } = useListDestination({
-    branchId: 'CN01',
-    deptNo: 'OB',
-    factId: 'F001',
+    deptNo: destinationType,
     limit: 100,
     page: 1,
-    startDate: '2025-01-01',
+    startDate: formatDate(startDate, DATE_FORMAT_API),
     destinationId: row.destinationId,
   });
 

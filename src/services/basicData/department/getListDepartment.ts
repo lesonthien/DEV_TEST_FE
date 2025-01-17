@@ -25,9 +25,9 @@ const useListDept = (request: Request) => {
     queryFn: () => getListDept(request),
   });
   return {
-    data: data?.data || [],
-    total: data?.data.total || 0,
     ...others,
+    data: data?.data.rows || [],
+    total: data?.data.total || 0,
   };
 };
 

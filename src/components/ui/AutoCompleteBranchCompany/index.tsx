@@ -8,9 +8,9 @@ import useListBranch from 'src/services/systemSettings/company/branch/getListBra
 import { Branch } from 'src/types/systemSettings/company';
 import { Role } from 'src/types/systemSettings/role';
 
-const AutoCompleteBranchCompany = (props: Omit<Props<Branch>, 'options'> & { factId?: string }) => {
+const AutoCompleteBranchCompany = (props: Omit<Props<Branch>, 'options'> & { factNo?: string }) => {
   const [open, setOpen] = useState(false);
-  const { data, isFetching } = useListBranch({ limit: 100, page: 1, factId: props.factId });
+  const { data, isFetching } = useListBranch({ limit: 100, page: 1, factNo: props.factNo });
 
   if (isFetching) {
     return (
@@ -42,7 +42,7 @@ export default AutoCompleteBranchCompany;
 
 export type AutoCompleteBranchCompanyFieldProps = Omit<Props<Role>, 'options'> & {
   name: string;
-  factId?: string;
+  factNo?: string;
 };
 
 export const AutoCompleteBranchCompanyField = (props: AutoCompleteBranchCompanyFieldProps) => {
@@ -56,7 +56,7 @@ export const AutoCompleteBranchCompanyField = (props: AutoCompleteBranchCompanyF
             onChange={(_e, value) => {
               onChange(value);
             }}
-            factId={props.factId}
+            factNo={props.factNo}
           />
         );
       }}

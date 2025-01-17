@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { API, Actions, ActionsTypes, RefetchFunction, State } from './actions';
-import { DataContext, RefreshDataContext } from './hooksContext';
+import { DataContext, LoadingContext, RefreshDataContext } from './hooksContext';
 import { Data } from './types';
 import { QueryObserverResult } from '@tanstack/react-query';
 
@@ -10,6 +10,7 @@ const initialState: State = {
     total: 0,
   },
   refreshData: () => Promise.resolve({} as QueryObserverResult<any, Error>),
+  loading: false,
 };
 
 const reducer = (state: State, action: Actions): State => {
@@ -20,6 +21,8 @@ const reducer = (state: State, action: Actions): State => {
     case ActionsTypes.ON_REFRESH_DATA: {
       return { ...state, refreshData: action.payload };
     }
+    case ActionsTypes.UPDATE_LOADING:
+      return { ...state, loading: action.payload };
 
     default:
       return state;
@@ -42,9 +45,14 @@ export const DataContextProvider = ({ children }: { children: React.ReactNode })
       dispatch({ type: ActionsTypes.ON_REFRESH_DATA, payload });
     };
 
+    const onUpdateLoading = (payload: boolean) => {
+      dispatch({ type: ActionsTypes.UPDATE_LOADING, payload });
+    };
+
     return {
       onUpdateData,
       onSetFunctionRefreshData,
+      onUpdateLoading,
     };
   }, []);
 
@@ -52,7 +60,7 @@ export const DataContextProvider = ({ children }: { children: React.ReactNode })
     <APIContext.Provider value={actionContext}>
       <RefreshDataContext.Provider value={state.refreshData}>
         <DataContext.Provider value={{ rows: state.data.rows, total: state.data.total }}>
-          {children}
+          <LoadingContext.Provider value={state.loading}>{children}</LoadingContext.Provider>
         </DataContext.Provider>
       </RefreshDataContext.Provider>
     </APIContext.Provider>
