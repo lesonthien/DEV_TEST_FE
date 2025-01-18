@@ -5,18 +5,18 @@ export type Tour = {
   tourName: string;
   departureDate: string;
   returnDate: string;
-  priceSell: string;
+  adultPrice: number;
   priceTips: string;
   visaFees: string;
 
-  totalTicket: number;
-  totalSell: number;
-  groupTickets: number;
-  singleTicket: number;
-  bookingTotal: number;
   askTotal: number;
   totalPrice: string;
   note: string;
+  childPrice: number;
+  infantPrice: number;
+  toddlerPrice: number;
+  totalSold: number;
+  totalRevenue: number;
 };
 
 export type FilterTourRequest = {

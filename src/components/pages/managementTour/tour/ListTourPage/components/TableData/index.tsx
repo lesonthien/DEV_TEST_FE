@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type UIEvent } from 'react';
 import Table from 'src/components/material/Table';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
-import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import useColumns from './columns';
 import {
   usePage,
@@ -13,7 +12,7 @@ import useListTour from 'src/services/managementTour/tour/getListTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 import { formatDate } from 'src/libs/date';
 import { DATE_FORMAT_API } from 'src/constants/constants';
-import { DestinationEnum } from 'src/types/managementTour/destination';
+import { MRT_RowVirtualizer } from 'material-react-table';
 
 const ListTourPage = () => {
   const page = usePage();
@@ -22,32 +21,66 @@ const ListTourPage = () => {
   const { columns } = useColumns();
   const filter = useFilterObjectContext<FilterTourRequest>();
   const { onUpdateLoading, onUpdateData } = useAPIDataContext();
+  const tableContainerRef = useRef<HTMLDivElement>(null);
+  const rowVirtualizerInstanceRef = useRef<MRT_RowVirtualizer>(null);
 
-  const { data, isFetching, total } = useListTour({
+  const { data, isFetching, fetchNextPage } = useListTour({
     limit: limit,
     page: page,
     keySort: sort?.field,
     typeSort: sort?.by,
-    routeId: '',
+    routeId: filter?.routeId,
     destinationId: filter.destinationId,
     endDate: formatDate(filter.endDate, DATE_FORMAT_API),
     startDate: formatDate(filter.startDate, DATE_FORMAT_API),
     destinationType: filter.destinationType,
   });
+  const flatData = useMemo(() => data?.pages.flatMap((page) => page.rows) ?? [], [data]);
+  const totalDBRowCount = data?.pages?.[0]?.total ?? 0;
+  const totalFetched = flatData.length;
 
   useEffect(() => {
-    onUpdateData({ rows: [], total });
+    onUpdateData({ rows: flatData, total: totalDBRowCount });
     onUpdateLoading(isFetching);
-  }, [onUpdateData, onUpdateLoading, isFetching]);
+  }, [onUpdateData, onUpdateLoading, isFetching, flatData, totalDBRowCount]);
+
+  const fetchMoreOnBottomReached = useCallback(
+    (containerRefElement?: HTMLDivElement | null) => {
+      if (containerRefElement) {
+        const { scrollHeight, scrollTop, clientHeight } = containerRefElement;
+        if (
+          scrollHeight - scrollTop - clientHeight < 200 &&
+          !isFetching &&
+          totalFetched < totalDBRowCount
+        ) {
+          fetchNextPage();
+        }
+      }
+    },
+    [fetchNextPage, isFetching, totalFetched, totalDBRowCount],
+  );
+
+  useEffect(() => {
+    try {
+      rowVirtualizerInstanceRef.current?.scrollToIndex?.(0);
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
 
   return (
     <Table
-      data={data}
+      data={flatData}
       columns={columns}
-      enableRowVirtualization={true}
       muiTableContainerProps={{
-        sx: { maxHeight: 'calc(100vh - 600px)' },
+        ref: tableContainerRef,
+        sx: { height: 'calc(100vh - 320px)' },
+        onScroll: (event: UIEvent<HTMLDivElement>) =>
+          fetchMoreOnBottomReached(event.target as HTMLDivElement),
       }}
+      rowVirtualizerInstanceRef={rowVirtualizerInstanceRef}
+      rowVirtualizerOptions={{ overscan: 4 }}
+      hiddenFooter
     />
   );
 };

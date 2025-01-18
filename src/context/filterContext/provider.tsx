@@ -36,7 +36,7 @@ const filterReducer = (state: State, action: Actions): State => {
       return { ...state, loading: action.payload };
 
     case ActionsTypes.ON_UPDATE_FILTER_OBJECT:
-      return { ...state, filter: { ...state.filter, ...action.payload } };
+      return { ...state, filter: { ...state.filter, ...action.payload }, page: 1, limit: 20 };
 
     case ActionsTypes.ON_RESET_FILTER:
       return { ...state, filter: {} };

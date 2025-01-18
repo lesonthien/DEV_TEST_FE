@@ -2,6 +2,7 @@ import Typography from '@mui/material/Typography';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
 import { formatDate } from 'src/libs/date';
+import { formatMoney } from 'src/libs/utils';
 import { Tour } from 'src/types/managementTour/tour';
 
 const useColumns = () => {
@@ -12,9 +13,12 @@ const useColumns = () => {
       accessorKey: 'tourCode',
       header: t('Tour Code'),
       size: 300,
+      Cell: ({ row }) => {
+        return <Typography sx={{ fontWeight: 800 }}>{row.original.tourCode}</Typography>;
+      },
     },
     {
-      accessorKey: 'departDate',
+      accessorKey: 'departureDate',
       header: t('Depart Date'),
       Cell: ({ row }) => {
         return <Typography>{formatDate(row.original.departureDate)}</Typography>;
@@ -28,9 +32,35 @@ const useColumns = () => {
       },
     },
     {
-      accessorKey: 'priceSell',
-      header: t('Price Sell'),
+      accessorKey: 'adultPrice',
+      header: t('Adult Price'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.adultPrice)}</Typography>;
+      },
     },
+    {
+      accessorKey: 'childPrice',
+      header: t('Child Price'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.childPrice)}</Typography>;
+      },
+    },
+    {
+      accessorKey: 'infantPrice',
+      header: t('Infant Price'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.infantPrice)}</Typography>;
+      },
+    },
+
+    {
+      accessorKey: 'toddlerPrice',
+      header: t('Toddler Price'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.infantPrice)}</Typography>;
+      },
+    },
+
     {
       accessorKey: 'priceTips',
       header: t('Price Tips'),
@@ -42,10 +72,6 @@ const useColumns = () => {
     {
       accessorKey: 'totalTicket',
       header: t('Total Ticket'),
-    },
-    {
-      accessorKey: 'totalSell',
-      header: t('Total Sell'),
     },
     {
       accessorKey: 'groupTickets',
@@ -64,8 +90,11 @@ const useColumns = () => {
       header: t('Ask Total'),
     },
     {
-      accessorKey: 'totalPrice',
-      header: t('Total Price'),
+      accessorKey: 'totalRevenue',
+      header: t('Total Revenue'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.totalRevenue)}</Typography>;
+      },
     },
   ];
 

@@ -45,15 +45,17 @@ export default function FilterTour() {
               <DateField
                 name='startDate'
                 label={t('Từ ngày')}
-                onChange={(value) =>
-                  handleChangeFilter('startDate', formatDate(value as string, DATE_FORMAT_API))
-                }
+                onChange={(value) => handleChangeFilter('startDate', value)}
               />
               <FormTextField name='username' label={t('Tour Code')} />
             </Grid>
 
             <Grid item sm={3}>
-              <DateField name='endDate' label={t('Đến ngày')} />
+              <DateField
+                name='endDate'
+                label={t('Đến ngày')}
+                onChange={(value) => handleChangeFilter('endDate', value)}
+              />
               <FormTextField name='name' label={t('Tour Name')} />
             </Grid>
 

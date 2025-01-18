@@ -1,5 +1,5 @@
 import { internalApiInstance } from 'src/providers/authProvider';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import endpoints from 'src/services/endpoints';
 import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 import { FilterTourRequest, Tour } from 'src/types/managementTour/tour';
@@ -19,15 +19,17 @@ export function getListTour(request: Request): Promise<Response> {
 }
 
 const useListTour = (request: Request) => {
-  const { data, ...others } = useQuery({
+  return useInfiniteQuery({
     queryKey: [endpoints.BASIC_DATA_GET_LIST_COUNTRY, request],
-    queryFn: () => getListTour(request),
+    queryFn: async ({ pageParam }) => {
+      return await (
+        await getListTour({ ...request, page: pageParam })
+      ).data;
+    },
+    initialPageParam: 0,
+    getNextPageParam: (_lastGroup, groups) => groups.length,
+    refetchOnWindowFocus: false,
   });
-  return {
-    data: data?.data.rows || [],
-    total: data?.data.total || 0,
-    ...others,
-  };
 };
 
 export default useListTour;

@@ -3,14 +3,32 @@ import TableData from './components/TableData';
 import { DataContextProvider } from 'src/context/dataContext/provider';
 import { SPACING } from 'src/constants/grid';
 import FilterTour from './components/FilterTour';
-import CustomerTab from './components/CustomerTab';
 import DestinationTab from './components/Destination/DestinationTab';
 import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 import { Typography } from '@mui/material';
 
-const ListTourPage = () => {
+const TableTour = () => {
   const filter = useFilterObjectContext<FilterTourRequest>();
+  if (filter?.destinationId) {
+    return <TableData />;
+  }
+
+  return (
+    <Box
+      sx={{
+        flex: 'flex',
+        justifyContent: 'center',
+        width: 1,
+        textAlign: 'center',
+      }}
+    >
+      <Typography variant='h4'>Please select Destination</Typography>
+    </Box>
+  );
+};
+
+const ListTourPage = () => {
   return (
     <Box>
       <FilterTour />
@@ -23,26 +41,7 @@ const ListTourPage = () => {
         </Box>
 
         <Box width={1}>
-          {filter.destinationId ? (
-            <>
-              <TableData />
-
-              <Box mt={1}>
-                <CustomerTab />
-              </Box>
-            </>
-          ) : (
-            <Box
-              sx={{
-                flex: 'flex',
-                justifyContent: 'center',
-                width: 1,
-                textAlign: 'center',
-              }}
-            >
-              <Typography variant='h4'>Please select Destination</Typography>
-            </Box>
-          )}
+          <TableTour />
         </Box>
       </Box>
     </Box>

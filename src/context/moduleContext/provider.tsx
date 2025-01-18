@@ -46,7 +46,7 @@ export const ModuleContextProvider: React.FC<{
     };
   }, []);
 
-  const findModule = profile?.permission.permissions.find((item) => item.module === state.module);
+  const findModule = profile?.permission?.permissions?.find((item) => item.module === state.module);
 
   const hasPermissionView =
     state.module && findModule && findModule.actions.includes(ActionEnum.READ);

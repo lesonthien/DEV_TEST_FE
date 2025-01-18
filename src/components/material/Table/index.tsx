@@ -54,8 +54,8 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     pageCount: Math.round(total / limit) + 1,
     ...props,
     state: {
-      isLoading,
       sorting,
+      showProgressBars: isLoading,
       ...props.state,
     },
     columns,

@@ -7,6 +7,7 @@ import { useAPIFilterContext } from 'src/context/filterContext/provider';
 import { formatDate } from 'src/libs/date';
 import useListDestination from 'src/services/managementTour/destination/getListDestination';
 import { Destination, DestinationEnum } from 'src/types/managementTour/destination';
+import { FilterTourRequest } from 'src/types/managementTour/tour';
 
 const DestinationFilter = ({ destinationType }: { destinationType: DestinationEnum }) => {
   const [rowSelection, setRowSelection] = useState<MRT_RowSelectionState>({});
@@ -45,7 +46,7 @@ const DestinationFilter = ({ destinationType }: { destinationType: DestinationEn
               return;
             }
 
-            onUpdateFilterObject({ destinationId: row.original.destinationId });
+            onUpdateFilterObject({ destinationId: row.original.destinationId, routeId: undefined });
 
             setRowSelection((prev) => ({
               [row.id]: !prev[row.id],
@@ -56,7 +57,7 @@ const DestinationFilter = ({ destinationType }: { destinationType: DestinationEn
       }}
       state={{ rowSelection }}
       muiTableContainerProps={{
-        sx: { maxHeight: 'calc(100vh - 340px)' },
+        sx: { maxHeight: 'calc(100vh - 320px)' },
       }}
       enableSorting={false}
     />
@@ -70,7 +71,10 @@ const DetailDestination = ({
   row: Destination;
   destinationType: DestinationEnum;
 }) => {
+  const filter = useFilterObjectContext<FilterTourRequest>();
   const { startDate } = useFilterObjectContext<{ startDate: string }>();
+  const { onUpdateFilterObject } = useAPIFilterContext();
+  const [rowSelection, setRowSelection] = useState<MRT_RowSelectionState>({});
 
   const { data } = useListDestination({
     deptNo: destinationType,
@@ -79,6 +83,10 @@ const DetailDestination = ({
     startDate: formatDate(startDate, DATE_FORMAT_API),
     destinationId: row.destinationId,
   });
+
+  useEffect(() => {
+    setRowSelection({});
+  }, [filter.destinationId]);
 
   return (
     <Table
@@ -90,8 +98,24 @@ const DetailDestination = ({
       hiddenFooter={true}
       enableBottomToolbar={false}
       enableTopToolbar={false}
-      muiTableBodyRowProps={undefined}
       muiTableContainerProps={undefined}
+      state={{ rowSelection }}
+      muiTableBodyRowProps={({ row }) => {
+        return {
+          onClick: () => {
+            if (Object.keys(rowSelection).includes(row.id)) {
+              return;
+            }
+
+            onUpdateFilterObject({ routeId: row.original.destinationId });
+
+            setRowSelection((prev) => ({
+              [row.id]: !prev[row.id],
+            }));
+          },
+          selected: rowSelection[row.id],
+        };
+      }}
     />
   );
 };

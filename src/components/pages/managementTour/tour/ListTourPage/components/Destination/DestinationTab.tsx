@@ -20,7 +20,11 @@ const DestinationTab = () => {
         },
       ]}
       onChangeTab={(value) =>
-        onUpdateFilterObject({ destinationType: value, destinationId: undefined })
+        onUpdateFilterObject({
+          destinationType: value,
+          destinationId: undefined,
+          routeId: undefined,
+        })
       }
     />
   );
