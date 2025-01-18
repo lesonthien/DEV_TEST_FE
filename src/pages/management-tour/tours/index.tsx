@@ -5,6 +5,7 @@ import useTranslation from 'next-translate/useTranslation';
 import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
+import Spinner from 'src/components/material/Spinner';
 import ListTourPage from 'src/components/pages/managementTour/tour/ListTourPage';
 import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
@@ -27,8 +28,13 @@ const Page = () => {
   }, [onSetBreadcrum]);
 
   if (!filter || !Object?.keys(filter).length) {
-    return <div>loading</div>;
+    return (
+      <Box display='flex' justifyContent='center'>
+        <Spinner />
+      </Box>
+    );
   }
+
   return (
     <>
       <Head>

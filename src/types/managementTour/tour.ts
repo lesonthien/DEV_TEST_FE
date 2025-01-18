@@ -3,8 +3,8 @@ import { DestinationEnum } from './destination';
 export type Tour = {
   tourCode: string;
   tourName: string;
-  departDate: string;
-  returnDay: string;
+  departureDate: string;
+  returnDate: string;
   priceSell: string;
   priceTips: string;
   visaFees: string;

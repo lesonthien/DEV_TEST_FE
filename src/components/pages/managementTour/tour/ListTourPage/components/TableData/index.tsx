@@ -23,7 +23,7 @@ const ListTourPage = () => {
   const filter = useFilterObjectContext<FilterTourRequest>();
   const { onUpdateLoading, onUpdateData } = useAPIDataContext();
 
-  const { data, isFetching } = useListTour({
+  const { data, isFetching, total } = useListTour({
     limit: limit,
     page: page,
     keySort: sort?.field,
@@ -36,7 +36,7 @@ const ListTourPage = () => {
   });
 
   useEffect(() => {
-    onUpdateData({ rows: [], total: 0 });
+    onUpdateData({ rows: [], total });
     onUpdateLoading(isFetching);
   }, [onUpdateData, onUpdateLoading, isFetching]);
 
