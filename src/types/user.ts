@@ -50,6 +50,7 @@ export enum ScreenName {
   SYSTEM_SETTINGS_ROLES = 'system_settings.roles',
   SYSTEM_SETTINGS_ROLE_USERS = 'system_settings.role_users',
   SYSTEM_SETTINGS_USERS = 'system_settings.users',
+  SYSTEM_SETTINGS_BRANCH = 'system_settings.branchs',
 
   // BASIC_DATA_MODULE
   BASIC_DATA = 'basic_data',
@@ -78,6 +79,7 @@ export const ScreenOptions = [
   { value: ScreenName.SYSTEM_SETTINGS_ROLES, label: 'System Settings Roles' },
   { value: ScreenName.SYSTEM_SETTINGS_ROLE_USERS, label: 'System Settings Role Users' },
   { value: ScreenName.SYSTEM_SETTINGS_USERS, label: 'System Settings Users' },
+  { value: ScreenName.SYSTEM_SETTINGS_BRANCH, label: 'System Settings Branchs' },
 
   { value: ScreenName.BASIC_DATA, label: 'Basic Data' },
   { value: ScreenName.BASIC_DATA_COUNTRY, label: 'Basic Country' },
@@ -97,10 +99,10 @@ export enum ActionEnum {
   UPDATE = 'update',
   DELETE = 'delete',
   PRINT = 'print',
-  EXPORT = 'export',
   READ = 'read',
-  IMPORT = 'import',
   ALL = 'all',
+  COPY = 'copy',
+  CUT = 'cut',
 }
 
 export const ActionForModules = {
@@ -110,7 +112,9 @@ export const ActionForModules = {
     ActionEnum.UPDATE,
     ActionEnum.DELETE,
     ActionEnum.PRINT,
-    ActionEnum.EXPORT,
+    ActionEnum.READ,
+    ActionEnum.COPY,
+    ActionEnum.CUT,
   ],
   CREATE: [ActionEnum.CREATE],
   CREATE_UPDATE: [ActionEnum.CREATE, ActionEnum.UPDATE],
