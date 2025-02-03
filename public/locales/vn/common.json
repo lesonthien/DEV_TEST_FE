@@ -46,7 +46,7 @@
   "level": "Cấp độ",
   "menu": {
     "order": "Đặt hàng",
-    "system_setting": "Cài đặt hệ thống",
+    "system_setting": "Cài đặt",
     "permissions": "Quyền hạn",
     "dashboard": "Bảng điều khiển",
     "company_list": "Danh sách công ty",
@@ -59,7 +59,10 @@
     "destination_route": "Tuyến điểm đến",
     "bank": "Ngân hàng",
     "gift": "Quà tặng",
-    "customer_source": "Nguồn khách hàng"
+    "customer_source": "Nguồn khách hàng",
+    "roles": "Vai trò",
+    "role_users": "Vai trò người dùng",
+    "users": "Người dùng"
   },
   "reset": "Đặt lại",
   "sub_total": "Tổng phụ",
