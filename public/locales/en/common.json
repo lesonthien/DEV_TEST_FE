@@ -1,6 +1,7 @@
 {
   "vn": "Vietnamese",
   "en": "English",
+  "language": "Language",
   "message": {
     "update_success": "Successfully updated!",
     "update_success_failed": "Update information failed!"

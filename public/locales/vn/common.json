@@ -1,6 +1,7 @@
 {
   "vn": "Tiếng Việt",
   "en": "Tiếng Anh",
+  "language": "Ngôn ngữ",
   "message": {
     "update_success": "Cập nhật thành công!",
     "update_success_failed": "Cập nhật thông tin thất bại!"
