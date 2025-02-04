@@ -1,10 +1,10 @@
 import { Box, colors, IconButton, Paper, Typography } from '@mui/material';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
-
 import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 import useCopyAndMoveTour, { TourAction } from 'src/services/managementTour/tour/copyAndMoveTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
+
 import { useTourCopyContext } from '../../../context/hooksContext';
 import { useAPITourListContext } from '../../../context/provider';
 
