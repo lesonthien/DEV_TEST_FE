@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import { MRT_RowVirtualizer } from 'material-react-table';
 import { useCallback, useEffect, useMemo, useRef, type UIEvent } from 'react';
 import Table from 'src/components/material/Table';
@@ -13,7 +14,6 @@ import { formatDate } from 'src/libs/date';
 import useListTour from 'src/services/managementTour/tour/getListTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 
-import { Box } from '@mui/material';
 import useColumns from './columns';
 import ActionHeader from './components/ActionHeader';
 

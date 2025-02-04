@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
-
 import { Tour } from 'src/types/managementTour/tour';
+
 import { API, Actions, ActionsTypes, State } from './actions';
 import { TourCopyContext } from './hooksContext';
 
