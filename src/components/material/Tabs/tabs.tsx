@@ -1,7 +1,7 @@
+import { AppBar, Box, Tabs as MaterialTabs, Tab } from '@mui/material';
 import clsx from 'clsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppBar, Box, Tab, Tabs as MaterialTabs } from '@mui/material';
 
 import { initTabItem, TabItem, TabProps } from './types';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Controller } from 'react-hook-form';
 import Checkbox from 'src/components/material/Checkbox';
 

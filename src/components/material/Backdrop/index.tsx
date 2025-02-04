@@ -1,7 +1,6 @@
-import { Backdrop as MuiBackdrop, Box, Typography } from '@mui/material';
-import * as React from 'react';
-import { RootState } from 'src/redux/types';
+import { Box, Backdrop as MuiBackdrop, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { RootState } from 'src/redux/types';
 
 import { Props } from './types';
 

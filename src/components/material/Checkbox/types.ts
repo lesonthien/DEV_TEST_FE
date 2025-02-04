@@ -1,5 +1,5 @@
-import React from 'react';
 import { CheckboxProps, FormControlLabelProps } from '@mui/material';
+import React from 'react';
 
 export type Props = CheckboxProps &
   Pick<FormControlLabelProps, 'onChange' | 'onBlur'> & {

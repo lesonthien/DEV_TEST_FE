@@ -1,12 +1,12 @@
 'use client';
 
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 import useListRole from 'src/services/systemSettings/role/getListRole';
 import useListScreen from 'src/services/systemSettings/screen/getListScreen';
-import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 
-import ScreenPermission from '../ScreenPermission';
 import { useSelectedScreen } from '../../../../context/hooksContext';
+import ScreenPermission from '../ScreenPermission';
 
 function PermissionByRole() {
   const screen = useSelectedScreen();

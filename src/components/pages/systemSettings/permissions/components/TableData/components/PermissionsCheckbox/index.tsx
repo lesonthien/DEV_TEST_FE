@@ -1,4 +1,4 @@
-import { FormControlLabel, Checkbox } from '@mui/material';
+import { Checkbox, FormControlLabel } from '@mui/material';
 import Box from '@mui/material/Box';
 import { startCase } from 'lodash';
 import { useState } from 'react';

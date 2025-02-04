@@ -1,11 +1,10 @@
-import { createTheme, ThemeOptions, PaletteOptions } from '@mui/material/styles';
+import { createTheme, ThemeOptions } from '@mui/material/styles';
 import { TypographyOptions } from '@mui/material/styles/createTypography';
 import colors from 'src/assets/_themes-vars.module.scss';
 
 import componentStyleOverrides from './compStyleOverride';
-import themePalette from './palette';
-import themeTypography from './typography';
 import { IThemeOption } from './types';
+import themeTypography from './typography';
 
 const theme = () => {
   const color = colors;

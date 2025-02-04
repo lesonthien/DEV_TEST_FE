@@ -1,20 +1,16 @@
 import { Box, Grid, Paper } from '@mui/material';
+import { endOfMonth, startOfMonth } from 'date-fns';
 import useTranslation from 'next-translate/useTranslation';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Icon } from 'src/components/icons';
+import DateField from 'src/components/material/form/DateField';
+import DropdownField from 'src/components/material/form/DropdownField';
 import FormTextField from 'src/components/material/form/FormTextField';
 import { PADDING, SPACING } from 'src/constants/grid';
-import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
-import DateField from 'src/components/material/form/DateField';
-import { endOfMonth, startOfMonth } from 'date-fns';
-import DropdownField from 'src/components/material/form/DropdownField';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
-import { formatDate } from 'src/libs/date';
-import { DATE_FORMAT_API } from 'src/constants/constants';
-import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
+import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 
-import { validation } from './validation';
 import { FilterFormRequest } from './types';
+import { validation } from './validation';
 
 export default function FilterTour() {
   const { t } = useTranslation();

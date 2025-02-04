@@ -1,5 +1,5 @@
-import { internalApiInstance } from 'src/providers/authProvider';
 import { useQuery } from '@tanstack/react-query';
+import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
 import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 import { UserRecord } from 'src/types/user';

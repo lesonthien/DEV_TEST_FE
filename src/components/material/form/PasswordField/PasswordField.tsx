@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { IconButton, InputAdornment } from '@mui/material';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
+import { IconButton, InputAdornment } from '@mui/material';
+import { useState } from 'react';
 
 import FormTextField, { Props as TextFieldProps } from '../FormTextField';
 

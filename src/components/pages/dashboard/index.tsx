@@ -1,11 +1,11 @@
 import { Box, Grid } from '@mui/material';
 import { SPACING } from 'src/constants/grid';
 
+import Booking from './components/Booking';
 import OrderTime from './components/BookTime';
 import Revenue from './components/Revenue';
 import Statistics from './components/Statistics';
 import UserBooking from './components/UserBooking';
-import Booking from './components/Booking';
 
 export default function Dashboard() {
   return (

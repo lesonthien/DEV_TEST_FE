@@ -8,7 +8,6 @@ import useListCompany from 'src/services/systemSettings/company/getListCompany';
 import { Company } from 'src/types/systemSettings/company';
 import { UserRole } from 'src/types/user';
 
-
 const AutoCompleteCompany = (props: Omit<Props<Company>, 'options'>) => {
   const [open, setOpen] = useState(false);
   const { data, isFetching } = useListCompany({ limit: 100, page: 1 });

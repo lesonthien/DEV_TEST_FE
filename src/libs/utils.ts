@@ -1,5 +1,4 @@
 import Cookies from 'js-cookie';
-import { replace } from 'lodash';
 import { LANGUAGE_EN } from 'src/constants/constants';
 
 export const formatString = (value: string, variables: any) => {

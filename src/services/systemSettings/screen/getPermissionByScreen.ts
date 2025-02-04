@@ -1,9 +1,9 @@
-import { internalApiInstance } from 'src/providers/authProvider';
 import { useQuery } from '@tanstack/react-query';
-import endpoints from 'src/services/endpoints';
-import { PermissionByScreenNo } from 'src/types/systemSettings/screen';
-import { PagingDataRequest } from 'src/types/paging';
 import { formatString } from 'src/libs/utils';
+import { internalApiInstance } from 'src/providers/authProvider';
+import endpoints from 'src/services/endpoints';
+import { PagingDataRequest } from 'src/types/paging';
+import { PermissionByScreenNo } from 'src/types/systemSettings/screen';
 
 export type Request = PagingDataRequest & {
   anceObj?: string;

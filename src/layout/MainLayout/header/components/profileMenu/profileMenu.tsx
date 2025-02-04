@@ -1,7 +1,6 @@
 // import PersonIcon from "@mui/icons-material/Person";
-import IconButton from '@mui/material/IconButton';
-import * as React from 'react';
 import { Box } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
 import { Icon } from 'src/components/icons';
 import useLogout from 'src/services/auth/logout';
 

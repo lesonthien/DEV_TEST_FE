@@ -2,12 +2,12 @@ import React, { createContext, useContext, useMemo, useReducer } from 'react';
 
 import { API, Actions, ActionsTypes, Sort, State } from './actions';
 import {
+  FilterObjectContext,
   KeywordContext,
   LimitContext,
   LoadingContext,
   PageContext,
   SortContext,
-  FilterObjectContext,
 } from './hooksContext';
 
 const initialState: State = {

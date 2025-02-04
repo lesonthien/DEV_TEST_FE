@@ -1,8 +1,7 @@
-import React from 'react';
 import { Controller } from 'react-hook-form';
 
-import { Props } from './types';
 import NumberInput from '../../NumberInput';
+import { Props } from './types';
 
 const NumberField = (props: Props) => {
   const { name, helperText, ...others } = props;

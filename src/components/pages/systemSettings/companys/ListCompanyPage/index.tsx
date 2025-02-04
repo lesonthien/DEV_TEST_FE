@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
-import { usePage, useLimit } from 'src/context/filterContext/hooksContext';
+import { useLimit, usePage } from 'src/context/filterContext/hooksContext';
 import useListCompany from 'src/services/systemSettings/company/getListCompany';
 
 import TableData from './components/TableData';

@@ -1,9 +1,9 @@
-import { ActionEnum, ScreenName } from 'src/types/user';
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
+import { ActionEnum, ScreenName } from 'src/types/user';
 
+import { useProfileContext } from '../profileContext/hooksContext';
 import { API, Actions, ActionsTypes, State } from './actions';
 import { ModuleContext } from './hooksContext';
-import { useProfileContext } from '../profileContext/hooksContext';
 
 const initialState: State = {
   module: undefined,

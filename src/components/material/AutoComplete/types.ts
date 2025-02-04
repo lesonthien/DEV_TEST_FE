@@ -1,4 +1,4 @@
-import { InputLabelProps, AutocompleteProps, ChipProps, InputProps } from '@mui/material';
+import { AutocompleteProps, ChipProps, InputLabelProps, InputProps } from '@mui/material';
 import React from 'react';
 
 export type Props<E> = Omit<

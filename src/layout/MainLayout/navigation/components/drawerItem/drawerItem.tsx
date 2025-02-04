@@ -11,9 +11,9 @@ import {
   ListItemText,
   Typography,
 } from '@mui/material';
+import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 import NextLink from 'src/components/material/NextLink';
-import { useRouter } from 'next/router';
 import { useCollapsible } from 'src/context/layoutContext/hooksContext';
 
 import { DrawerItemProps } from './types';

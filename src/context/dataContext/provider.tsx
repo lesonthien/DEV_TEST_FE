@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { QueryObserverResult } from '@tanstack/react-query';
+import React, { createContext, useContext, useMemo, useReducer } from 'react';
 
 import { API, Actions, ActionsTypes, RefetchFunction, State } from './actions';
 import { DataContext, LoadingContext, RefreshDataContext } from './hooksContext';

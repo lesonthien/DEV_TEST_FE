@@ -1,8 +1,7 @@
 import { Box } from '@mui/material';
-import * as React from 'react';
 
-import { Props } from './types';
 import Spinner from '.';
+import { Props } from './types';
 
 const SpinnerCenter = (props: Props) => {
   return (

@@ -1,6 +1,6 @@
 import ScrollableTabs from 'src/components/material/ScrollableTabs';
-import { DestinationEnum } from 'src/types/managementTour/destination';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
+import { DestinationEnum } from 'src/types/managementTour/destination';
 
 import DestinationFilter from '.';
 

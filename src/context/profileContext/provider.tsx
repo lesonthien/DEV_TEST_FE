@@ -1,8 +1,8 @@
-import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
-import { UserProfile } from 'src/types/user';
-import useProfile from 'src/services/auth/profile';
 import { Box, Typography } from '@mui/material';
+import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 import Spinner from 'src/components/material/Spinner';
+import useProfile from 'src/services/auth/profile';
+import { UserProfile } from 'src/types/user';
 
 import { usePermissionAPIContext } from '../permissionContext/provider';
 import { API, Actions, ActionsTypes, State } from './actions';

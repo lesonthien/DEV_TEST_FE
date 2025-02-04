@@ -1,5 +1,4 @@
 import { Rating as MaterialRating } from '@mui/material';
-import React from 'react';
 
 import FormHelperText from '../FormHelperText/FormHelperText';
 import { Props } from './types';

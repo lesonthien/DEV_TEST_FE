@@ -1,7 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
-import { Company } from 'src/types/systemSettings/company';
 export type RequestCreateDept = {
   id: string;
   deptName: string;

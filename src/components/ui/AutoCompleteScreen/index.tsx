@@ -11,7 +11,7 @@ const AutoCompleteScreen = (props: Omit<Props<ScreenRecord>, 'options'>) => {
   const [open, setOpen] = useState(false);
   const { data, isFetching } = useListScreen({ limit: 100, page: 1 });
 
-  if (isFetching) { 
+  if (isFetching) {
     return <SpinnerCenter />;
   }
 

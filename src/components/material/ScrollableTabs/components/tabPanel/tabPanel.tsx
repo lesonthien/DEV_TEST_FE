@@ -1,7 +1,6 @@
-import React from 'react';
-import Box from '@mui/material/Box';
-import { BoxProps } from '@mui/material/Box';
+import Box, { BoxProps } from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
+import React from 'react';
 
 export interface Props {
   index: number;

@@ -1,5 +1,4 @@
 /* eslint-disable max-len */
-import React from 'react';
 import { SvgIcon, SvgIconProps } from '@mui/material';
 
 export const RegisterForm = (props: SvgIconProps): JSX.Element => (

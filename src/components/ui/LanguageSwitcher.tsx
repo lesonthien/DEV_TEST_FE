@@ -1,12 +1,12 @@
-import * as React from 'react';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import useTranslation from 'next-translate/useTranslation';
-import { LANGUAGE_EN, LANGUAGE_VN } from 'src/constants/constants';
 import setLanguage from 'next-translate/setLanguage';
+import useTranslation from 'next-translate/useTranslation';
+import * as React from 'react';
+import { LANGUAGE_EN, LANGUAGE_VN } from 'src/constants/constants';
 import { setLocale } from 'src/libs/languageUtils';
-import Box from '@mui/material/Box';
 
 import { Icon } from '../icons';
 

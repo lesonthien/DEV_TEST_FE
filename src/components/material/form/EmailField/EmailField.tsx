@@ -1,5 +1,4 @@
 import { TextFieldProps } from '@mui/material';
-import React from 'react';
 
 import FormTextField from '../FormTextField';
 

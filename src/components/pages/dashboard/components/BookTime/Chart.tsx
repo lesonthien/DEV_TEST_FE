@@ -1,5 +1,4 @@
-import React from 'react';
-import { PieChart, Pie, Cell, Legend } from 'recharts';
+import { Cell, Legend, Pie, PieChart } from 'recharts';
 
 const data = [
   { name: 'Group A', value: 400 },

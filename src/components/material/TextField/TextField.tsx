@@ -1,4 +1,3 @@
-import React from 'react';
 import MaterialTextField from '@mui/material/TextField';
 import useTranslation from 'next-translate/useTranslation';
 

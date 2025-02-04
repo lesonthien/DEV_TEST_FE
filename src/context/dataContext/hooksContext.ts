@@ -1,5 +1,5 @@
-import { createContext, useContext } from 'react';
 import { QueryObserverResult } from '@tanstack/react-query';
+import { createContext, useContext } from 'react';
 
 import { State } from './actions';
 

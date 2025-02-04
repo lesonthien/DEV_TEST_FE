@@ -1,9 +1,8 @@
-import FormControl from '@mui/material/FormControl';
 import * as React from 'react';
 import { IMaskInput } from 'react-imask';
 
-import { Props } from './types';
 import TextField from '../TextField';
+import { Props } from './types';
 
 interface CustomProps {
   onChange: (event: { target: { name: string; value: string } }) => void;

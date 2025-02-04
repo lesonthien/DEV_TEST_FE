@@ -1,5 +1,4 @@
 import { Box } from '@mui/material';
-import React from 'react';
 import { Routes } from 'src/constants/route';
 
 import { Icon } from '../icons';

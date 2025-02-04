@@ -1,4 +1,5 @@
 import { Box, Paper, Typography } from '@mui/material';
+import { isArray } from 'lodash';
 import useTranslation from 'next-translate/useTranslation';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -6,16 +7,15 @@ import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
 import AutoCompleteField from 'src/components/material/form/AutoCompleteField';
 import FormTextField from 'src/components/material/form/FormTextField';
+import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { AutoCompleteScreenField } from 'src/components/ui/AutoCompleteScreen';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
-import { ScreenOptions } from 'src/types/user';
 import useCreateScreen from 'src/services/systemSettings/screen/createScreen';
-import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
-import { isArray } from 'lodash';
+import { ScreenOptions } from 'src/types/user';
 
-import { validation } from './validation';
 import { CreateScreenFormRequest } from './types';
+import { validation } from './validation';
 
 export default function CreateScreenPage() {
   const { t } = useTranslation();

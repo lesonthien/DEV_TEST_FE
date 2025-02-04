@@ -1,7 +1,7 @@
 import { Box, Card, CardActions, IconButton, Typography } from '@mui/material';
-import { Icon } from 'src/components/icons';
 import { SnackbarContent, useSnackbar, VariantType } from 'notistack';
 import React, { forwardRef, useCallback } from 'react';
+import { Icon } from 'src/components/icons';
 
 const SnackMessage = forwardRef<
   HTMLDivElement,

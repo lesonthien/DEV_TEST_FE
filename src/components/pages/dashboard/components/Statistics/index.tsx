@@ -1,9 +1,8 @@
+import LineAxisIcon from '@mui/icons-material/LineAxis';
 import { Box, Grid, Paper, Typography } from '@mui/material';
-import React from 'react';
 import { Icon } from 'src/components/icons';
 import { PADDING, SPACING } from 'src/constants/grid';
 import { formatMoney } from 'src/libs/utils';
-import LineAxisIcon from '@mui/icons-material/LineAxis';
 
 const Statistics = () => {
   const data = [

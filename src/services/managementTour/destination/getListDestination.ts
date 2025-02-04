@@ -1,8 +1,8 @@
-import { internalApiInstance } from 'src/providers/authProvider';
 import { useQuery } from '@tanstack/react-query';
+import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
-import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 import { Destination } from 'src/types/managementTour/destination';
+import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 
 export type GetListRequest = PagingDataRequest & {
   deptNo: string;

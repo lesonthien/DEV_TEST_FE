@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import React, { FC } from 'react';
 
 interface Props {
   subtitle: string | React.ReactNode;

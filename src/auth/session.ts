@@ -1,7 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { Session, withIronSession } from 'next-iron-session';
-import { Routes } from 'src/constants/route';
 import { DEFAULT_LANGUAGE } from 'src/constants/constants';
+import { Routes } from 'src/constants/route';
 
 import { COOKIE_TOKEN_KEY, COOKIE_TOKEN_NAME } from './cookie';
 

@@ -1,5 +1,4 @@
-import { Components, colors } from '@mui/material';
-import { Opacity } from '@mui/icons-material';
+import { Components } from '@mui/material';
 
 import { IThemeOption } from './types';
 import variables from './variables';

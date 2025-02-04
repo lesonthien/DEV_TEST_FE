@@ -1,4 +1,4 @@
-import React, { useImperativeHandle, useState } from 'react';
+import { useImperativeHandle, useState } from 'react';
 import { alertContainerRef } from 'src/helpers/alertUtil';
 
 import AlertDialog from '../alertDialog';

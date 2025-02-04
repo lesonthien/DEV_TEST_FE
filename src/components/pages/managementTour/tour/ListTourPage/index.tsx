@@ -1,9 +1,9 @@
+import { Typography } from '@mui/material';
 import Box from '@mui/material/Box';
-import { DataContextProvider } from 'src/context/dataContext/provider';
 import { SPACING } from 'src/constants/grid';
+import { DataContextProvider } from 'src/context/dataContext/provider';
 import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
-import { Typography } from '@mui/material';
 
 import DestinationTab from './components/Destination/DestinationTab';
 import FilterTour from './components/FilterTour';

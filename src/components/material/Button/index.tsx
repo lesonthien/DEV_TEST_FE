@@ -1,6 +1,5 @@
-import { Button as MaterialButton } from '@mui/material';
-import React from 'react';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { Button as MaterialButton } from '@mui/material';
 
 import { Props } from './types';
 
