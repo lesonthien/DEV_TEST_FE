@@ -14,6 +14,8 @@ import { formatDate } from 'src/libs/date';
 import useListTour from 'src/services/managementTour/tour/getListTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 
+import { Routes } from 'src/constants/route';
+import { formatString } from 'src/libs/utils';
 import useColumns from './columns';
 import ActionHeader from './components/ActionHeader';
 
@@ -87,6 +89,16 @@ const ListTourPage = () => {
         rowVirtualizerInstanceRef={rowVirtualizerInstanceRef}
         rowVirtualizerOptions={{ overscan: 4 }}
         hiddenFooter
+        muiTableBodyRowProps={({ row }) => {
+          return {
+            onDoubleClick: () => {
+              const url = formatString(Routes.MANAGEMENT_TOUR_DETAIL, {
+                tourId: row.original.tourId,
+              });
+              window.open(url, '_blank');
+            },
+          };
+        }}
       />
     </Box>
   );

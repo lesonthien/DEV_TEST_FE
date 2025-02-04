@@ -12,7 +12,7 @@ export type Response = {
 export function getListTour(request: Request): Promise<Response> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
-      url: endpoints.GET_LIST_TOUR,
+      url: endpoints.MANAGEMENT_TOUR_GET_LIST_TOUR,
       ...request,
     },
   });

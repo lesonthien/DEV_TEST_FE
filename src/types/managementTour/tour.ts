@@ -8,6 +8,8 @@ export type Tour = {
   adultPrice: number;
   priceTips: string;
   visaFees: string;
+  tourId: string;
+  routeId: string;
 
   askTotal: number;
   totalPrice: string;

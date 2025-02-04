@@ -17,7 +17,7 @@ export type GetListResponse = {
 export function getListDestination(request: GetListRequest): Promise<GetListResponse> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
-      url: endpoints.GET_LIST_DESTINATION,
+      url: endpoints.MANAGEMENT_TOUR_GET_LIST_DESTINATION,
       ...request,
     },
   });
@@ -25,7 +25,7 @@ export function getListDestination(request: GetListRequest): Promise<GetListResp
 
 const useListDestination = (request: GetListRequest) => {
   const { data, ...others } = useQuery({
-    queryKey: [endpoints.GET_LIST_DESTINATION, request],
+    queryKey: [endpoints.MANAGEMENT_TOUR_GET_LIST_DESTINATION, request],
     queryFn: () => getListDestination(request),
   });
 

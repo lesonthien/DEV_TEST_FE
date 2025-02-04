@@ -37,7 +37,8 @@ export default {
 
   // MANAGEMENT TOUR
   // DESTINATION
-  GET_LIST_DESTINATION: '/tour-retail/destination-route',
+  MANAGEMENT_TOUR_GET_LIST_DESTINATION: '/tour-retail/destination-route',
   // TOUR
-  GET_LIST_TOUR: '/tour-retail/tour/combined-data',
+  MANAGEMENT_TOUR_GET_LIST_TOUR: '/tour-retail/tour/combined-data',
+  MANAGEMENT_TOUR_COPY_MOVE_TOUR: '/tour-retail/copy-move-tour',
 };

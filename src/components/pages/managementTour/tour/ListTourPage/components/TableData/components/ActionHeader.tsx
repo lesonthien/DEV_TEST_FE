@@ -2,12 +2,30 @@ import { Box, colors, IconButton, Paper, Typography } from '@mui/material';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
 
+import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
+import useCopyAndMoveTour, { TourAction } from 'src/services/managementTour/tour/copyAndMoveTour';
+import { FilterTourRequest } from 'src/types/managementTour/tour';
 import { useTourCopyContext } from '../../../context/hooksContext';
 import { useAPITourListContext } from '../../../context/provider';
 
 const ActionHeader = () => {
   const tourCopy = useTourCopyContext();
   const { onSetTourCopy } = useAPITourListContext();
+  const { mutateAsync } = useCopyAndMoveTour();
+  const filterTour = useFilterObjectContext<FilterTourRequest>();
+
+  const handlePastTourCopy = () => {
+    if (tourCopy) {
+      mutateAsync({
+        kind: TourAction.COPY,
+        routeIdNew: filterTour.routeId,
+        routeIdOld: tourCopy.routeId,
+        tourId: tourCopy?.tourId,
+      }).then(() => {
+        onSetTourCopy(null);
+      });
+    }
+  };
 
   if (!tourCopy) {
     return null;
@@ -40,7 +58,7 @@ const ActionHeader = () => {
           </IconButton>
         </Box>
 
-        <Button onClick={() => onSetTourCopy(null)}>Past Tour</Button>
+        <Button onClick={handlePastTourCopy}>Past Tour</Button>
       </Box>
     </Box>
   );
