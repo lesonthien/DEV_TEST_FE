@@ -7,7 +7,13 @@ const TableData = () => {
   const { columns } = useColumns();
   const { rows: data } = useData();
 
-  return <Table columns={columns} data={data} />;
+  return (
+    <Table
+      columns={columns}
+      data={data}
+      muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 300px)' } }}
+    />
+  );
 };
 
 export default TableData;

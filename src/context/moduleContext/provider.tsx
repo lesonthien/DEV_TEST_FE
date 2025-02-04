@@ -33,7 +33,6 @@ export const ModuleContextProvider: React.FC<{
     ...initialState,
     module,
   });
-  console.log(state);
   const { profile } = useProfileContext();
 
   const actionContext: API = useMemo(() => {

@@ -4,6 +4,8 @@ import AddShoppingCartRoundedIcon from '@mui/icons-material/AddShoppingCartRound
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import ContentCutIcon from '@mui/icons-material/ContentCut';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import ErrorIcon from '@mui/icons-material/Error';
@@ -81,6 +83,8 @@ const icons = {
   delete: DeleteIcon,
   print: PrintIcon,
   save: SaveIcon,
+  copy: ContentCopyIcon,
+  cut: ContentCutIcon,
 
   // Custom Icon
   'user-interface': UserInterface,

@@ -1,14 +1,43 @@
+import { colors, IconButton } from '@mui/material';
+import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
+import { Icon } from 'src/components/icons';
 import { formatDate } from 'src/libs/date';
 import { formatMoney } from 'src/libs/utils';
 import { Tour } from 'src/types/managementTour/tour';
+import { useAPITourListContext } from '../../context/provider';
+
+const ActionColumn = ({ tour }: { tour: Tour }) => {
+  const { onSetTourCopy } = useAPITourListContext();
+
+  return (
+    <Box display='flex' gap={0.5}>
+      <IconButton size='small' onClick={() => onSetTourCopy(tour)}>
+        <Icon name='copy' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
+      </IconButton>
+      <IconButton size='small'>
+        <Icon name='cut' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
+      </IconButton>
+    </Box>
+  );
+};
 
 const useColumns = () => {
   const { t } = useTranslation();
 
   const columns: MRT_ColumnDef<Tour>[] = [
+    {
+      accessorKey: 'action',
+      header: t('Action'),
+      size: 100,
+      enableSorting: false,
+      enableColumnActions: false,
+      Cell: ({ row }) => {
+        return <ActionColumn tour={row.original} />;
+      },
+    },
     {
       accessorKey: 'tourCode',
       header: t('Tour Code'),

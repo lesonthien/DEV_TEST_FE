@@ -1,4 +1,4 @@
-import { Box, Button, Paper } from '@mui/material';
+import { Box, Paper } from '@mui/material';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import CheckinPermission from 'src/components/CheckinPermission';
@@ -9,6 +9,7 @@ import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksConte
 import useListCountry from 'src/services/basicData/country/getListCountry';
 import { ActionEnum } from 'src/types/user';
 
+import Button from 'src/components/material/Button';
 import TableData from './components/TableData';
 
 type Props = {};

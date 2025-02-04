@@ -13,7 +13,9 @@ import { formatDate } from 'src/libs/date';
 import useListTour from 'src/services/managementTour/tour/getListTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 
+import { Box } from '@mui/material';
 import useColumns from './columns';
+import ActionHeader from './components/ActionHeader';
 
 const ListTourPage = () => {
   const page = usePage();
@@ -70,19 +72,23 @@ const ListTourPage = () => {
   }, []);
 
   return (
-    <Table
-      data={flatData}
-      columns={columns}
-      muiTableContainerProps={{
-        ref: tableContainerRef,
-        sx: { height: 'calc(100vh - 320px)' },
-        onScroll: (event: UIEvent<HTMLDivElement>) =>
-          fetchMoreOnBottomReached(event.target as HTMLDivElement),
-      }}
-      rowVirtualizerInstanceRef={rowVirtualizerInstanceRef}
-      rowVirtualizerOptions={{ overscan: 4 }}
-      hiddenFooter
-    />
+    <Box display='grid' gap={1}>
+      <ActionHeader />
+
+      <Table
+        data={flatData}
+        columns={columns}
+        muiTableContainerProps={{
+          ref: tableContainerRef,
+          sx: { height: `calc(100vh - 340px)` },
+          onScroll: (event: UIEvent<HTMLDivElement>) =>
+            fetchMoreOnBottomReached(event.target as HTMLDivElement),
+        }}
+        rowVirtualizerInstanceRef={rowVirtualizerInstanceRef}
+        rowVirtualizerOptions={{ overscan: 4 }}
+        hiddenFooter
+      />
+    </Box>
   );
 };
 

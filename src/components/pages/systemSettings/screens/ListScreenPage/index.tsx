@@ -1,4 +1,4 @@
-import { Button, Paper } from '@mui/material';
+import { Paper } from '@mui/material';
 import Box from '@mui/material/Box';
 import Link from 'next/link';
 import { useEffect } from 'react';
@@ -10,6 +10,7 @@ import { useLimit, usePage } from 'src/context/filterContext/hooksContext';
 import useListScreen from 'src/services/systemSettings/screen/getListScreen';
 import { ActionEnum } from 'src/types/user';
 
+import Button from 'src/components/material/Button';
 import TableData from './components/TableData';
 
 const ListScreenPage = () => {

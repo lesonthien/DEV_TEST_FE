@@ -104,6 +104,8 @@ const DetailDestination = ({
         return {
           onClick: () => {
             if (Object.keys(rowSelection).includes(row.id)) {
+              onUpdateFilterObject({ routeId: undefined });
+              setRowSelection({});
               return;
             }
 

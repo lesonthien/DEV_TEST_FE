@@ -31,7 +31,7 @@ const filterReducer = (state: State, action: Actions): State => {
       return { ...state, page: action.payload };
 
     case ActionsTypes.ON_UPDATE_SORT:
-      return { ...state, sort: action.payload };
+      return { ...state, sort: action.payload, page: 1 };
 
     case ActionsTypes.UPDATE_LOADING:
       return { ...state, loading: action.payload };

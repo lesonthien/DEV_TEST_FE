@@ -8,6 +8,7 @@ import { FilterTourRequest } from 'src/types/managementTour/tour';
 import DestinationTab from './components/Destination/DestinationTab';
 import FilterTour from './components/FilterTour';
 import TableData from './components/TableData';
+import { TourListContextProvider } from './context/provider';
 
 const TableTour = () => {
   const filter = useFilterObjectContext<FilterTourRequest>();
@@ -31,21 +32,23 @@ const TableTour = () => {
 
 const ListTourPage = () => {
   return (
-    <Box>
-      <FilterTour />
+    <TourListContextProvider>
+      <Box>
+        <FilterTour />
 
-      <Box display='flex' gap={SPACING.md} mt={SPACING.md}>
-        <Box width='400px'>
-          <DataContextProvider key='destination-context-data'>
-            <DestinationTab />
-          </DataContextProvider>
-        </Box>
+        <Box display='flex' gap={SPACING.md} mt={SPACING.md}>
+          <Box width='400px'>
+            <DataContextProvider key='destination-context-data'>
+              <DestinationTab />
+            </DataContextProvider>
+          </Box>
 
-        <Box width={1}>
-          <TableTour />
+          <Box width={1}>
+            <TableTour />
+          </Box>
         </Box>
       </Box>
-    </Box>
+    </TourListContextProvider>
   );
 };
 
