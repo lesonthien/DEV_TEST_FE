@@ -1,7 +1,8 @@
 import React from 'react';
 import { Controller } from 'react-hook-form';
-import { Props } from './types';
 import Rating from 'src/components/material/Rating';
+
+import { Props } from './types';
 
 const RatingField = (props: Props) => {
   const { name, helperText, ...others } = props;

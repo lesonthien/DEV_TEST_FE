@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, type UIEvent } from 'react';
 import Table from 'src/components/material/Table';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
-import useColumns from './columns';
 import {
   usePage,
   useLimit,
@@ -13,6 +12,8 @@ import { FilterTourRequest } from 'src/types/managementTour/tour';
 import { formatDate } from 'src/libs/date';
 import { DATE_FORMAT_API } from 'src/constants/constants';
 import { MRT_RowVirtualizer } from 'material-react-table';
+
+import useColumns from './columns';
 
 const ListTourPage = () => {
   const page = usePage();

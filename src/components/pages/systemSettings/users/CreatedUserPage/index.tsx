@@ -14,10 +14,11 @@ import { Routes } from 'src/constants/route';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 import { phoneNumberToString } from 'src/libs/utils';
 import useCreateUser from 'src/services/systemSettings/user/createUser';
+import { useProfileContext } from 'src/context/profileContext/hooksContext';
+
 import SelectCompany from './components/SelectCompany';
 import { CreateUserFormRequest } from './types';
 import { validation } from './validation';
-import { useProfileContext } from 'src/context/profileContext/hooksContext';
 
 export default function CreateUserPage() {
   const router = useRouter();

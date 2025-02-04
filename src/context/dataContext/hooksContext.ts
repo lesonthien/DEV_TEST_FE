@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
-import { State } from './actions';
 import { QueryObserverResult } from '@tanstack/react-query';
+
+import { State } from './actions';
 
 export const DataContext = createContext<State['data']>({
   rows: [],

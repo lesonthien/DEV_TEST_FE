@@ -3,11 +3,12 @@ import Button from '@mui/material/Button';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import useTranslation from 'next-translate/useTranslation';
-import { Icon } from '../icons';
 import { LANGUAGE_EN, LANGUAGE_VN } from 'src/constants/constants';
 import setLanguage from 'next-translate/setLanguage';
 import { setLocale } from 'src/libs/languageUtils';
 import Box from '@mui/material/Box';
+
+import { Icon } from '../icons';
 
 export default function LanguageSwitcher() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);

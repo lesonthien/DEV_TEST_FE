@@ -4,6 +4,7 @@
  */
 
 import { PaletteOptions } from '@mui/material';
+
 import { IThemeOption } from './types';
 
 export default function themePalette(theme: IThemeOption): PaletteOptions {

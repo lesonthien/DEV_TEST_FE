@@ -1,6 +1,4 @@
 import React, { FC } from 'react';
-
-// material-ui
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 

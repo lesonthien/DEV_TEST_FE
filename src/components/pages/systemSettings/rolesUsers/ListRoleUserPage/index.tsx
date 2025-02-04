@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import TableData from './components/TableData';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
 import useListRoleUser from 'src/services/systemSettings/roleUser/getListRoleUser';
+
+import TableData from './components/TableData';
 
 const ListRoleUserPage = () => {
   const { onUpdateData, onUpdateLoading } = useAPIDataContext();

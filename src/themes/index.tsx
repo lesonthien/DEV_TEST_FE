@@ -1,10 +1,7 @@
 import { createTheme, ThemeOptions, PaletteOptions } from '@mui/material/styles';
 import { TypographyOptions } from '@mui/material/styles/createTypography';
-
-// assets
 import colors from 'src/assets/_themes-vars.module.scss';
 
-// project imports
 import componentStyleOverrides from './compStyleOverride';
 import themePalette from './palette';
 import themeTypography from './typography';

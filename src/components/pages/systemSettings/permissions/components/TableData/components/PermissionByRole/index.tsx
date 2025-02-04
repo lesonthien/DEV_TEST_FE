@@ -1,22 +1,12 @@
 'use client';
 
-import {
-  Box,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
-import Spinner from 'src/components/material/Spinner';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import useListRole from 'src/services/systemSettings/role/getListRole';
 import useListScreen from 'src/services/systemSettings/screen/getListScreen';
-import { ActionForModules } from 'src/types/user';
-import { useSelectedScreen } from '../../../../context/hooksContext';
-import PermissionsCheckbox from '../PermissionsCheckbox';
+import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
+
 import ScreenPermission from '../ScreenPermission';
+import { useSelectedScreen } from '../../../../context/hooksContext';
 
 function PermissionByRole() {
   const screen = useSelectedScreen();
@@ -32,11 +22,7 @@ function PermissionByRole() {
   const { data: roles } = useListRole({ limit: 200, page: 1 });
 
   if (isLoadingScreen || isFetching) {
-    return (
-      <Box display='flex' justifyContent='center' p={4}>
-        <Spinner />
-      </Box>
-    );
+    return <SpinnerCenter />;
   }
 
   return (

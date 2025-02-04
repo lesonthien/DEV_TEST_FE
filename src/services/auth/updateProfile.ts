@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { internalApiInstance } from 'src/providers/authProvider';
 import { SET_USER_PROFILE } from 'src/redux/userProfile/userProfileType';
+
 import endpoints from '../endpoints';
 
 export type RequestRegister = {

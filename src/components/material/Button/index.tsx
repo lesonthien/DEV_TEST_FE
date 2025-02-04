@@ -1,7 +1,8 @@
 import { Button as MaterialButton } from '@mui/material';
 import React from 'react';
-import { Props } from './types';
 import LoadingButton from '@mui/lab/LoadingButton';
+
+import { Props } from './types';
 
 export default function Button(props: Props) {
   const { label, loading, ...others } = props;

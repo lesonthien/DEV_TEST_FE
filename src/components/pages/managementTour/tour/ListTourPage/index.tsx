@@ -1,12 +1,13 @@
 import Box from '@mui/material/Box';
-import TableData from './components/TableData';
 import { DataContextProvider } from 'src/context/dataContext/provider';
 import { SPACING } from 'src/constants/grid';
-import FilterTour from './components/FilterTour';
-import DestinationTab from './components/Destination/DestinationTab';
 import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 import { Typography } from '@mui/material';
+
+import DestinationTab from './components/Destination/DestinationTab';
+import FilterTour from './components/FilterTour';
+import TableData from './components/TableData';
 
 const TableTour = () => {
   const filter = useFilterObjectContext<FilterTourRequest>();

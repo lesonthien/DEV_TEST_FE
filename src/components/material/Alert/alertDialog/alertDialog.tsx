@@ -1,9 +1,10 @@
 import { Box, DialogContent, FormHelperText, Grid } from '@mui/material';
 import React, { useCallback, useState } from 'react';
+import useTranslation from 'next-translate/useTranslation';
+
 import { AlertAction, Props } from './types';
 import Dialog from '../../Dialog';
 import Button from '../../Button';
-import useTranslation from 'next-translate/useTranslation';
 
 const AlertDialog = (props: Props) => {
   const {

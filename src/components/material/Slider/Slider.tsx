@@ -1,5 +1,6 @@
 import { Slider as MaterialSlider } from '@mui/material';
 import React from 'react';
+
 import FormHelperText from '../FormHelperText/FormHelperText';
 import { Props } from './types';
 

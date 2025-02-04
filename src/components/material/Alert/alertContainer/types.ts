@@ -1,5 +1,6 @@
-import { Props as AlertDialogProps } from '../alertDialog/types';
 import { Dispatch, SetStateAction } from 'react';
+
+import { Props as AlertDialogProps } from '../alertDialog/types';
 
 export type AlertOptions = AlertDialogProps & {
   id: string;

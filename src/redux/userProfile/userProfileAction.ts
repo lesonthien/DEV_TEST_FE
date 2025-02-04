@@ -1,4 +1,5 @@
 import { UserProfile } from 'src/types/user';
+
 import { SET_USER_PROFILE } from './userProfileType';
 
 export interface SetUserProfileAction {

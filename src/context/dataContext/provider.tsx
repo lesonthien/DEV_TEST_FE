@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
+import { QueryObserverResult } from '@tanstack/react-query';
+
 import { API, Actions, ActionsTypes, RefetchFunction, State } from './actions';
 import { DataContext, LoadingContext, RefreshDataContext } from './hooksContext';
 import { Data } from './types';
-import { QueryObserverResult } from '@tanstack/react-query';
 
 const initialState: State = {
   data: {

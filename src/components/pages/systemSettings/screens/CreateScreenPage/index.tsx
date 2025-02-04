@@ -10,11 +10,12 @@ import { AutoCompleteScreenField } from 'src/components/ui/AutoCompleteScreen';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 import { ScreenOptions } from 'src/types/user';
-import { CreateScreenFormRequest } from './types';
-import { validation } from './validation';
 import useCreateScreen from 'src/services/systemSettings/screen/createScreen';
 import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { isArray } from 'lodash';
+
+import { validation } from './validation';
+import { CreateScreenFormRequest } from './types';
 
 export default function CreateScreenPage() {
   const { t } = useTranslation();

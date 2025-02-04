@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useData, useLoading } from 'src/context/dataContext/hooksContext';
 import { useLimit } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
+
 import PagingTable from './PagingTable';
 
 export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {

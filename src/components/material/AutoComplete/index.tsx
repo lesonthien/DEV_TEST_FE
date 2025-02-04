@@ -1,11 +1,12 @@
 import { Autocomplete, FormControl } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import Checkbox from '../Checkbox';
-import TextField from '../TextField';
-import { Props } from './types';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import { isEqual } from 'lodash';
+
+import Checkbox from '../Checkbox';
+import TextField from '../TextField';
+import { Props } from './types';
 export * from './types';
 
 const getItemDefault = (item: any) => `${item}`;

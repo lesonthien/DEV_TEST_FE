@@ -1,10 +1,11 @@
 import { internalApiInstance } from 'src/providers/authProvider';
-import endpoints from '../endpoints';
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'src/redux/types';
 import { SET_USER_PROFILE } from 'src/redux/userProfile/userProfileType';
 import { UserRole } from 'src/types/user';
+
+import endpoints from '../endpoints';
 
 export type ResponseUserProfile = {
   data: {

@@ -2,6 +2,7 @@
 
 import { Box, Grid, Paper } from '@mui/material';
 import { SPACING } from 'src/constants/grid';
+
 import PermissionByRole from './components/PermissionByRole';
 import ScreenList from './components/ScreenList';
 

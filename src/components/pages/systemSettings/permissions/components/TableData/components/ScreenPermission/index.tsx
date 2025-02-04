@@ -1,23 +1,19 @@
 'use client';
 
 import { Box, TableCell, TableRow, Typography } from '@mui/material';
+import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 import useListRole from 'src/services/systemSettings/role/getListRole';
 import useListPermissionByScreen from 'src/services/systemSettings/screen/getPermissionByScreen';
 import { ScreenRecord } from 'src/types/systemSettings/screen';
-import { ActionForModules } from 'src/types/user';
+
 import PermissionsCheckbox from '../PermissionsCheckbox';
-import Spinner from 'src/components/material/Spinner';
 
 function ScreenPermission({ screen }: { screen: ScreenRecord }) {
   const { data, isLoading } = useListPermissionByScreen(screen.id);
   const { data: roles, isLoading: isRoleLoading } = useListRole({ limit: 200, page: 1 });
 
   if (isLoading || isRoleLoading) {
-    return (
-      <Box>
-        <Spinner />
-      </Box>
-    );
+    return <SpinnerCenter />;
   }
 
   return (

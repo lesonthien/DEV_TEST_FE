@@ -1,9 +1,8 @@
-import Box from '@mui/material/Box';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { Icon } from 'src/components/icons';
 import AutoComplete, { Props } from 'src/components/material/AutoComplete';
-import Spinner from 'src/components/material/Spinner';
+import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 import useListScreen from 'src/services/systemSettings/screen/getListScreen';
 import { Role } from 'src/types/systemSettings/role';
 import { ScreenRecord } from 'src/types/systemSettings/screen';
@@ -12,12 +11,8 @@ const AutoCompleteScreen = (props: Omit<Props<ScreenRecord>, 'options'>) => {
   const [open, setOpen] = useState(false);
   const { data, isFetching } = useListScreen({ limit: 100, page: 1 });
 
-  if (isFetching) {
-    return (
-      <Box display={'flex'} justifyContent={'center'}>
-        <Spinner />
-      </Box>
-    );
+  if (isFetching) { 
+    return <SpinnerCenter />;
   }
 
   return (

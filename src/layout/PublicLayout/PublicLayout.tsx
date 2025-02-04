@@ -1,5 +1,4 @@
 import React from 'react';
-
 import { Box } from '@mui/material';
 
 const PublicLayout = ({ children }: { children: React.ReactNode }): JSX.Element => (

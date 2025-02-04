@@ -1,6 +1,5 @@
 /* eslint-disable max-len */
 import React from 'react';
-
 import { SvgIcon, SvgIconProps } from '@mui/material';
 import PlusOne from '@mui/icons-material/Add';
 

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
-import TableData from './components/TableData';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
 import useListUser from 'src/services/systemSettings/user/getListUser';
@@ -12,6 +11,8 @@ import Link from 'next/link';
 import { Routes } from 'src/constants/route';
 import CheckinPermission from 'src/components/CheckinPermission';
 import { ActionEnum } from 'src/types/user';
+
+import TableData from './components/TableData';
 
 const ListUserPage = () => {
   const { onUpdateData, onUpdateLoading } = useAPIDataContext();

@@ -2,6 +2,7 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Box, Link } from '@mui/material';
 import React from 'react';
+
 import { Props } from './types';
 
 function CollapseMoreTags(props: Props) {

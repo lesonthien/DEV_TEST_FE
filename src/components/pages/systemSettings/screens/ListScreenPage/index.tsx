@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
-import TableData from './components/TableData';
 import useListScreen from 'src/services/systemSettings/screen/getListScreen';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage } from 'src/context/filterContext/hooksContext';
@@ -11,6 +10,8 @@ import Link from 'next/link';
 import { Button, Paper } from '@mui/material';
 import { Routes } from 'src/constants/route';
 import { ActionEnum } from 'src/types/user';
+
+import TableData from './components/TableData';
 
 const ListScreenPage = () => {
   const { onUpdateData, onUpdateLoading } = useAPIDataContext();

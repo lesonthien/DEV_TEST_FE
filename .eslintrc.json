@@ -1,4 +1,12 @@
 {
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "project": true,
+    "tsconfigRootDir": ".",
+    "sourceType": "module"
+  },
+  "plugins": ["@typescript-eslint", "sonarjs", "jest", "prettier"],
+  "ignorePatterns": ["**/node_modules/**", "next/**", "**.js"],
   "extends": "next/core-web-vitals",
   "rules": {
     "import/extensions": [
@@ -34,7 +42,14 @@
     "no-restricted-exports": "off",
     "no-debugger": "warn",
     "react/display-name": "off",
-    "import/no-anonymous-default-export": "off"
+    "import/no-anonymous-default-export": "off",
+    "import/order": [
+      "error",
+      {
+        "groups": [["builtin", "external", "internal"]],
+        "newlines-between": "always"
+      }
+    ]
     // "prettier/prettier": [
     //   2,
     //   {

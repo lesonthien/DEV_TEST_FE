@@ -1,6 +1,7 @@
 import ScrollableTabs from 'src/components/material/ScrollableTabs';
-import CustomerTable from './components/CustomerTable';
 import { DataContextProvider } from 'src/context/dataContext/provider';
+
+import CustomerTable from './components/CustomerTable';
 
 const CustomerTab = () => {
   return (

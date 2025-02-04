@@ -1,8 +1,9 @@
 import clsx from 'clsx';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { initTabItem, TabItem, TabProps } from './types';
 import { AppBar, Box, Tab, Tabs as MaterialTabs } from '@mui/material';
+
+import { initTabItem, TabItem, TabProps } from './types';
 
 function a11yProps(index: any) {
   return {

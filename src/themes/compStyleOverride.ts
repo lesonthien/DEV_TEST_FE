@@ -1,7 +1,8 @@
 import { Components, colors } from '@mui/material';
+import { Opacity } from '@mui/icons-material';
+
 import { IThemeOption } from './types';
 import variables from './variables';
-import { Opacity } from '@mui/icons-material';
 
 export default function componentStyleOverrides(theme: IThemeOption): Components | undefined {
   const bgColor = theme.colors.common.white;

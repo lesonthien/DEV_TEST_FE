@@ -1,4 +1,5 @@
 import { Box, Divider, List, Typography } from '@mui/material';
+
 import DrawerItem from './components/drawerItem/drawerItem';
 import { LayoutProps } from './types';
 import ProfileView from './components/ProfileView';

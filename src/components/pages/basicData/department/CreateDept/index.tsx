@@ -9,11 +9,12 @@ import FormTextField from 'src/components/material/form/FormTextField';
 import { SPACING } from 'src/constants/grid';
 import { Routes } from 'src/constants/route';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
-import { CreateDeptFormRequest } from './types';
-import { validation } from './validation';
 import useCreateDept from 'src/services/basicData/department/createDept';
 import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { isArray } from 'lodash';
+
+import { validation } from './validation';
+import { CreateDeptFormRequest } from './types';
 
 export default function CreateDeptPage() {
   const router = useRouter();

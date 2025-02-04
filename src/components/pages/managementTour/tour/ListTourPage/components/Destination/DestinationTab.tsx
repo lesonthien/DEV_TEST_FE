@@ -1,7 +1,8 @@
 import ScrollableTabs from 'src/components/material/ScrollableTabs';
-import DestinationFilter from '.';
 import { DestinationEnum } from 'src/types/managementTour/destination';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
+
+import DestinationFilter from '.';
 
 const DestinationTab = () => {
   const { onUpdateFilterObject } = useAPIFilterContext();

@@ -1,25 +1,20 @@
-import Box from '@mui/material/Box';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { Icon } from 'src/components/icons';
 import AutoComplete, { Props } from 'src/components/material/AutoComplete';
-import Spinner from 'src/components/material/Spinner';
+import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 import { usePermissionContext } from 'src/context/permissionContext/hooksContext';
 import useListCompany from 'src/services/systemSettings/company/getListCompany';
 import { Company } from 'src/types/systemSettings/company';
-import { Role } from 'src/types/systemSettings/role';
 import { UserRole } from 'src/types/user';
+
 
 const AutoCompleteCompany = (props: Omit<Props<Company>, 'options'>) => {
   const [open, setOpen] = useState(false);
   const { data, isFetching } = useListCompany({ limit: 100, page: 1 });
 
   if (!data.length) {
-    return (
-      <Box display={'flex'} justifyContent={'center'}>
-        <Spinner />
-      </Box>
-    );
+    return <SpinnerCenter />;
   }
 
   return (

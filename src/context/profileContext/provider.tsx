@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
-import { ProfileContext } from './hooksContext';
-import { API, Actions, ActionsTypes, State } from './actions';
 import { UserProfile } from 'src/types/user';
-import { usePermissionAPIContext } from '../permissionContext/provider';
 import useProfile from 'src/services/auth/profile';
 import { Box, Typography } from '@mui/material';
 import Spinner from 'src/components/material/Spinner';
+
+import { usePermissionAPIContext } from '../permissionContext/provider';
+import { API, Actions, ActionsTypes, State } from './actions';
+import { ProfileContext } from './hooksContext';
 
 const initialState: State = {
   data: {

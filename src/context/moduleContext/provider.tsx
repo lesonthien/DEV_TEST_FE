@@ -1,6 +1,6 @@
 import { ActionEnum, ScreenName } from 'src/types/user';
-
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
+
 import { API, Actions, ActionsTypes, State } from './actions';
 import { ModuleContext } from './hooksContext';
 import { useProfileContext } from '../profileContext/hooksContext';
