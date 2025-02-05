@@ -1,3 +1,5 @@
+import { colors } from '@mui/material';
+
 import { DestinationEnum } from './destination';
 
 export type Tour = {
@@ -19,7 +21,16 @@ export type Tour = {
   toddlerPrice: number;
   totalSold: number;
   totalRevenue: number;
+  // Tour Notification
+  overBooking: TourNotification;
+  remainingAmount: TourNotification;
+  expiryDateBooking: TourNotification;
 };
+
+export enum TourNotification {
+  WARNING = 'warning',
+  NORMAL = 'normal',
+}
 
 export type FilterTourRequest = {
   destinationId: string;
@@ -27,4 +38,10 @@ export type FilterTourRequest = {
   endDate: string;
   routeId: string;
   destinationType: DestinationEnum;
+};
+
+export const TourColorStatus = {
+  OVER_BOOKING: colors.red[100],
+  REMAINING_AMOUNT: colors.amber[100],
+  EXPIRY_DATE_BOOKING: colors.grey[400],
 };

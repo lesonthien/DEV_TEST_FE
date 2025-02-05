@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, colors } from '@mui/material';
 import { MRT_RowVirtualizer, MRT_TopToolbar } from 'material-react-table';
 import { useCallback, useEffect, useMemo, useRef, type UIEvent } from 'react';
 import Table from 'src/components/material/Table';
@@ -18,6 +18,7 @@ import { FilterTourRequest } from 'src/types/managementTour/tour';
 
 import useColumns from './columns';
 import ActionHeader from './components/ActionHeader';
+import { getColorRecordTour } from './helper';
 
 const ListTourPage = () => {
   const page = usePage();
@@ -96,13 +97,23 @@ const ListTourPage = () => {
         rowVirtualizerInstanceRef={rowVirtualizerInstanceRef}
         rowVirtualizerOptions={{ overscan: 4 }}
         hiddenFooter
-        muiTableBodyRowProps={({ row }) => {
+        muiTableBodyRowProps={({ row, staticRowIndex }) => {
           return {
             onDoubleClick: () => {
               const url = formatString(Routes.MANAGEMENT_TOUR_DETAIL, {
                 tourId: row.original.tourId,
               });
               window.open(url, '_blank');
+            },
+            sx: {
+              backgroundColor: getColorRecordTour(row.original)
+                ? getColorRecordTour(row.original)
+                : staticRowIndex % 2 === 0
+                  ? colors.grey[100]
+                  : 'white',
+              ':hover': {
+                backgroundColor: colors.lightBlue[50],
+              },
             },
           };
         }}

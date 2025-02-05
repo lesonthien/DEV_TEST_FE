@@ -47,12 +47,14 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     paginationDisplayMode: 'pages',
     manualPagination: true,
     manualSorting: true,
+    enablePagination: false,
     enableStickyHeader: true,
     enableColumnPinning: true,
 
     onSortingChange: setSorting as any,
     pageCount: Math.round(total / limit) + 1,
     ...props,
+
     state: {
       sorting,
       showProgressBars: isLoading,
