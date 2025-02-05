@@ -7,11 +7,12 @@ import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 import useCopyAndMoveTour, { TourAction } from 'src/services/managementTour/tour/copyAndMoveTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 
-import { useTourCopyContext } from '../../../context/hooksContext';
+import { useTourCopyContext, useTourCutContext } from '../../../context/hooksContext';
 import { useAPITourListContext } from '../../../context/provider';
 
 const ActionHeader = () => {
   const tourCopy = useTourCopyContext();
+  const tourCut = useTourCutContext();
   const { onSetTourCopy } = useAPITourListContext();
   const { mutateAsync } = useCopyAndMoveTour();
   const filterTour = useFilterObjectContext<FilterTourRequest>();
@@ -38,7 +39,27 @@ const ActionHeader = () => {
     }
   };
 
-  if (!tourCopy) {
+  const handlePastTourCut = async () => {
+    if (tourCut) {
+      const response = await mutateAsync({
+        kind: TourAction.CUT,
+        routeIdNew: filterTour.routeId,
+        routeIdOld: tourCut.routeId,
+        tourId: tourCut?.tourId,
+      });
+
+      if (response.status === 201) {
+        onSetTourCopy(null);
+        refreshData();
+        enqueueSnackbar({ message: 'Your past tour successfully!', variant: 'success' });
+        return;
+      }
+
+      enqueueSnackbar({ message: 'Your past tour not successfully!', variant: 'error' });
+    }
+  };
+
+  if (!tourCopy && !tourCut) {
     return null;
   }
 
@@ -46,7 +67,7 @@ const ActionHeader = () => {
     <Box p={1}>
       <Box display='flex' alignItems='center' gap={2}>
         <Typography color={colors.blue[900]} fontWeight={700}>
-          Copy Tour:
+          {tourCopy ? 'Copy Tour:' : 'Cut Tour:'}
         </Typography>
 
         <Box
@@ -69,9 +90,18 @@ const ActionHeader = () => {
           </IconButton>
         </Box>
 
-        <Button onClick={handlePastTourCopy} disabled={!filterTour.routeId}>
-          Past Tour
-        </Button>
+        {tourCopy ? (
+          <Button onClick={handlePastTourCopy} disabled={!filterTour.routeId}>
+            Past Tour
+          </Button>
+        ) : (
+          <Button
+            onClick={handlePastTourCut}
+            disabled={!filterTour.routeId || filterTour.routeId === tourCut?.routeId}
+          >
+            Past Tour
+          </Button>
+        )}
       </Box>
     </Box>
   );

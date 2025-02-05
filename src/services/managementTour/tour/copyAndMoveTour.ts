@@ -3,8 +3,8 @@ import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
 
 export enum TourAction {
-  COPY = 0,
-  CUT = 1,
+  COPY = 1,
+  CUT = 0,
 }
 
 export type Request = {

@@ -2,7 +2,7 @@ import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { Tour } from 'src/types/managementTour/tour';
 
 import { API, Actions, ActionsTypes, State } from './actions';
-import { TourCopyContext } from './hooksContext';
+import { TourCopyContext, TourCutContext } from './hooksContext';
 
 const initialState: State = {
   tourCopy: undefined,
@@ -14,6 +14,14 @@ const reducer = (state: State, action: Actions): State => {
       return {
         ...state,
         tourCopy: action.payload,
+        tourCut: null,
+      };
+
+    case ActionsTypes.ON_CUT_TOUR:
+      return {
+        ...state,
+        tourCut: action.payload,
+        tourCopy: null,
       };
 
     default:
@@ -36,14 +44,21 @@ export const TourListContextProvider: React.FC<{
       dispatch({ type: ActionsTypes.ON_COPY_TOUR, payload });
     };
 
+    const onSetTourCut = (payload?: Tour | null) => {
+      dispatch({ type: ActionsTypes.ON_CUT_TOUR, payload });
+    };
+
     return {
       onSetTourCopy,
+      onSetTourCut,
     };
   }, []);
 
   return (
     <APIContext.Provider value={actionContext}>
-      <TourCopyContext.Provider value={state.tourCopy}>{children}</TourCopyContext.Provider>
+      <TourCutContext.Provider value={state.tourCut}>
+        <TourCopyContext.Provider value={state.tourCopy}>{children}</TourCopyContext.Provider>
+      </TourCutContext.Provider>
     </APIContext.Provider>
   );
 };
