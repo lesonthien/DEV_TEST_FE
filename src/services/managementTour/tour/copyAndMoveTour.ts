@@ -14,6 +14,7 @@ export type Request = {
   kind: TourAction;
 };
 export type Response = {
+  status: number;
   data: any;
 };
 

@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import { MRT_RowVirtualizer } from 'material-react-table';
+import { MRT_RowVirtualizer, MRT_TopToolbar } from 'material-react-table';
 import { useCallback, useEffect, useMemo, useRef, type UIEvent } from 'react';
 import Table from 'src/components/material/Table';
 import { DATE_FORMAT_API } from 'src/constants/constants';
@@ -25,11 +25,11 @@ const ListTourPage = () => {
   const sort = useSort();
   const { columns } = useColumns();
   const filter = useFilterObjectContext<FilterTourRequest>();
-  const { onUpdateLoading, onUpdateData } = useAPIDataContext();
+  const { onUpdateLoading, onUpdateData, onSetFunctionRefreshData } = useAPIDataContext();
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const rowVirtualizerInstanceRef = useRef<MRT_RowVirtualizer>(null);
 
-  const { data, isFetching, fetchNextPage } = useListTour({
+  const { data, isFetching, fetchNextPage, refetch } = useListTour({
     limit: limit,
     page: page,
     keySort: sort?.field,
@@ -47,7 +47,16 @@ const ListTourPage = () => {
   useEffect(() => {
     onUpdateData({ rows: flatData, total: totalDBRowCount });
     onUpdateLoading(isFetching);
-  }, [onUpdateData, onUpdateLoading, isFetching, flatData, totalDBRowCount]);
+    onSetFunctionRefreshData(refetch);
+  }, [
+    onUpdateData,
+    onUpdateLoading,
+    isFetching,
+    flatData,
+    totalDBRowCount,
+    onSetFunctionRefreshData,
+    refetch,
+  ]);
 
   const fetchMoreOnBottomReached = useCallback(
     (containerRefElement?: HTMLDivElement | null) => {
@@ -75,14 +84,12 @@ const ListTourPage = () => {
 
   return (
     <Box display='grid' gap={1}>
-      <ActionHeader />
-
       <Table
         data={flatData}
         columns={columns}
         muiTableContainerProps={{
           ref: tableContainerRef,
-          sx: { height: `calc(100vh - 340px)` },
+          sx: { height: `calc(100vh - 310px)` },
           onScroll: (event: UIEvent<HTMLDivElement>) =>
             fetchMoreOnBottomReached(event.target as HTMLDivElement),
         }}
@@ -99,6 +106,17 @@ const ListTourPage = () => {
             },
           };
         }}
+        renderTopToolbar={(props) => (
+          <Box position='relative'>
+            <Box position='absolute' top={0} zIndex={100}>
+              <ActionHeader />
+            </Box>
+
+            <Box flex={1}>
+              <MRT_TopToolbar {...props} />
+            </Box>
+          </Box>
+        )}
       />
     </Box>
   );

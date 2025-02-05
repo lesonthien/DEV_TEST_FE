@@ -1,6 +1,8 @@
-import { Box, colors, IconButton, Paper, Typography } from '@mui/material';
+import { Box, colors, IconButton, Typography } from '@mui/material';
+import { useSnackbar } from 'notistack';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
+import { useRefreshData } from 'src/context/dataContext/hooksContext';
 import { useFilterObjectContext } from 'src/context/filterContext/hooksContext';
 import useCopyAndMoveTour, { TourAction } from 'src/services/managementTour/tour/copyAndMoveTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
@@ -13,17 +15,26 @@ const ActionHeader = () => {
   const { onSetTourCopy } = useAPITourListContext();
   const { mutateAsync } = useCopyAndMoveTour();
   const filterTour = useFilterObjectContext<FilterTourRequest>();
+  const refreshData = useRefreshData();
+  const { enqueueSnackbar } = useSnackbar();
 
-  const handlePastTourCopy = () => {
+  const handlePastTourCopy = async () => {
     if (tourCopy) {
-      mutateAsync({
+      const response = await mutateAsync({
         kind: TourAction.COPY,
         routeIdNew: filterTour.routeId,
         routeIdOld: tourCopy.routeId,
         tourId: tourCopy?.tourId,
-      }).then(() => {
-        onSetTourCopy(null);
       });
+
+      if (response.status === 201) {
+        onSetTourCopy(null);
+        refreshData();
+        enqueueSnackbar({ message: 'Your past tour successfully!', variant: 'success' });
+        return;
+      }
+
+      enqueueSnackbar({ message: 'Your past tour not successfully!', variant: 'error' });
     }
   };
 
@@ -32,7 +43,7 @@ const ActionHeader = () => {
   }
 
   return (
-    <Box component={Paper} p={1}>
+    <Box p={1}>
       <Box display='flex' alignItems='center' gap={2}>
         <Typography color={colors.blue[900]} fontWeight={700}>
           Copy Tour:
@@ -58,7 +69,9 @@ const ActionHeader = () => {
           </IconButton>
         </Box>
 
-        <Button onClick={handlePastTourCopy}>Past Tour</Button>
+        <Button onClick={handlePastTourCopy} disabled={!filterTour.routeId}>
+          Past Tour
+        </Button>
       </Box>
     </Box>
   );

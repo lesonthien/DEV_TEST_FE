@@ -47,7 +47,6 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     paginationDisplayMode: 'pages',
     manualPagination: true,
     manualSorting: true,
-    enablePagination: false,
     enableStickyHeader: true,
     enableColumnPinning: true,
 
