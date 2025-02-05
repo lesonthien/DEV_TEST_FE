@@ -92,6 +92,15 @@ export default function FilterTour() {
             <Box width={280} display='grid' alignItems='center'>
               <Box display='grid' gap={1}>
                 <Box display='flex' gap={1}>
+                  <Typography width={150}>Expiry Date Booking</Typography>
+                  <Box
+                    width={100}
+                    height={20}
+                    sx={{ backgroundColor: TourColorStatus.EXPIRY_DATE_BOOKING }}
+                  ></Box>
+                </Box>
+
+                <Box display='flex' gap={1}>
                   <Typography width={150}>Over Booking</Typography>
                   <Box
                     width={100}
@@ -106,15 +115,6 @@ export default function FilterTour() {
                     width={100}
                     height={20}
                     sx={{ backgroundColor: TourColorStatus.REMAINING_AMOUNT }}
-                  ></Box>
-                </Box>
-
-                <Box display='flex' gap={1}>
-                  <Typography width={150}>Expiry Date Booking</Typography>
-                  <Box
-                    width={100}
-                    height={20}
-                    sx={{ backgroundColor: TourColorStatus.EXPIRY_DATE_BOOKING }}
                   ></Box>
                 </Box>
               </Box>

@@ -41,7 +41,7 @@ export type FilterTourRequest = {
 };
 
 export const TourColorStatus = {
-  OVER_BOOKING: colors.red[100],
-  REMAINING_AMOUNT: colors.amber[100],
-  EXPIRY_DATE_BOOKING: colors.grey[400],
+  OVER_BOOKING: colors.amber[100],
+  REMAINING_AMOUNT: colors.grey[400],
+  EXPIRY_DATE_BOOKING: colors.red[100],
 };
