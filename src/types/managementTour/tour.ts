@@ -6,12 +6,16 @@ export type Tour = {
   tourCode: string;
   tourName: string;
   departureDate: string;
+  departureCode: string;
   returnDate: string;
+  returnCode: string;
   adultPrice: number;
   priceTips: string;
   visaFees: string;
   tourId: string;
   routeId: string;
+  routeCode: string;
+  expiryDate?: string;
 
   askTotal: number;
   totalPrice: string;
@@ -26,6 +30,10 @@ export type Tour = {
   remainingAmount: TourNotification;
   expiryDateBooking: TourNotification;
   tourStatus: TourStatus;
+  foreignFee: number;
+  singleRoomFee: number;
+  visaFee: number;
+  tipFee: number;
 };
 
 export enum TourNotification {

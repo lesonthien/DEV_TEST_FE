@@ -12,20 +12,35 @@ import RadioGroupField from 'src/components/material/form/RadioGroupField';
 import ContentTabView from 'src/components/ui/ContentTabView';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
+import { formatMoney } from 'src/libs/utils';
 import { tourStatusOptions, tourTransportOptions } from 'src/types/managementTour/tour';
 
+import { useTourDetailContext } from '../../../../context/hooksContext';
 import { TourSettingsFormType } from './types';
 import { validation } from './validation';
 
 export default function TourSettingsForm() {
   const { t } = useTranslation();
+  const data = useTourDetailContext();
 
   const resolver = useYupValidationResolver(validation);
   const methods = useForm<TourSettingsFormType>({
     resolver,
     defaultValues: {
-      returnDate: new Date(),
-      startDate: new Date(),
+      returnDate: new Date(data.returnDate),
+      startDate: new Date(data.departureDate),
+      tripCode: data.departureCode,
+      returnTripCode: data.returnCode,
+
+      tourPrice: formatMoney(data.adultPrice),
+      childrenPrice: formatMoney(data.childPrice),
+      infantPrice: formatMoney(data.infantPrice),
+      babyPrice: formatMoney(data.toddlerPrice),
+
+      visaPrice: formatMoney(data.visaFee),
+      tipPrice: formatMoney(data.tipFee),
+      foreignSurcharge: formatMoney(data.foreignFee),
+      singleRoomSurcharge: formatMoney(data.singleRoomFee),
     },
   });
 

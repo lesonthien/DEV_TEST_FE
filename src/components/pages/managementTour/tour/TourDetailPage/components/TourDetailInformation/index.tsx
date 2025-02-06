@@ -6,24 +6,32 @@ import ContentTabView from 'src/components/ui/ContentTabView';
 import { PADDING, SPACING } from 'src/constants/grid';
 import { formatMoney } from 'src/libs/utils';
 
+import { useTourDetailContext } from '../../context/hooksContext';
+
 const TextInfor = ({ left, right }: { left: React.ReactNode; right: React.ReactNode }) => {
   return (
     <Box display='flex'>
-      <Typography flex={1}>{left}:</Typography>
-      <Typography fontWeight={700}>{right}</Typography>
+      <Typography minWidth='100px'>{left}:</Typography>
+      <Box ml='auto'>
+        <Typography fontWeight={700} align='right'>
+          {right}
+        </Typography>
+      </Box>
     </Box>
   );
 };
 
 const TourDetailInformation = () => {
+  const data = useTourDetailContext();
+
   return (
     <Box display='grid' gap={SPACING}>
       <ContentTabView headertext='Thông tin tour'>
         <Box display='grid' gap={SPACING}>
           <Box display='grid' gap={0.5}>
-            <TextInfor left='Tuyến' right='6N Tây Bắc' />
-            <TextInfor left='Hành trình' right='6N Tây Bắc' />
-            <TextInfor left='Tour Code' right='10N-6TBDF-100-56' />
+            <TextInfor left='Tuyến' right={data.routeId} />
+            <TextInfor left='Hành trình' right={data.note} />
+            <TextInfor left='Tour Code' right={data.tourCode} />
           </Box>
 
           <Divider />
@@ -35,7 +43,7 @@ const TourDetailInformation = () => {
               <Checkbox label='Cho phép khách chọn ghế' checked />
             </Box>
 
-            <TextInfor left='Ngày hết hạn bán vé' right='12/03/2025' />
+            <TextInfor left='Ngày hết hạn bán vé' right={data.expiryDate} />
             <TextInfor left='Ghi chú' right='Note' />
           </Box>
         </Box>
@@ -65,13 +73,13 @@ const TourDetailInformation = () => {
               gap={1}
             >
               <Box>
-                <TextInfor left='Ngày đi' right='20/2/2025' />
-                <TextInfor left='Code đi' right='895AA' />
+                <TextInfor left='Ngày đi' right={data.departureDate} />
+                <TextInfor left='Code đi' right={data.departureCode} />
               </Box>
               <Divider />
               <Box>
-                <TextInfor left='Ngày về' right='20/2/2025' />
-                <TextInfor left='Code về' right='895BB' />
+                <TextInfor left='Ngày về' right={data.returnDate} />
+                <TextInfor left='Code về' right={data.returnCode} />
               </Box>
             </Box>
 

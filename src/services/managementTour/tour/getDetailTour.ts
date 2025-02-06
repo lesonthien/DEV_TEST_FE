@@ -17,6 +17,7 @@ export function getDetailTour(request: Request): Promise<Response> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
       url: formatString(endpoints.MANAGEMENT_TOUR_GET_DETAIL_TOUR, { tourId: request.tourId }),
+      tourId: request.tourId,
     },
   });
 }
