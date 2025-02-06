@@ -1,5 +1,7 @@
 import { useParams } from 'next/navigation';
+import { useEffect } from 'react';
 import Table from 'src/components/material/Table';
+import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
 import { useListCustomerOrderTour } from 'src/services/managementTour/tour/getListCustomerOrderTour';
 
@@ -11,8 +13,9 @@ const CustomerTable = () => {
   const sort = useSort();
   const { columns } = useColumns();
   const params = useParams();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
 
-  const { data, isFetching } = useListCustomerOrderTour({
+  const { data, isFetching, total } = useListCustomerOrderTour({
     limit: limit,
     page: page,
     keySort: sort?.field,
@@ -20,13 +23,19 @@ const CustomerTable = () => {
     tourId: params.tourId as string,
   });
 
+  useEffect(() => {
+    if (data) {
+      onUpdateData({ rows: data, total });
+    }
+    onUpdateLoading(isFetching);
+  }, [data, isFetching, onUpdateData, onUpdateLoading, total]);
+
   return (
     <Table
       data={data}
       columns={columns}
       enableTopToolbar={false}
-      hiddenFooter
-      state={{ isLoading: isFetching }}
+      muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 310px)' } }}
     />
   );
 };

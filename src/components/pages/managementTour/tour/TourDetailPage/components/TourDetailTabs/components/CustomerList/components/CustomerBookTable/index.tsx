@@ -1,5 +1,7 @@
 import { useParams } from 'next/navigation';
+import { useEffect } from 'react';
 import Table from 'src/components/material/Table';
+import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
 import { useListCustomerBookTour } from 'src/services/managementTour/tour/getListCustomerBookTour';
 
@@ -11,8 +13,9 @@ const CustomerBookTable = () => {
   const sort = useSort();
   const { columns } = useColumns();
   const params = useParams();
+  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
 
-  const { data, isFetching, isLoading } = useListCustomerBookTour({
+  const { data, isFetching, total } = useListCustomerBookTour({
     limit: limit,
     page: page,
     keySort: sort?.field,
@@ -20,13 +23,19 @@ const CustomerBookTable = () => {
     tourId: params.tourId as string,
   });
 
+  useEffect(() => {
+    if (data) {
+      onUpdateData({ rows: data, total });
+    }
+    onUpdateLoading(isFetching);
+  }, [data, isFetching, onUpdateData, onUpdateLoading, total]);
+
   return (
     <Table
       data={data}
       columns={columns}
       enableTopToolbar={false}
-      hiddenFooter
-      state={{ isLoading: isFetching || isLoading }}
+      muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 310px)' } }}
     />
   );
 };
