@@ -1,8 +1,9 @@
-import { colors, Divider, Paper, Typography } from '@mui/material';
+import { colors, Divider, Typography } from '@mui/material';
 import Box from '@mui/material/Box';
 import Checkbox from 'src/components/material/Checkbox';
 import Table from 'src/components/material/Table';
-import { PADDING, SPACING } from 'src/constants/grid';
+import ContentTabView from 'src/components/ui/ContentTabView';
+import { SPACING } from 'src/constants/grid';
 import { formatMoney } from 'src/libs/utils';
 
 const TextInfor = ({ left, right }: { left: React.ReactNode; right: React.ReactNode }) => {
@@ -17,17 +18,8 @@ const TextInfor = ({ left, right }: { left: React.ReactNode; right: React.ReactN
 const TourDetailInformation = () => {
   return (
     <Box display='grid' gap={SPACING}>
-      <Box component={Paper}>
-        <Box
-          padding={PADDING}
-          sx={{ backgroundColor: 'primary.main', borderTopLeftRadius: 8, borderTopRightRadius: 8 }}
-        >
-          <Typography textAlign='center' color='white'>
-            Thông tin tour
-          </Typography>
-        </Box>
-
-        <Box padding={PADDING} display='grid' gap={SPACING}>
+      <ContentTabView headertext='Thông tin tour'>
+        <Box display='grid' gap={SPACING}>
           <Box display='grid' gap={0.5}>
             <TextInfor left='Tuyến' right='6N Tây Bắc' />
             <TextInfor left='Hành trình' right='6N Tây Bắc' />
@@ -47,19 +39,10 @@ const TourDetailInformation = () => {
             <TextInfor left='Ghi chú' right='Note' />
           </Box>
         </Box>
-      </Box>
+      </ContentTabView>
 
-      <Box component={Paper}>
-        <Box
-          padding={PADDING}
-          sx={{ backgroundColor: 'primary.main', borderTopLeftRadius: 8, borderTopRightRadius: 8 }}
-        >
-          <Typography textAlign='center' color='white'>
-            Phương tiện vận chuyển
-          </Typography>
-        </Box>
-
-        <Box padding={PADDING} display='grid' gap={SPACING}>
+      <ContentTabView headertext='Phương tiện vận chuyển'>
+        <Box display='grid' gap={SPACING}>
           <Box display='flex'>
             <Box flex={1}>
               <Checkbox label='Xe' checked />
@@ -164,7 +147,7 @@ const TourDetailInformation = () => {
             ]}
           />
         </Box>
-      </Box>
+      </ContentTabView>
     </Box>
   );
 };
