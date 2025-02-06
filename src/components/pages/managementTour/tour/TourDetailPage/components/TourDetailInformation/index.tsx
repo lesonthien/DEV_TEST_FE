@@ -80,6 +80,7 @@ const TourDetailInformation = () => {
           </Box>
 
           <Table
+            muiTableBodyRowProps={undefined}
             enableRowNumbers={false}
             enableColumnActions={false}
             enableSorting={false}
@@ -89,7 +90,13 @@ const TourDetailInformation = () => {
               {
                 id: 'totalTicket',
                 header: 'Total',
-                columns: [{ accessorKey: 'totalTicket', header: '', size: 50 }],
+                columns: [
+                  {
+                    accessorKey: 'totalTicket',
+                    header: '',
+                    size: 50,
+                  },
+                ],
               },
               {
                 columns: [

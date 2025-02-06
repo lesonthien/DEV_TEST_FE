@@ -142,12 +142,12 @@ export default function TourSettingsForm() {
                 <Box display='grid' gap={SPACING.xs}>
                   <NumberField name='tourPrice' label='Giá bán' />
                   <NumberField name='childrenPrice' label='Giá trẻ em (7-14 tuổi)' />
-                  <NumberField name='tourPrice' label='Giá trẻ nhỏ (2-7 tuổi)' />
-                  <NumberField name='tourPrice' label='Giá trẻ sơ sinh (0-1 tuổi)' />
-                  <NumberField name='tourPrice' label='Giá phụ thu ngoại quốc' />
-                  <NumberField name='tourPrice' label='Giá phụ thu phòng đơn' />
-                  <NumberField name='tourPrice' label='Tip' />
-                  <NumberField name='tourPrice' label='Phí Visa (nếu có)' />
+                  <NumberField name='babyPrice' label='Giá trẻ nhỏ (2-7 tuổi)' />
+                  <NumberField name='infantPrice' label='Giá trẻ sơ sinh (0-1 tuổi)' />
+                  <NumberField name='foreignSurcharge' label='Giá phụ thu ngoại quốc' />
+                  <NumberField name='singleRoomSurcharge' label='Giá phụ thu phòng đơn' />
+                  <NumberField name='tipPrice' label='Tip' />
+                  <NumberField name='visaPrice' label='Phí Visa (nếu có)' />
                 </Box>
               </ContentTabView>
             </Grid>

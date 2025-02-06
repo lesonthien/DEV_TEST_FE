@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import ScrollableTabs from 'src/components/material/ScrollableTabs';
 import { PADDING } from 'src/constants/grid';
 
+import CustomerList from './components/CustomerList';
 import TourProgram from './components/TourProgram';
 import TourSettings from './components/TourSettings';
 
@@ -13,8 +14,7 @@ const TourDetailTabs = () => {
         tabs={[
           { component: <TourSettings />, label: 'Chiết tính' },
           { component: <TourProgram />, label: 'Chương trình tour' },
-          { component: <TourProgram />, label: 'Danh sách khách' },
-          { component: <TourProgram />, label: 'Danh sách khách đăng kí' },
+          { component: <CustomerList />, label: 'Danh sách khách' },
           { component: <TourProgram />, label: 'Điều tour' },
           { component: <TourProgram />, label: 'Log điều tour' },
         ]}

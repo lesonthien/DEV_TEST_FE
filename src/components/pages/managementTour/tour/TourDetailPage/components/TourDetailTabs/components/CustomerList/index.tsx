@@ -3,22 +3,22 @@ import { DataContextProvider } from 'src/context/dataContext/provider';
 
 import CustomerTable from './components/CustomerTable';
 
-const CustomerTab = () => {
+const CustomerList = () => {
   return (
     <DataContextProvider key='customer-data'>
       <ScrollableTabs
         tabs={[
           {
             component: <CustomerTable />,
-            label: 'Khach Hoi Tour',
+            label: 'Khách Hỏi Tour',
           },
           {
             component: <CustomerTable />,
-            label: 'Khach Dat Cho',
+            label: 'Khách Đặt Chỗ',
           },
           {
             component: <CustomerTable />,
-            label: 'Khach ',
+            label: 'Khách đăng kí đi tour ',
           },
         ]}
       />
@@ -26,4 +26,4 @@ const CustomerTab = () => {
   );
 };
 
-export default CustomerTab;
+export default CustomerList;
