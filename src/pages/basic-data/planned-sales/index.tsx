@@ -21,7 +21,7 @@ const Page = () => {
       <Head>
         <title>{t('title')}</title>
       </Head>
-       
+
       <ModuleContextProvider module={ScreenName.BASIC_DATA_PLAN}>
         <Box display='grid'>
           <ListPlannedPage />

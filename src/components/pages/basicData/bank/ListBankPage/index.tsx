@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
-import { useAPIFilterContext } from 'src/context/filterContext/provider';
-import TableData from './components/TableData';
-import { useAPIDataContext } from 'src/context/dataContext/provider';
-import { usePage, useLimit, useSort } from 'src/context/filterContext/hooksContext';
-import useListBank from 'src/services/basicData/bank/getListBank';
 import Box from '@mui/material/Box';
-import { PADDING, SPACING } from 'src/constants/grid';
+import { useEffect } from 'react';
+import { SPACING } from 'src/constants/grid';
+import { useAPIDataContext } from 'src/context/dataContext/provider';
+import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
+import useListBank from 'src/services/basicData/bank/getListBank';
+
+import TableData from './components/TableData';
 
 type Props = {};
 
@@ -30,7 +30,6 @@ const ListBankPage = (props: Props) => {
 
   return (
     <Box display='grid' gap={SPACING.md}>
-
       <TableData />
     </Box>
   );

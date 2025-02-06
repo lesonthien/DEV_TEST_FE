@@ -36,18 +36,17 @@ export const Routes = {
   BASIC_DATA_MARKET: '/basic-data/regional-market',
   BASIC_DATA_MARKET_CREATE: '/basic-data/regional-market/create',
 
-   // GIFT
-   BASIC_DATA_GIFT: '/basic-data/gift',
-   BASIC_DATA_GIFT_CREATE: '/basic-data/gift/create',
+  // GIFT
+  BASIC_DATA_GIFT: '/basic-data/gift',
+  BASIC_DATA_GIFT_CREATE: '/basic-data/gift/create',
 
-   // PLAN SALES
-   BASIC_DATA_PLANED_SALE: '/basic-data/planned-sales',
-   BASIC_DATA_PLANED_SALE_CREATE: '/basic-data/planned-sales/create',
+  // PLAN SALES
+  BASIC_DATA_PLANED_SALE: '/basic-data/planned-sales',
+  BASIC_DATA_PLANED_SALE_CREATE: '/basic-data/planned-sales/create',
 
-   // CUSTOMER SOURCE
-   BASIC_DATA_SOURCE: '/basic-data/source',
-   BASIC_DATA_SOURCE_CREATE: '/basic-data/source/create',
-
+  // CUSTOMER SOURCE
+  BASIC_DATA_SOURCE: '/basic-data/source',
+  BASIC_DATA_SOURCE_CREATE: '/basic-data/source/create',
 
   // MANAGEMENT TOUR
   MANAGEMENT_TOUR: '/management-tour',

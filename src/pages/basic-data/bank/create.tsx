@@ -14,7 +14,7 @@ const Page = () => {
   const { onSetBreadcrum } = useLayoutAPI();
 
   useEffect(() => {
-    onSetBreadcrum([{ label: 'Bank', link: Routes.BASIC_DATA_BANK_CREATE}, { label: 'Create' }]);
+    onSetBreadcrum([{ label: 'Bank', link: Routes.BASIC_DATA_BANK_CREATE }, { label: 'Create' }]);
   }, [onSetBreadcrum]);
 
   return (

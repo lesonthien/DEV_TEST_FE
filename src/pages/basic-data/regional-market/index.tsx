@@ -24,7 +24,7 @@ const Page = () => {
 
       <ModuleContextProvider module={ScreenName.BASIC_DATA_MARKET}>
         <Box display='grid'>
-          <ListMarketPage/>
+          <ListMarketPage />
         </Box>
       </ModuleContextProvider>
     </>

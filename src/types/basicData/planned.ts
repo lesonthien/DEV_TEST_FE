@@ -3,5 +3,4 @@ export type Planned = {
   deptNo: string;
   month: Date;
   planSale: Number;
-  
 };

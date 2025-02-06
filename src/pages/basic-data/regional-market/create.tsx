@@ -14,7 +14,10 @@ const Page = () => {
   const { onSetBreadcrum } = useLayoutAPI();
 
   useEffect(() => {
-    onSetBreadcrum([{ label: 'Regional market', link: Routes.BASIC_DATA_MARKET_CREATE }, { label: 'Create' }]);
+    onSetBreadcrum([
+      { label: 'Regional market', link: Routes.BASIC_DATA_MARKET_CREATE },
+      { label: 'Create' },
+    ]);
   }, [onSetBreadcrum]);
 
   return (

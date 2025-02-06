@@ -14,7 +14,10 @@ const Page = () => {
   const { onSetBreadcrum } = useLayoutAPI();
 
   useEffect(() => {
-    onSetBreadcrum([{ label: 'List Of Gift', link: Routes.BASIC_DATA_GIFT_CREATE }, { label: 'Create' }]);
+    onSetBreadcrum([
+      { label: 'List Of Gift', link: Routes.BASIC_DATA_GIFT_CREATE },
+      { label: 'Create' },
+    ]);
   }, [onSetBreadcrum]);
 
   return (

@@ -24,7 +24,7 @@ const Page = () => {
 
       <ModuleContextProvider module={ScreenName.BASIC_DATA_GIFT}>
         <Box display='grid'>
-          <ListGiftPage/>
+          <ListGiftPage />
         </Box>
       </ModuleContextProvider>
     </>

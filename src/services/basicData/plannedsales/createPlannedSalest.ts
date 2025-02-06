@@ -7,14 +7,15 @@ export type RequestCreatePlannedSales = {
   deptNo: string;
   month: Date;
   planSale: number;
-  
 };
 
 export type ResponseCreatePlannedSales = {
   data: {};
 };
 
-export function createPlannedSales(request: RequestCreatePlannedSales): Promise<ResponseCreatePlannedSales> {
+export function createPlannedSales(
+  request: RequestCreatePlannedSales,
+): Promise<ResponseCreatePlannedSales> {
   return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
     url: endpoints.BASIC_DATA_CREATE_PLANNED_SALES,
     ...request,

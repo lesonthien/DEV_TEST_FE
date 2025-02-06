@@ -4,7 +4,7 @@ import endpoints from 'src/services/endpoints';
 
 export type RequestDeleteBank = {
   factNo: string;
-  id: string;  
+  id: string;
 };
 
 export type ResponseCreateBank = {

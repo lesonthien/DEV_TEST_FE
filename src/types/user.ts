@@ -53,12 +53,12 @@ export enum ScreenName {
   SYSTEM_SETTINGS_BRANCH = 'system_settings.branchs',
 
   // BASIC_DATA_MODULE
-  BASIC_DATA = 'basic_data', 
+  BASIC_DATA = 'basic_data',
   BASIC_DATA_BANK = 'basic_data.bank',
   BASIC_DATA_GIFT = 'basic_data.gift',
   BASIC_DATA_PLAN = 'basic_data.planned_sales',
   BASIC_DATA_MARKET = 'basic_data.regional_market',
-  BASIC_DATA_COUNTRY = 'basic_data.country',  
+  BASIC_DATA_COUNTRY = 'basic_data.country',
   BASIC_DATA_DEPARTMENT = 'basic_data.department',
   BASIC_DATA_CUSTOMER_SOURCE = 'basic_data.customer_source',
   BASIC_DATA_DESTINATION_ROUTE = 'basic_data.destination_route',
@@ -88,9 +88,9 @@ export const ScreenOptions = [
   { value: ScreenName.BASIC_DATA_PLAN, label: 'Basic Planned Sales' },
   { value: ScreenName.BASIC_DATA_COUNTRY, label: 'Basic Country' },
   { value: ScreenName.BASIC_DATA_DEPARTMENT, label: 'Basic Department' },
-  { value: ScreenName.BASIC_DATA_MARKET, label: 'Basic Regional market' }, 
+  { value: ScreenName.BASIC_DATA_MARKET, label: 'Basic Regional market' },
   { value: ScreenName.BASIC_DATA_CUSTOMER_SOURCE, label: 'Basic Customer Source' },
-  { value: ScreenName.BASIC_DATA_DESTINATION_ROUTE, label: 'Basic Destination Route' }, 
+  { value: ScreenName.BASIC_DATA_DESTINATION_ROUTE, label: 'Basic Destination Route' },
 
   { value: ScreenName.MANAGEMENT_TOUR, label: 'Management Tour' },
   { value: ScreenName.MANAGEMENT_TOUR_LIST, label: 'Management Tour List' },

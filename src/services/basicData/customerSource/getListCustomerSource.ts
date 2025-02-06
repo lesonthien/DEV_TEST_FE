@@ -1,8 +1,8 @@
-import { internalApiInstance } from 'src/providers/authProvider';
 import { useQuery } from '@tanstack/react-query';
+import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
-import { ScreenRecord } from 'src/types/systemSettings/screen';
 import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
+import { ScreenRecord } from 'src/types/systemSettings/screen';
 
 export type Request = PagingDataRequest & {};
 

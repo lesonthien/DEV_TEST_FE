@@ -1,4 +1,3 @@
-
 import { Checkbox, Typography } from '@mui/material';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
@@ -12,14 +11,14 @@ const useColumns = () => {
     {
       accessorKey: 'id',
       header: t('Dept ID'),
-      muiTableBodyCellProps: { sx: { width: "80px" } }, // Chỉ giữ lại chiều rộng
-      muiTableHeadCellProps: { sx: { width: "80px" } },
+      muiTableBodyCellProps: { sx: { width: '80px' } }, // Chỉ giữ lại chiều rộng
+      muiTableHeadCellProps: { sx: { width: '80px' } },
     },
     {
       accessorKey: 'deptName',
       header: t('Dept Name'),
-      muiTableBodyCellProps: { sx: { width: "400px" } }, // Chỉ giữ lại chiều rộng
-      muiTableHeadCellProps: { sx: { width: "400px" } },
+      muiTableBodyCellProps: { sx: { width: '400px' } }, // Chỉ giữ lại chiều rộng
+      muiTableHeadCellProps: { sx: { width: '400px' } },
     },
     {
       accessorKey: 'manager',
@@ -29,17 +28,15 @@ const useColumns = () => {
     {
       accessorKey: 'use',
       header: t('Use'),
-      Cell: ({ row }) => (
-        <Checkbox checked={row.original.use === '1'} disabled />
-      ),
-      muiTableBodyCellProps: { sx: { width: "30px" } }, // Chỉ giữ lại chiều rộng
-      muiTableHeadCellProps: { sx: { width: "30px" } },
+      Cell: ({ row }) => <Checkbox checked={row.original.use === '1'} disabled />,
+      muiTableBodyCellProps: { sx: { width: '30px' } }, // Chỉ giữ lại chiều rộng
+      muiTableHeadCellProps: { sx: { width: '30px' } },
     },
     {
       accessorKey: 'deptStop',
       header: t('Date Stop'),
       Cell: ({ renderedCellValue }) => {
-        if (!renderedCellValue) return ""; // Nếu giá trị null hoặc undefined, trả về chuỗi rỗng
+        if (!renderedCellValue) return ''; // Nếu giá trị null hoặc undefined, trả về chuỗi rỗng
         return (
           <Typography>{formatDate(new Date(Number(renderedCellValue)).toString())}</Typography>
         );
@@ -53,7 +50,7 @@ const useColumns = () => {
       accessorKey: 'timeUpdate',
       header: t('Time Update'),
       Cell: ({ renderedCellValue }) => {
-        if (!renderedCellValue) return "";
+        if (!renderedCellValue) return '';
         return (
           <Typography>{formatDate(new Date(Number(renderedCellValue)).toString())}</Typography>
         );

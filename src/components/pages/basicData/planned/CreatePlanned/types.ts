@@ -1,7 +1,6 @@
 export type CreatePlannedSalesFormRequest = {
-  factNo: string;  
+  factNo: string;
   deptNo: string;
-  month :Date;
-  planSale: number; 
-  
+  month: Date;
+  planSale: number;
 };
