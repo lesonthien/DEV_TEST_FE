@@ -46,6 +46,13 @@ const ListTourPage = () => {
   const totalFetched = flatData.length;
 
   useEffect(() => {
+    const container = tableContainerRef.current;
+    if (container) {
+      container.scrollTop = 0;
+    }
+  }, [filter.destinationId, filter?.routeId]);
+
+  useEffect(() => {
     onUpdateData({ rows: flatData, total: totalDBRowCount });
     onUpdateLoading(isFetching);
     onSetFunctionRefreshData(refetch);
