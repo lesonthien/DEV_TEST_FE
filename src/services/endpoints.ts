@@ -41,4 +41,5 @@ export default {
   // TOUR
   MANAGEMENT_TOUR_GET_LIST_TOUR: '/tour-retail/tour/combined-data',
   MANAGEMENT_TOUR_COPY_MOVE_TOUR: '/tour-retail/copy-move-tour',
+  MANAGEMENT_TOUR_GET_DETAIL_TOUR: '/tour-retail-detail/tour-information/{tourId}',
 };
