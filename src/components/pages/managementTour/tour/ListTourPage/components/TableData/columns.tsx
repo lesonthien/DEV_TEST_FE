@@ -3,10 +3,12 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
+import CheckinPermission from 'src/components/CheckinPermission';
 import { Icon } from 'src/components/icons';
 import { formatDate } from 'src/libs/date';
 import { formatMoney } from 'src/libs/utils';
 import { Tour } from 'src/types/managementTour/tour';
+import { ActionEnum } from 'src/types/user';
 
 import { useAPITourListContext } from '../../context/provider';
 
@@ -15,12 +17,17 @@ const ActionColumn = ({ tour }: { tour: Tour }) => {
 
   return (
     <Box display='flex' gap={0.5}>
-      <IconButton size='small' onClick={() => onSetTourCopy(tour)}>
-        <Icon name='copy' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
-      </IconButton>
-      <IconButton size='small' onClick={() => onSetTourCut(tour)}>
-        <Icon name='cut' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
-      </IconButton>
+      <CheckinPermission actions={[ActionEnum.COPY]}>
+        <IconButton size='small' onClick={() => onSetTourCopy(tour)}>
+          <Icon name='copy' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
+        </IconButton>
+      </CheckinPermission>
+
+      <CheckinPermission actions={[ActionEnum.CUT]}>
+        <IconButton size='small' onClick={() => onSetTourCut(tour)}>
+          <Icon name='cut' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
+        </IconButton>
+      </CheckinPermission>
     </Box>
   );
 };
