@@ -1,7 +1,8 @@
 import ScrollableTabs from 'src/components/material/ScrollableTabs';
 import { DataContextProvider } from 'src/context/dataContext/provider';
 
-import CustomerTable from './components/CustomerTable';
+import CustomerBookTable from './components/CustomerBookTable';
+import CustomerOrderTable from './components/CustomerOrderTable';
 
 const CustomerList = () => {
   return (
@@ -9,16 +10,16 @@ const CustomerList = () => {
       <ScrollableTabs
         tabs={[
           {
-            component: <CustomerTable />,
-            label: 'Khách Hỏi Tour',
+            component: <CustomerBookTable />,
+            label: 'Khách đặt chỗ',
           },
           {
-            component: <CustomerTable />,
-            label: 'Khách Đặt Chỗ',
-          },
-          {
-            component: <CustomerTable />,
+            component: <CustomerOrderTable />,
             label: 'Khách đăng kí đi tour ',
+          },
+          {
+            component: <CustomerBookTable />,
+            label: 'Khách hỏi tour',
           },
         ]}
       />

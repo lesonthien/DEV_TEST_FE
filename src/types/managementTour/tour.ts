@@ -34,6 +34,7 @@ export type Tour = {
   singleRoomFee: number;
   visaFee: number;
   tipFee: number;
+  bookingTickets: number;
 };
 
 export enum TourNotification {

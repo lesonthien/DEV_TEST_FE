@@ -94,17 +94,23 @@ const useColumns = () => {
       accessorKey: 'toddlerPrice',
       header: t('Toddler Price'),
       Cell: ({ row }) => {
-        return <Typography color='green'>{formatMoney(row.original.infantPrice)}</Typography>;
+        return <Typography color='green'>{formatMoney(row.original.toddlerPrice)}</Typography>;
       },
     },
 
     {
-      accessorKey: 'priceTips',
+      accessorKey: 'tipFee',
       header: t('Price Tips'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.tipFee)}</Typography>;
+      },
     },
     {
-      accessorKey: 'visaFees',
+      accessorKey: 'visaFee',
       header: t('Visa Fees'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.visaFee)}</Typography>;
+      },
     },
     {
       accessorKey: 'totalTicket',
@@ -119,7 +125,7 @@ const useColumns = () => {
       header: t('Single Tickets'),
     },
     {
-      accessorKey: 'bookingTotal',
+      accessorKey: 'bookingTickets',
       header: t('Booking Total'),
     },
     {
