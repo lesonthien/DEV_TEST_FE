@@ -5,10 +5,12 @@ const ContentTabView = ({
   children,
   headertext,
   color = 'primary.main',
+  padding,
 }: {
   headertext: string;
   children: React.ReactNode;
   color?: string;
+  padding?: number;
 }) => {
   return (
     <Box component={Paper}>
@@ -25,7 +27,7 @@ const ContentTabView = ({
         </Typography>
       </Box>
 
-      <Box padding={PADDING} display='grid' gap={SPACING}>
+      <Box padding={padding !== undefined ? padding : PADDING} display='grid' gap={SPACING}>
         {children}
       </Box>
     </Box>

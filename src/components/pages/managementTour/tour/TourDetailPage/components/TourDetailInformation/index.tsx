@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import Checkbox from 'src/components/material/Checkbox';
 import Table from 'src/components/material/Table';
 import ContentTabView from 'src/components/ui/ContentTabView';
-import { SPACING } from 'src/constants/grid';
+import { PADDING, SPACING } from 'src/constants/grid';
 import { formatMoney } from 'src/libs/utils';
 
 const TextInfor = ({ left, right }: { left: React.ReactNode; right: React.ReactNode }) => {
@@ -41,44 +41,45 @@ const TourDetailInformation = () => {
         </Box>
       </ContentTabView>
 
-      <ContentTabView headertext='Phương tiện vận chuyển'>
+      <ContentTabView headertext='Phương tiện vận chuyển' padding={0}>
         <Box display='grid' gap={SPACING}>
-          <Box display='flex'>
-            <Box flex={1}>
-              <Checkbox label='Xe' checked />
+          <Box padding={PADDING} display='grid' gap={SPACING}>
+            <Box display='flex'>
+              <Box flex={1}>
+                <Checkbox label='Xe' checked />
+              </Box>
+              <Box flex={1}>
+                <Checkbox label='Máy bay' checked={false} />
+              </Box>
+              <Box flex={1}>
+                <Checkbox label='Tàu hỏa' checked={false} />
+              </Box>
             </Box>
-            <Box flex={1}>
-              <Checkbox label='Máy bay' checked={false} />
-            </Box>
-            <Box flex={1}>
-              <Checkbox label='Tàu hỏa' checked={false} />
-            </Box>
-          </Box>
 
-          <Box
-            border='solid 1px'
-            p={1}
-            borderColor={colors.grey[400]}
-            borderRadius={'8px'}
-            display='grid'
-            gap={1}
-          >
+            <Box
+              border='solid 1px'
+              p={1}
+              borderColor={colors.grey[400]}
+              borderRadius={'8px'}
+              display='grid'
+              gap={1}
+            >
+              <Box>
+                <TextInfor left='Ngày đi' right='20/2/2025' />
+                <TextInfor left='Code đi' right='895AA' />
+              </Box>
+              <Divider />
+              <Box>
+                <TextInfor left='Ngày về' right='20/2/2025' />
+                <TextInfor left='Code về' right='895BB' />
+              </Box>
+            </Box>
+
             <Box>
-              <TextInfor left='Ngày đi' right='20/2/2025' />
-              <TextInfor left='Code đi' right='895AA' />
-            </Box>
-            <Divider />
-            <Box>
-              <TextInfor left='Ngày về' right='20/2/2025' />
-              <TextInfor left='Code về' right='895BB' />
+              <TextInfor left='Giá' right={formatMoney(5450000)} />
+              <TextInfor left='Tip' right={formatMoney(200000)} />
             </Box>
           </Box>
-
-          <Box>
-            <TextInfor left='Giá' right={formatMoney(5450000)} />
-            <TextInfor left='Tip' right={formatMoney(200000)} />
-          </Box>
-
           <Table
             muiTableBodyRowProps={undefined}
             enableRowNumbers={false}
