@@ -34,6 +34,17 @@ export default {
   BASIC_DATA_CREATE_COUNTRY: '/basic-data/country',
   BASIC_DATA_GET_LIST_DEPT: '/basic-data/dept',
   BASIC_DATA_CREATE_DEPT: '/basic-data/dept',
+  BASIC_DATA_GET_LIST_BANK: '/basic-data/bank',
+  BASIC_DATA_CREATE_BANK: '/basic-data/bank',
+  BASIC_DATA_DELETE_BANK: '/basic-data/bank',
+  BASIC_DATA_GET_LIST_MARKET: '/basic-data/market',
+  BASIC_DATA_CREATE_MARKET: '/basic-data/market',
+  BASIC_DATA_GET_LIST_GIFT: '/basic-data/gift',
+  BASIC_DATA_CREATE_GIFT: '/basic-data/gift',
+  BASIC_DATA_GET_LIST_PLANNED_SALES: '/basic-data/planned-sales',
+  BASIC_DATA_CREATE_PLANNED_SALES: '/basic-data/planned-sales',
+  BASIC_DATA_GET_LIST_CUSTOMER_SOURCE: '/basic-data/source',
+  BASIC_DATA_CREATE_CUSTOMER_SOURCE: '/basic-data/source',
 
   // MANAGEMENT TOUR
   // DESTINATION
