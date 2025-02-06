@@ -1,5 +1,4 @@
-import { FormHelperText as MaterialFormHelperText, FormHelperTextProps } from '@mui/material';
-import React from 'react';
+import { FormHelperTextProps, FormHelperText as MaterialFormHelperText } from '@mui/material';
 
 const FormHelperText = (props: FormHelperTextProps) => {
   return <MaterialFormHelperText {...props} />;

@@ -1,6 +1,7 @@
 import { combineReducers, createStore } from 'redux';
 import { PersistConfig, persistReducer, persistStore } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
+
 import * as reducers from './reducers';
 import { RootState } from './types';
 

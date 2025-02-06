@@ -7,9 +7,14 @@ export const formatDate = (
 ) => {
   if (!value) return '';
 
-  const date = new Date(value);
+  try {
+    const date = new Date(value);
 
-  return format(date, formatString);
+    return format(date, formatString);
+  } catch (error) {
+    console.log(error);
+    return 'Invalid Datetime';
+  }
 };
 
 export const formatDateDistance = (date?: string) => {

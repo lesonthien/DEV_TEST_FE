@@ -1,7 +1,7 @@
-import { Components, colors } from '@mui/material';
+import { Components } from '@mui/material';
+
 import { IThemeOption } from './types';
 import variables from './variables';
-import { Opacity } from '@mui/icons-material';
 
 export default function componentStyleOverrides(theme: IThemeOption): Components | undefined {
   const bgColor = theme.colors.common.white;
@@ -156,6 +156,7 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
       styleOverrides: {
         root: {
           color: theme.colors.common.black,
+          fontWeight: 700,
         },
       },
     },
@@ -163,7 +164,7 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
     MuiInputBase: {
       styleOverrides: {
         input: {
-          borderRadius: variables.borderRadius,
+          fontWeight: 700,
           marginLeft: '8px',
           color: 'primary.light',
           '&::placeholder': {
@@ -185,15 +186,15 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
         root: {
           borderRadius: variables.borderRadius,
           background: bgColor,
-          // border: "1.5px",
-          // "& legend": {
-          //   marginLeft: 30,
-          //   color: "red",
-          // },
+          border: '1.5px',
+          '& legend': {
+            marginLeft: 30,
+            color: 'red',
+          },
 
-          // "& MuiInputLabel-root ": {
-          //   marginLeft: 30,
-          // },
+          '& MuiInputLabel-root ': {
+            marginLeft: 30,
+          },
         },
 
         notchedOutline: {},

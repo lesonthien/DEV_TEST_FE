@@ -1,6 +1,6 @@
-import React from 'react';
 import { Controller } from 'react-hook-form';
 import RadioGroup from 'src/components/material/RadioGroup';
+
 import { Props } from './types';
 
 const RadioGroupField = <E extends unknown = string | number>(props: Props<E>) => {

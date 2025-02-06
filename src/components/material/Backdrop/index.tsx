@@ -1,8 +1,8 @@
-import { Backdrop as MuiBackdrop, Box, Typography } from '@mui/material';
-import * as React from 'react';
-import { Props } from './types';
-import { RootState } from 'src/redux/types';
+import { Box, Backdrop as MuiBackdrop, Typography } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { RootState } from 'src/redux/types';
+
+import { Props } from './types';
 
 const Backdrop = (props: Props) => {
   const spinnerReducer = useSelector((state: RootState) => state.spinnerReducer);

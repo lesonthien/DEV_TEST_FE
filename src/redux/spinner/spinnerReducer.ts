@@ -1,5 +1,5 @@
-import { SpinnerState, SHOW_SPINNER, HIDE_SPINNER } from './spinnerType';
 import { SpinnerAction } from './spinnerAction';
+import { HIDE_SPINNER, SHOW_SPINNER, SpinnerState } from './spinnerType';
 
 const initialState: SpinnerState = {
   show: false,

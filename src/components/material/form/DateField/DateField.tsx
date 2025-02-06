@@ -1,8 +1,8 @@
-import React from 'react';
+import { DateValidationError, PickerChangeHandlerContext } from '@mui/x-date-pickers';
 import { Controller } from 'react-hook-form';
 import DatePicker from 'src/components/material/DatePicker';
+
 import { Props } from './types';
-import { DateValidationError, PickerChangeHandlerContext } from '@mui/x-date-pickers';
 
 const DateField = <E extends unknown>(props: Props<E>) => {
   const { name, helperText, ...others } = props;
@@ -17,9 +17,9 @@ const DateField = <E extends unknown>(props: Props<E>) => {
           error={invalid}
           helperText={invalid ? error?.message || '' : helperText}
           value={value}
-          onChange={(value: E | null, context: PickerChangeHandlerContext<DateValidationError>)=>{
-            onChange(value, context)
-            props?.onChange && props.onChange(value, context)
+          onChange={(value: E | null, context: PickerChangeHandlerContext<DateValidationError>) => {
+            onChange(value, context);
+            props?.onChange && props.onChange(value, context);
           }}
           onBlur={onBlur}
         />

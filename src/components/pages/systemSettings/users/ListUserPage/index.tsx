@@ -1,17 +1,17 @@
+import { Button } from '@mui/material';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Link from 'next/link';
 import { useEffect } from 'react';
-import { useAPIFilterContext } from 'src/context/filterContext/provider';
-import TableData from './components/TableData';
+import CheckinPermission from 'src/components/CheckinPermission';
+import { PADDING, SPACING } from 'src/constants/grid';
+import { Routes } from 'src/constants/route';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
 import useListUser from 'src/services/systemSettings/user/getListUser';
-import Box from '@mui/material/Box';
-import { PADDING, SPACING } from 'src/constants/grid';
-import Paper from '@mui/material/Paper';
-import { Button } from '@mui/material';
-import Link from 'next/link';
-import { Routes } from 'src/constants/route';
-import CheckinPermission from 'src/components/CheckinPermission';
 import { ActionEnum } from 'src/types/user';
+
+import TableData from './components/TableData';
 
 const ListUserPage = () => {
   const { onUpdateData, onUpdateLoading } = useAPIDataContext();

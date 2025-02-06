@@ -1,6 +1,6 @@
-import React from 'react';
 import { Controller } from 'react-hook-form';
 import Dropdown from 'src/components/material/Dropdown';
+
 import { Props } from './types';
 
 const DropdownField = <E extends unknown = string | number>(props: Props<E>) => {

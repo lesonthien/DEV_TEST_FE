@@ -1,18 +1,24 @@
+import { Box, colors } from '@mui/material';
+import { MRT_RowVirtualizer, MRT_TopToolbar } from 'material-react-table';
 import { useCallback, useEffect, useMemo, useRef, type UIEvent } from 'react';
 import Table from 'src/components/material/Table';
+import { DATE_FORMAT_API } from 'src/constants/constants';
+import { Routes } from 'src/constants/route';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
-import useColumns from './columns';
 import {
-  usePage,
-  useLimit,
-  useSort,
   useFilterObjectContext,
+  useLimit,
+  usePage,
+  useSort,
 } from 'src/context/filterContext/hooksContext';
+import { formatDate } from 'src/libs/date';
+import { formatString } from 'src/libs/utils';
 import useListTour from 'src/services/managementTour/tour/getListTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
-import { formatDate } from 'src/libs/date';
-import { DATE_FORMAT_API } from 'src/constants/constants';
-import { MRT_RowVirtualizer } from 'material-react-table';
+
+import useColumns from './columns';
+import ActionHeader from './components/ActionHeader';
+import { getColorRecordTour } from './helper';
 
 const ListTourPage = () => {
   const page = usePage();
@@ -20,11 +26,11 @@ const ListTourPage = () => {
   const sort = useSort();
   const { columns } = useColumns();
   const filter = useFilterObjectContext<FilterTourRequest>();
-  const { onUpdateLoading, onUpdateData } = useAPIDataContext();
+  const { onUpdateLoading, onUpdateData, onSetFunctionRefreshData } = useAPIDataContext();
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const rowVirtualizerInstanceRef = useRef<MRT_RowVirtualizer>(null);
 
-  const { data, isFetching, fetchNextPage } = useListTour({
+  const { data, isFetching, fetchNextPage, refetch } = useListTour({
     limit: limit,
     page: page,
     keySort: sort?.field,
@@ -40,9 +46,25 @@ const ListTourPage = () => {
   const totalFetched = flatData.length;
 
   useEffect(() => {
+    const container = tableContainerRef.current;
+    if (container) {
+      container.scrollTop = 0;
+    }
+  }, [filter.destinationId, filter?.routeId]);
+
+  useEffect(() => {
     onUpdateData({ rows: flatData, total: totalDBRowCount });
     onUpdateLoading(isFetching);
-  }, [onUpdateData, onUpdateLoading, isFetching, flatData, totalDBRowCount]);
+    onSetFunctionRefreshData(refetch);
+  }, [
+    onUpdateData,
+    onUpdateLoading,
+    isFetching,
+    flatData,
+    totalDBRowCount,
+    onSetFunctionRefreshData,
+    refetch,
+  ]);
 
   const fetchMoreOnBottomReached = useCallback(
     (containerRefElement?: HTMLDivElement | null) => {
@@ -69,19 +91,52 @@ const ListTourPage = () => {
   }, []);
 
   return (
-    <Table
-      data={flatData}
-      columns={columns}
-      muiTableContainerProps={{
-        ref: tableContainerRef,
-        sx: { height: 'calc(100vh - 320px)' },
-        onScroll: (event: UIEvent<HTMLDivElement>) =>
-          fetchMoreOnBottomReached(event.target as HTMLDivElement),
-      }}
-      rowVirtualizerInstanceRef={rowVirtualizerInstanceRef}
-      rowVirtualizerOptions={{ overscan: 4 }}
-      hiddenFooter
-    />
+    <Box display='grid' gap={1}>
+      <Table
+        data={flatData}
+        columns={columns}
+        muiTableContainerProps={{
+          ref: tableContainerRef,
+          sx: { height: `calc(100vh - 310px)` },
+          onScroll: (event: UIEvent<HTMLDivElement>) =>
+            fetchMoreOnBottomReached(event.target as HTMLDivElement),
+        }}
+        rowVirtualizerInstanceRef={rowVirtualizerInstanceRef}
+        rowVirtualizerOptions={{ overscan: 4 }}
+        hiddenFooter
+        muiTableBodyRowProps={({ row, staticRowIndex }) => {
+          return {
+            onDoubleClick: () => {
+              const url = formatString(Routes.MANAGEMENT_TOUR_DETAIL, {
+                tourId: row.original.tourId,
+              });
+              window.open(url, '_blank');
+            },
+            sx: {
+              backgroundColor: getColorRecordTour(row.original)
+                ? getColorRecordTour(row.original)
+                : staticRowIndex % 2 === 0
+                  ? colors.grey[100]
+                  : 'white',
+              ':hover': {
+                backgroundColor: colors.lightBlue[50],
+              },
+            },
+          };
+        }}
+        renderTopToolbar={(props) => (
+          <Box position='relative'>
+            <Box position='absolute' top={0} zIndex={100}>
+              <ActionHeader />
+            </Box>
+
+            <Box flex={1}>
+              <MRT_TopToolbar {...props} />
+            </Box>
+          </Box>
+        )}
+      />
+    </Box>
   );
 };
 

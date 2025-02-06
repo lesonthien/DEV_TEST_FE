@@ -16,6 +16,12 @@
     "baseUrl": ".",
     "incremental": true
   },
-  "include": ["next-env.d.ts", "index.d.ts", "**/*.ts", "**/*.tsx", "src/services/systemSettings/company/getListCompanyts"],
+  "include": [
+    "next-env.d.ts",
+    "index.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "src/services/systemSettings/company/getListCompanyts"
+  ],
   "exclude": ["node_modules"]
 }

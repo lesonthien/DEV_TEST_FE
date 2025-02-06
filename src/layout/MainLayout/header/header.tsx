@@ -1,14 +1,13 @@
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import { Box, Grid, IconButton, Toolbar } from '@mui/material';
-import React from 'react';
+import LanguageSwitcher from 'src/components/ui/LanguageSwitcher';
+import { useCollapsible } from 'src/context/layoutContext/hooksContext';
+import { useLayoutAPI } from 'src/context/layoutContext/provider';
+
 import Breadcrum from './components/Breadcrum';
 import CurrentTime from './components/currentTime';
 import ProfileMenu from './components/profileMenu';
 import { HeaderProps } from './types';
-import { PADDING } from 'src/constants/grid';
-import LanguageSwitcher from 'src/components/ui/LanguageSwitcher';
-import { useLayoutAPI } from 'src/context/layoutContext/provider';
-import { useCollapsible } from 'src/context/layoutContext/hooksContext';
 
 function Header(_props: HeaderProps) {
   const { onSetCollapsible } = useLayoutAPI();

@@ -1,6 +1,6 @@
 import { useModuleContext } from 'src/context/moduleContext/hooksContext';
 import { usePermissionContext } from 'src/context/permissionContext/hooksContext';
-import { ScreenName, ActionEnum, UserRole } from 'src/types/user';
+import { ActionEnum, ScreenName, UserRole } from 'src/types/user';
 
 const CheckinPermission = ({
   children,

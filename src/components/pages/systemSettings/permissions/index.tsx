@@ -1,5 +1,6 @@
 import { Box } from '@mui/material';
 import { SPACING } from 'src/constants/grid';
+
 import TableData from './components/TableData/TableData';
 
 type Props = {

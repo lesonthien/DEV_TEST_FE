@@ -1,4 +1,5 @@
 import { QueryObserverResult, RefetchOptions } from '@tanstack/react-query';
+
 import { Data } from './types';
 
 export enum ActionsTypes {

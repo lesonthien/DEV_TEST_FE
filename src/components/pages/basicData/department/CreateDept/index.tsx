@@ -1,21 +1,21 @@
-import { Box, Paper, Typography, Checkbox, FormControlLabel } from '@mui/material';
+import { Box, Paper, Typography } from '@mui/material';
+import { isArray } from 'lodash';
 import useTranslation from 'next-translate/useTranslation';
-import { useRouter } from 'next/router';
 import { useCallback, useEffect } from 'react';
-import { FormProvider, useForm, Controller } from 'react-hook-form';
+import { FormProvider, useForm } from 'react-hook-form';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
+import CheckboxField from 'src/components/material/form/CheckboxField';
 import FormTextField from 'src/components/material/form/FormTextField';
+import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
+import useCreateDept from 'src/services/basicData/department/createDept';
+
 import { CreateDeptFormRequest } from './types';
 import { validation } from './validation';
-import useCreateDept from 'src/services/basicData/department/createDept';
-import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
-import { isArray } from 'lodash';
 
 export default function CreateDeptPage() {
-  const router = useRouter();
   const { mutateAsync, status } = useCreateDept();
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslation();
@@ -24,16 +24,14 @@ export default function CreateDeptPage() {
   const methods = useForm<CreateDeptFormRequest>({
     resolver,
     defaultValues: {
-      use: '0', // Mặc định là không chọn
-      timeUpdate: new Date().toISOString(), // Cập nhật thời gian khi mở form
-      dateStop: '', // Mặc định là null
+      use: '0',
+      timeUpdate: new Date().toISOString(),
+      dateStop: '',
     },
   });
 
-  // Lấy giá trị form
   const { watch, setValue, handleSubmit, control } = methods;
 
-  // Khi người dùng chọn Use, cập nhật hoặc xóa dateStop
   useEffect(() => {
     const useValue = watch('use');
     if (useValue === '1') {
@@ -41,7 +39,7 @@ export default function CreateDeptPage() {
     } else {
       setValue('dateStop', '');
     }
-  }, [watch('use'), setValue]);
+  }, [setValue, watch]);
 
   const handleFormSubmit = useCallback(
     (values: CreateDeptFormRequest) => {
@@ -84,36 +82,17 @@ export default function CreateDeptPage() {
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
 
-              {/* Checkbox Use */}
-              <Controller
-                name='use'
-                control={control}
-                render={({ field }) => (
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={field.value === '1'}
-                        onChange={(e) => field.onChange(e.target.checked ? '1' : '0')}
-                      />
-                    }
-                    label={t('Use')}
-                  />
-                )}
-              />
+              <CheckboxField name='use' label={t('Use')} />
 
-              {/* Ngày dừng - sẽ được cập nhật khi chọn Use */}
-              <FormTextField
-                name='dateStop'
-                label={t('Date Stop')}
-                disabled
-              />
+              <FormTextField name='dateStop' label={t('Date Stop')} disabled />
 
               <FormTextField
                 name='factNo'
                 label={t('Fact No')}
-                sx={{ display: 'none' }} // Ẩn khỏi giao diện
+                sx={{ display: 'none' }}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
+
               <FormTextField
                 name='userUpdate'
                 label={t('User Update')}
@@ -121,24 +100,19 @@ export default function CreateDeptPage() {
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
 
-              {/* Thời gian cập nhật */}
-              <FormTextField
-                name='timeUpdate'
-                label={t('Time Update')}
-                disabled // Không cho chỉnh sửa, mặc định lấy thời gian hiện tại
-              />
+              <FormTextField name='timeUpdate' label={t('Time Update')} disabled />
 
               <FormTextField
                 name='branchNo'
                 label={t('Branch Id')}
-                sx={{ display: 'none' }} // Ẩn khỏi giao diện
+                sx={{ display: 'none' }}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
 
               <FormTextField
                 name='manager'
                 label={t('Manager')}
-                sx={{ display: 'none' }} 
+                sx={{ display: 'none' }}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
             </Box>

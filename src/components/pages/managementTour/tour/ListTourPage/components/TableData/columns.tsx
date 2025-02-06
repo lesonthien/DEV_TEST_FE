@@ -1,14 +1,51 @@
+import { colors, IconButton } from '@mui/material';
+import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
+import CheckinPermission from 'src/components/CheckinPermission';
+import { Icon } from 'src/components/icons';
 import { formatDate } from 'src/libs/date';
 import { formatMoney } from 'src/libs/utils';
 import { Tour } from 'src/types/managementTour/tour';
+import { ActionEnum } from 'src/types/user';
+
+import { useAPITourListContext } from '../../context/provider';
+
+const ActionColumn = ({ tour }: { tour: Tour }) => {
+  const { onSetTourCopy, onSetTourCut } = useAPITourListContext();
+
+  return (
+    <Box display='flex' gap={0.5}>
+      <CheckinPermission actions={[ActionEnum.COPY]}>
+        <IconButton size='small' onClick={() => onSetTourCopy(tour)}>
+          <Icon name='copy' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
+        </IconButton>
+      </CheckinPermission>
+
+      <CheckinPermission actions={[ActionEnum.CUT]}>
+        <IconButton size='small' onClick={() => onSetTourCut(tour)}>
+          <Icon name='cut' sx={{ color: colors.blue[900], width: 20, height: 20 }} />
+        </IconButton>
+      </CheckinPermission>
+    </Box>
+  );
+};
 
 const useColumns = () => {
   const { t } = useTranslation();
 
   const columns: MRT_ColumnDef<Tour>[] = [
+    {
+      accessorKey: 'action',
+      header: t('Action'),
+      size: 100,
+      enableSorting: false,
+      enableColumnActions: false,
+      Cell: ({ row }) => {
+        return <ActionColumn tour={row.original} />;
+      },
+    },
     {
       accessorKey: 'tourCode',
       header: t('Tour Code'),
@@ -57,17 +94,23 @@ const useColumns = () => {
       accessorKey: 'toddlerPrice',
       header: t('Toddler Price'),
       Cell: ({ row }) => {
-        return <Typography color='green'>{formatMoney(row.original.infantPrice)}</Typography>;
+        return <Typography color='green'>{formatMoney(row.original.toddlerPrice)}</Typography>;
       },
     },
 
     {
-      accessorKey: 'priceTips',
+      accessorKey: 'tipFee',
       header: t('Price Tips'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.tipFee)}</Typography>;
+      },
     },
     {
-      accessorKey: 'visaFees',
+      accessorKey: 'visaFee',
       header: t('Visa Fees'),
+      Cell: ({ row }) => {
+        return <Typography color='green'>{formatMoney(row.original.visaFee)}</Typography>;
+      },
     },
     {
       accessorKey: 'totalTicket',
@@ -82,7 +125,7 @@ const useColumns = () => {
       header: t('Single Tickets'),
     },
     {
-      accessorKey: 'bookingTotal',
+      accessorKey: 'bookingTickets',
       header: t('Booking Total'),
     },
     {

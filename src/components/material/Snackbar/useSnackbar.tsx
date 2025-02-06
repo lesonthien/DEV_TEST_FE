@@ -1,5 +1,5 @@
-import React from 'react';
 import { OptionsObject, SnackbarKey, SnackbarMessage, useSnackbar as useMessage } from 'notistack';
+
 import SnackMessage from '.';
 
 const useSnackbar = () => {

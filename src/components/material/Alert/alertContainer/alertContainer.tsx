@@ -1,7 +1,8 @@
-import React, { useImperativeHandle, useState } from 'react';
+import { useImperativeHandle, useState } from 'react';
+import { alertContainerRef } from 'src/helpers/alertUtil';
+
 import AlertDialog from '../alertDialog';
 import { AlertOptions } from './types';
-import { alertContainerRef } from 'src/helpers/alertUtil';
 
 const AlertContainer = () => {
   const [alertList, setAlertList] = useState<AlertOptions[]>([]);

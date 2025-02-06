@@ -8,6 +8,7 @@ import React from 'react';
 
 export type Props<E> = RadioGroupProps & {
   controlProps?: Partial<FormControlProps>;
+  radioControlProps?: Partial<FormControlProps>;
   labelProps?: Partial<InputLabelProps>;
   options: E[] | (() => Promise<E[]>);
   getItemLabel?: (e: E) => React.ReactNode;

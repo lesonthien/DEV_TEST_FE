@@ -1,6 +1,5 @@
-import React from 'react';
-
 import { Box } from '@mui/material';
+import React from 'react';
 
 const PublicLayout = ({ children }: { children: React.ReactNode }): JSX.Element => (
   <Box sx={{ position: 'relative', background: '#eeeeee' }}>

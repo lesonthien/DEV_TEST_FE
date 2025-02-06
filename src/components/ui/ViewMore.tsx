@@ -1,8 +1,8 @@
 import { Box } from '@mui/material';
-import React from 'react';
+import { Routes } from 'src/constants/route';
+
 import { Icon } from '../icons';
 import NextLink from '../material/NextLink';
-import { Routes } from 'src/constants/route';
 
 const ViewMore = () => {
   return (

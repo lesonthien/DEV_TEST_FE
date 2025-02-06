@@ -1,9 +1,8 @@
-import Box from '@mui/material/Box';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { Icon } from 'src/components/icons';
 import AutoComplete, { Props } from 'src/components/material/AutoComplete';
-import Spinner from 'src/components/material/Spinner';
+import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 import useListBranch from 'src/services/systemSettings/company/branch/getListBranch';
 import { Branch } from 'src/types/systemSettings/company';
 import { Role } from 'src/types/systemSettings/role';
@@ -13,11 +12,7 @@ const AutoCompleteBranchCompany = (props: Omit<Props<Branch>, 'options'> & { fac
   const { data, isFetching } = useListBranch({ limit: 100, page: 1, factNo: props.factNo });
 
   if (isFetching) {
-    return (
-      <Box display={'flex'} justifyContent={'center'}>
-        <Spinner />
-      </Box>
-    );
+    return <SpinnerCenter />;
   }
 
   return (

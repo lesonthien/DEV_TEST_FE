@@ -1,5 +1,5 @@
-import { UserProfileState, SET_USER_PROFILE } from './userProfileType';
 import { UserProfileAction } from './userProfileAction';
+import { SET_USER_PROFILE, UserProfileState } from './userProfileType';
 
 const initialState: UserProfileState = null;
 

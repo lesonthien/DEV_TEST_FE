@@ -2,25 +2,26 @@
 /* eslint-disable max-len */
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { appWithTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { SnackbarProvider } from 'notistack';
-import React, { FC } from 'react';
+import React from 'react';
 import { Provider } from 'react-redux';
 import 'src/assets/themes.scss';
+import AlertContainer from 'src/components/material/Alert/alertContainer';
 import PageLoading from 'src/components/PageLoading';
+import { queryClient } from 'src/config/reactQuery';
+import { Routes } from 'src/constants/route';
+import MainLayoutContainer from 'src/layout/MainLayout/MainLayout';
+import PublicLayout from 'src/layout/PublicLayout/PublicLayout';
 import getLocale, { useSetLocale } from 'src/libs/languageUtils';
 import { store } from 'src/redux/store';
 import themes from 'src/themes';
+
 import nextI18NextConfig from '../../next-i18next.config.js';
-import AlertContainer from 'src/components/material/Alert/alertContainer';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { queryClient } from 'src/config/reactQuery';
-import MainLayoutContainer from 'src/layout/MainLayout/MainLayout';
-import PublicLayout from 'src/layout/PublicLayout/PublicLayout';
-import { Routes } from 'src/constants/route';
 
 const locale = getLocale();
 

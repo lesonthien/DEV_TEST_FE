@@ -1,8 +1,8 @@
 import { Box, Paper, Typography } from '@mui/material';
+import dynamic from 'next/dynamic';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
 import { PADDING } from 'src/constants/grid';
-import dynamic from 'next/dynamic';
 const ChartNoSSR = dynamic(() => import('./Chart'), {
   ssr: false,
 });

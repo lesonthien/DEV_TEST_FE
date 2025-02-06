@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
+
 import { API, Actions, ActionsTypes, Breadcrumb, State } from './actions';
 import { BreadcrumbContext, CollapsibleContext } from './hooksContext';
 
@@ -47,7 +48,9 @@ export const LayoutContextProvider: React.FC<{
   return (
     <LayoutAPIContext.Provider value={actionContext}>
       <CollapsibleContext.Provider value={state.collapsible}>
-        <BreadcrumbContext.Provider value={state.breadcrumbs}>{children}</BreadcrumbContext.Provider>
+        <BreadcrumbContext.Provider value={state.breadcrumbs}>
+          {children}
+        </BreadcrumbContext.Provider>
       </CollapsibleContext.Provider>
     </LayoutAPIContext.Provider>
   );

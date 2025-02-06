@@ -48,7 +48,11 @@ export default {
 
   // MANAGEMENT TOUR
   // DESTINATION
-  GET_LIST_DESTINATION: '/tour-retail/destination-route',
+  MANAGEMENT_TOUR_GET_LIST_DESTINATION: '/tour-retail/destination-route',
   // TOUR
-  GET_LIST_TOUR: '/tour-retail/tour/combined-data',
+  MANAGEMENT_TOUR_GET_LIST_TOUR: '/tour-retail/tour/combined-data',
+  MANAGEMENT_TOUR_COPY_MOVE_TOUR: '/tour-retail/copy-move-tour',
+  MANAGEMENT_TOUR_GET_DETAIL_TOUR: '/tour-retail-detail/determine-selling-price/{tourId}',
+  MANAGEMENT_TOUR_GET_CUSTOMER_BOOK_TOUR: '/tour-retail-detail/customer-book-list/{tourId}}',
+  MANAGEMENT_TOUR_GET_CUSTOMER_ORDER_TOUR: '/tour-retail-detail/customer-order-list/{tourId}}',
 };

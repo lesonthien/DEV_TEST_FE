@@ -1,8 +1,8 @@
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { internalApiInstance } from 'src/providers/authProvider';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import endpoints from 'src/services/endpoints';
-import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 import { FilterTourRequest, Tour } from 'src/types/managementTour/tour';
+import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 
 export type Request = PagingDataRequest & FilterTourRequest;
 export type Response = {
@@ -12,7 +12,7 @@ export type Response = {
 export function getListTour(request: Request): Promise<Response> {
   return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
     params: {
-      url: endpoints.GET_LIST_TOUR,
+      url: endpoints.MANAGEMENT_TOUR_GET_LIST_TOUR,
       ...request,
     },
   });

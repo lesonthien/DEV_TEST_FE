@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useData, useLoading } from 'src/context/dataContext/hooksContext';
 import { useLimit } from 'src/context/filterContext/hooksContext';
 import { useAPIFilterContext } from 'src/context/filterContext/provider';
+
 import PagingTable from './PagingTable';
 
 export type PropsTable<T extends MRT_RowData> = MRT_TableOptions<T> & {
@@ -53,6 +54,7 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
     onSortingChange: setSorting as any,
     pageCount: Math.round(total / limit) + 1,
     ...props,
+
     state: {
       sorting,
       showProgressBars: isLoading,

@@ -1,9 +1,9 @@
-import React from 'react';
 import { Controller } from 'react-hook-form';
 import Checkbox from 'src/components/material/Checkbox';
+
 import { Props } from './types';
 
-const CheckGroupField = (props: Props) => {
+const CheckboxField = (props: Props) => {
   const { name, helperText, ...others } = props;
 
   return (
@@ -23,4 +23,4 @@ const CheckGroupField = (props: Props) => {
   );
 };
 
-export default CheckGroupField;
+export default CheckboxField;

@@ -1,5 +1,5 @@
-import { CartState, ADD_ITEM_TO_CART, DELETE_CART_ITEM, UPDATE_LIST_CART } from './cartType';
 import { CartAction } from './cartAction';
+import { ADD_ITEM_TO_CART, CartState, DELETE_CART_ITEM, UPDATE_LIST_CART } from './cartType';
 
 const initialState: CartState = {
   carts: [],

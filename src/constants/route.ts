@@ -52,4 +52,5 @@ export const Routes = {
   // MANAGEMENT TOUR
   MANAGEMENT_TOUR: '/management-tour',
   MANAGEMENT_TOUR_LIST: '/management-tour/tours',
+  MANAGEMENT_TOUR_DETAIL: '/management-tour/tours/:tourId',
 };

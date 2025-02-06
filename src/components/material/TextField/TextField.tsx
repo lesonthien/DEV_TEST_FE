@@ -1,9 +1,7 @@
-import React from 'react';
-
 import MaterialTextField from '@mui/material/TextField';
+import useTranslation from 'next-translate/useTranslation';
 
 import { Props } from './types';
-import useTranslation from 'next-translate/useTranslation';
 
 export const TextField = (props: Props) => {
   const { t } = useTranslation();

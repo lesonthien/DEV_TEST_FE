@@ -1,10 +1,11 @@
-import { internalApiInstance } from 'src/providers/authProvider';
-import endpoints from '../endpoints';
-import { useCallback, useState } from 'react';
 import useTranslation from 'next-translate/useTranslation';
-import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { useRouter } from 'next/router';
+import { useCallback, useState } from 'react';
+import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { Routes } from 'src/constants/route';
+import { internalApiInstance } from 'src/providers/authProvider';
+
+import endpoints from '../endpoints';
 
 export type RequestLogout = {};
 

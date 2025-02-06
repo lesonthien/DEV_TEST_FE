@@ -1,8 +1,6 @@
 /* eslint-disable max-len */
-import React from 'react';
-
-import { SvgIcon, SvgIconProps } from '@mui/material';
 import PlusOne from '@mui/icons-material/Add';
+import { SvgIcon, SvgIconProps } from '@mui/material';
 
 export const Plus = (props: SvgIconProps): JSX.Element => (
   <SvgIcon {...props}>

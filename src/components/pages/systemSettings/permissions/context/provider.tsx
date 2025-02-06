@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
+import { ScreenRecord } from 'src/types/systemSettings/screen';
+
 import { API, Actions, ActionsTypes, State } from './actions';
 import { SelectedScreenContext } from './hooksContext';
-import { ScreenRecord } from 'src/types/systemSettings/screen';
 
 const initialState: State = {
   selectedScreen: undefined,

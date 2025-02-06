@@ -1,11 +1,10 @@
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import FormHelperText from '../FormHelperText';
-import TextField from '../TextField';
-
-import { Props } from './types';
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DATE_TIME_FORMAT_FIELD } from 'src/constants/date';
+
+import FormHelperText from '../FormHelperText';
+import { Props } from './types';
 export * from './types';
 
 const DatePickerComponent = <TDate extends unknown>(props: Props<TDate>) => {

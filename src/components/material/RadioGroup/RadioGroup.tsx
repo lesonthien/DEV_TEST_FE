@@ -5,7 +5,8 @@ import {
   Radio,
   RadioGroup as RadioControl,
 } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+
 import FormHelperText from '../FormHelperText';
 import { Props } from './types';
 
@@ -36,7 +37,7 @@ const RadioGroup = <E extends unknown = string | number>(props: Props<E>) => {
   return (
     <FormControl fullWidth error={!!error} {...controlProps}>
       <FormLabel {...labelProps}>{label}</FormLabel>
-      <RadioControl {...others}>
+      <RadioControl {...others} {...others.radioControlProps}>
         {itemList.map((item) => {
           const keyValue = getItemValue(item);
           return (

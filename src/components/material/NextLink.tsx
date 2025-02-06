@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
-import Link, { LinkProps } from 'next/link';
 import { Box, SxProps } from '@mui/material';
+import Link, { LinkProps } from 'next/link';
+import React, { FC } from 'react';
 
 export type Props = LinkProps & {
   children: React.ReactNode;

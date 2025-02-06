@@ -1,9 +1,10 @@
+import { Box, Tabs, Typography } from '@mui/material';
+import Tab from '@mui/material/Tab';
 import React from 'react';
+import variables from 'src/themes/variables';
+
 import TabPanel from './components/tabPanel';
 import { Props } from './types';
-import Tab from '@mui/material/Tab';
-import { Box, Paper, Tabs, Typography } from '@mui/material';
-import variables from 'src/themes/variables';
 
 const ScrollableTabs = (props: Props) => {
   const { tabs, activeTab = 0, onChangeTab = () => {}, tabProps } = props;

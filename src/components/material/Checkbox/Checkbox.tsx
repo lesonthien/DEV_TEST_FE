@@ -1,12 +1,12 @@
 import {
-  Checkbox as MaterialCheckbox,
   FormControl,
   FormControlLabel,
+  Checkbox as MaterialCheckbox,
   Typography,
 } from '@mui/material';
-import React from 'react';
-import { Props } from './types';
+
 import FormHelperText from '../FormHelperText';
+import { Props } from './types';
 
 export default function Checkbox(props: Props) {
   const { label, checked, onChange, onBlur, error, helperText, ...others } = props;
@@ -21,7 +21,7 @@ export default function Checkbox(props: Props) {
             onBlur={onBlur}
             {...others}
             color='primary'
-            sx={{ position: 'absolute', top: 0, zIndex: 10000 }}
+            sx={{ position: 'absolute', top: 1.5, zIndex: 10000 }}
           />
         }
         label={<Typography sx={{ mt: '12px', ml: 5 }}>{label}</Typography>}

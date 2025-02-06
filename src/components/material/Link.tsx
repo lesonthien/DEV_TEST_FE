@@ -1,7 +1,7 @@
-import React, { FC } from 'react';
-import NextLink, { LinkProps } from 'next/link';
-import { SxProps } from '@mui/system';
 import { Theme } from '@mui/material';
+import { SxProps } from '@mui/system';
+import NextLink, { LinkProps } from 'next/link';
+import React, { FC } from 'react';
 
 const StyledLink: FC<
   LinkProps & {

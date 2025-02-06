@@ -1,6 +1,6 @@
 import { Avatar, Box, Typography } from '@mui/material';
 import { Icon } from 'src/components/icons';
-import Spinner from 'src/components/material/Spinner';
+import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 import { useCollapsible } from 'src/context/layoutContext/hooksContext';
 import { useProfileContext } from 'src/context/profileContext/hooksContext';
 
@@ -9,11 +9,7 @@ function ProfileView() {
   const { profile } = useProfileContext();
 
   if (!profile) {
-    return (
-      <Box display='flex' alignItems='center'>
-        <Spinner size='24px' />
-      </Box>
-    );
+    return <SpinnerCenter />;
   }
 
   return (

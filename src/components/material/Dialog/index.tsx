@@ -1,10 +1,10 @@
-import React, { FC, ReactNode } from 'react';
 import DialogMaterial, { DialogProps } from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import React, { FC, ReactNode } from 'react';
 import { Icon } from 'src/components/icons';
 
 export type Props = Omit<DialogProps, 'title'> & {

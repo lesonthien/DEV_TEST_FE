@@ -1,5 +1,5 @@
-import React from 'react';
 import { Box } from '@mui/material';
+
 import Spinner from '../material/Spinner';
 
 const OverlayBox = ({ show }: { show: boolean }) => {
