@@ -3,7 +3,7 @@ import useTranslation from 'next-translate/useTranslation';
 import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
-import CreateDeptPage from 'src/components/pages/basicData/department/CreateDept';
+import CreateBankPage from 'src/components/pages/basicData/bank/CreateBank';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import { ModuleContextProvider } from 'src/context/moduleContext/provider';
@@ -14,7 +14,10 @@ const Page = () => {
   const { onSetBreadcrum } = useLayoutAPI();
 
   useEffect(() => {
-    onSetBreadcrum([{ label: 'Bank', link: Routes.BASIC_DATA_BANK_CREATE }, { label: 'Create' }]);
+    onSetBreadcrum([
+      { label: 'Basic Data - List Bank', link: Routes.BASIC_DATA_BANK },
+      { label: 'Create' },
+    ]);
   }, [onSetBreadcrum]);
 
   return (
@@ -25,7 +28,7 @@ const Page = () => {
       <ModuleContextProvider module={ScreenName.BASIC_DATA_BANK}>
         <Box display='grid' justifyContent='center'>
           <Box width={600}>
-            <CreateDeptPage />
+            <CreateBankPage />
           </Box>
         </Box>
       </ModuleContextProvider>

@@ -1,27 +1,29 @@
 import { Box, Paper, Typography } from '@mui/material';
-import { isArray } from 'lodash';
 import useTranslation from 'next-translate/useTranslation';
-import { useRouter } from 'next/router';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
 import FormTextField from 'src/components/material/form/FormTextField';
-import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
-import useCreateCountry from 'src/services/basicData/country/createCountry';
 
-import { CreateCountryFormRequest } from './types';
+import { EditorCountryFormRequest } from './types';
 import { validation } from './validation';
 
-export default function CreateCountryPage() {
-  const router = useRouter();
-  const { enqueueSnackbar } = useSnackbar();
+export default function EditorCountryForm({
+  onSubmit,
+  loading,
+  buttonLabel,
+}: {
+  onSubmit(values: EditorCountryFormRequest): void;
+  loading: boolean;
+  buttonLabel: string;
+}) {
   const { t } = useTranslation();
 
   const resolver = useYupValidationResolver(validation);
-  const methods = useForm<CreateCountryFormRequest>({
+  const methods = useForm<EditorCountryFormRequest>({
     resolver,
     defaultValues: {
       id: '',
@@ -33,36 +35,11 @@ export default function CreateCountryPage() {
     },
   });
 
-  const { mutateAsync, status } = useCreateCountry();
-
   const handleSubmit = useCallback(
-    (values: CreateCountryFormRequest) => {
-      mutateAsync({
-        id: values.id,
-        vietNamName: values.vietNamName,
-        englishName: values.englishName,
-        chineseName: values.chineseName,
-        userUpdate: values.userUpdate,
-        timeUpdate: values.timeUpdate,
-      })
-        .then(() => {
-          enqueueSnackbar('Create Country success!', { variant: 'success' });
-        })
-        .catch((error) => {
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
-              enqueueSnackbar(item, {
-                variant: 'error',
-              });
-            });
-            return;
-          }
-          enqueueSnackbar('Create Country failed!', {
-            variant: 'error',
-          });
-        });
+    (values: EditorCountryFormRequest) => {
+      onSubmit(values);
     },
-    [enqueueSnackbar, mutateAsync],
+    [onSubmit],
   );
 
   return (
@@ -113,11 +90,11 @@ export default function CreateCountryPage() {
 
             <Box mt={2}>
               <Button
-                label={t('Create')}
+                label={buttonLabel}
                 fullWidth
                 type='submit'
                 onClick={methods.handleSubmit(handleSubmit)}
-                loading={status === 'pending'}
+                loading={loading}
               />
             </Box>
           </FormProvider>

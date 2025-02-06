@@ -13,21 +13,12 @@ import useColumns from './columns';
 const TableData = () => {
   const { columns } = useColumns();
   const { rows: data } = useData();
-  const hasUpdatePermission = ActionEnum.UPDATE;
-  const hasDeletePermission = ActionEnum.DELETE;
-  const results = hasUpdatePermission || hasDeletePermission ? true : false;
+
   return (
     <Table
       columns={columns}
       data={data}
-      initialState={{ columnVisibility: { factNo: false, Actions: results } }}
-      muiTableProps={{
-        sx: {
-          '& .MuiTableCell-root': { border: '1px solid #ccc' }, // Thêm border cho toàn bộ bảng
-        },
-      }}
       renderTopToolbarCustomActions={() => (
-        // Thêm button vào header
         <Box p={PADDING}>
           <CheckinPermission actions={[ActionEnum.CREATE]}>
             <Link href={Routes.BASIC_DATA_BANK_CREATE}>

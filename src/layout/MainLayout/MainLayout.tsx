@@ -44,6 +44,7 @@ function ResponsiveDrawer(props: Props) {
       showDivider: true,
       icon: <Icon name='settings' />,
       title: t('menu.system_setting'),
+      route: Routes.SYSTEM_SETTINGS,
       subItems: [
         {
           icon: <Icon name='account' />,
@@ -93,6 +94,7 @@ function ResponsiveDrawer(props: Props) {
     {
       showDivider: true,
       icon: <Icon name='settings' />,
+      route: Routes.BASIC_DATA,
       title: t('menu.basic_data'),
       subItems: [
         {
@@ -150,6 +152,7 @@ function ResponsiveDrawer(props: Props) {
       showDivider: true,
       icon: <Icon name='settings' />,
       title: t('Manage Tour'),
+      route: Routes.MANAGEMENT_TOUR,
       subItems: [
         {
           icon: <Icon name='account' />,

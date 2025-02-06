@@ -2,7 +2,7 @@ export const Routes = {
   SIGN_IN: '/sign-in',
   FORGOT_PASSWORD: '/forgot-password',
   PROFILE: '/profile',
-  HOME: '/',
+  HOME: '/dashboard',
 
   // SYSTEM SETTING ROUTE
   SYSTEM_SETTINGS: '/system-settings',
@@ -31,6 +31,7 @@ export const Routes = {
   // BANK
   BASIC_DATA_BANK: '/basic-data/bank',
   BASIC_DATA_BANK_CREATE: '/basic-data/bank/create',
+  BASIC_DATA_BANK_UPDATE: '/basic-data/bank/{id}',
 
   // MARKET
   BASIC_DATA_MARKET: '/basic-data/regional-market',
