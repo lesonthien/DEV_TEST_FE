@@ -13,12 +13,12 @@ const TourDetailPage = () => {
   const params = useParams();
   const { data } = useDetailTour({ tourId: params.tourId as string });
 
-  if (!data[0]) {
+  if (!data) {
     return <SpinnerCenter />;
   }
 
   return (
-    <TourDetailContextProvider tourDetail={data[0]}>
+    <TourDetailContextProvider tourDetail={data}>
       <Box>
         <Grid container spacing={SPACING}>
           <Grid item md={3}>

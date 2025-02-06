@@ -3,14 +3,13 @@ import { formatString } from 'src/libs/utils';
 import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
 import { Tour } from 'src/types/managementTour/tour';
-import { PagingDataResponse } from 'src/types/paging';
 
 export type Request = {
   tourId: string;
 };
 
 export type Response = {
-  data: PagingDataResponse<Tour>;
+  data: Tour;
 };
 
 export function getDetailTour(request: Request): Promise<Response> {
@@ -28,8 +27,7 @@ const useDetailTour = (request: Request) => {
     queryFn: () => getDetailTour(request),
   });
   return {
-    data: data?.data.rows || [],
-    total: data?.data.total || 0,
+    data: data?.data,
     ...others,
   };
 };
