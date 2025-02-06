@@ -1,0 +1,151 @@
+import { Box, Grid } from '@mui/material';
+import useTranslation from 'next-translate/useTranslation';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import Button from 'src/components/material/Button';
+import AutoCompleteField from 'src/components/material/form/AutoCompleteField';
+import CheckboxField from 'src/components/material/form/CheckboxField';
+import DateField from 'src/components/material/form/DateField';
+import FormTextField from 'src/components/material/form/FormTextField';
+import RadioGroupField from 'src/components/material/form/RadioGroupField';
+import { SPACING } from 'src/constants/grid';
+import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
+import { tourStatusOptions, tourTransportOptions } from 'src/types/managementTour/tour';
+
+import { TourSettingsFormType } from './types';
+import { validation } from './validation';
+
+export default function TourSettingsForm() {
+  const { t } = useTranslation();
+
+  const resolver = useYupValidationResolver(validation);
+  const methods = useForm<TourSettingsFormType>({
+    resolver,
+    defaultValues: {
+      returnDate: new Date(),
+      startDate: new Date(),
+    },
+  });
+
+  const handleSubmit = useCallback((values: TourSettingsFormType) => {
+    console.log(values);
+  }, []);
+
+  return (
+    <Box>
+      <Box mt={2} component='form'>
+        <FormProvider {...methods}>
+          <Grid container spacing={SPACING}>
+            <Grid item md={6}>
+              <Grid container spacing={SPACING}>
+                <Grid item md={12}>
+                  <RadioGroupField
+                    label='Trạng thái'
+                    radioControlProps={{
+                      sx: {
+                        flexWrap: 'wrap',
+                        flexDirection: 'row',
+                      },
+                    }}
+                    options={tourStatusOptions}
+                    name='tourStatus'
+                    getItemLabel={(item) => item.label}
+                    getItemValue={(item) => item.value}
+                  />
+                </Grid>
+                <Grid item md={12}>
+                  <RadioGroupField
+                    label='Vận chuyển'
+                    radioControlProps={{
+                      sx: {
+                        flexWrap: 'wrap',
+                        flexDirection: 'row',
+                      },
+                    }}
+                    options={tourTransportOptions}
+                    name='transportType'
+                    getItemLabel={(item) => item.label}
+                    getItemValue={(item) => item.value}
+                  />
+                </Grid>
+                <Grid item md={6}>
+                  <FormTextField label='Tour code' name='tourCode' />
+                </Grid>
+                <Grid item md={6}>
+                  <FormTextField label='Tuyến' name='route' />
+                </Grid>
+                <Grid item md={12}>
+                  <FormTextField rows={3} multiline label='Ghi chú' name='noted' />
+                </Grid>
+                <Grid item md={6}>
+                  <DateField label='Ngày đi' name='startDate' />
+                </Grid>
+                <Grid item md={6}>
+                  <FormTextField label='Code đi' name='tripCode' />
+                </Grid>
+
+                <Grid item md={6}>
+                  <DateField label='Ngày về' name='returnDate' />
+                </Grid>
+                <Grid item md={6}>
+                  <FormTextField label='Code về' name='returnTripCode' />
+                </Grid>
+
+                <Grid item md={6}>
+                  <DateField label='Hạn bán tour' name='expiryDateSellTour' />
+                </Grid>
+
+                <Grid item md={6}>
+                  <FormTextField type='number' label='Số ngày' name='numberDate' />
+                </Grid>
+                <Grid item md={6}>
+                  <CheckboxField label='Cho phép đại lý bán vé' name='isAgentAllowedToSell' />
+                </Grid>
+                <Grid item md={6}>
+                  <CheckboxField label='Cho phép chọn ghế' name='isSeatSelectionEnabled' />
+                </Grid>
+                <Grid item md={6}>
+                  <FormTextField
+                    type='number'
+                    label='Tổng vé đại lý được bán'
+                    name='totalAgentTicketsAvailable'
+                  />
+                </Grid>
+
+                <Grid item md={6}>
+                  <FormTextField type='number' label='Tổng vé' name='totalTicket' />
+                </Grid>
+                <Grid item md={6}>
+                  <AutoCompleteField
+                    name='primaryGuide'
+                    options={[]}
+                    getItemLabel={(item) => item}
+                    label='Hướng dẫn viên 1'
+                  />
+                </Grid>
+                <Grid item md={6}>
+                  <AutoCompleteField
+                    name='secondaryGuide'
+                    options={[]}
+                    getItemLabel={(item) => item}
+                    label='Hướng dẫn viên 2'
+                  />
+                </Grid>
+              </Grid>
+            </Grid>
+            <Grid item md={6}></Grid>
+          </Grid>
+
+          <Box mt={2}>
+            <Button
+              label={t('common:save')}
+              fullWidth
+              type='submit'
+              onClick={methods.handleSubmit(handleSubmit)}
+            />
+          </Box>
+        </FormProvider>
+      </Box>
+    </Box>
+  );
+}

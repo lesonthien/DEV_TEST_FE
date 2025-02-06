@@ -37,7 +37,7 @@ const RadioGroup = <E extends unknown = string | number>(props: Props<E>) => {
   return (
     <FormControl fullWidth error={!!error} {...controlProps}>
       <FormLabel {...labelProps}>{label}</FormLabel>
-      <RadioControl {...others}>
+      <RadioControl {...others} {...others.radioControlProps}>
         {itemList.map((item) => {
           const keyValue = getItemValue(item);
           return (
