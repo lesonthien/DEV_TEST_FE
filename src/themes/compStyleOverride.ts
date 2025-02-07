@@ -231,7 +231,7 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
           lineHeight: 1,
           textTransform: 'none',
           fontSize: '1rem',
-          padding: '12px 16px',
+          padding: '12px 32px',
         },
         endIcon: {
           marginLeft: 12,
@@ -314,7 +314,6 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
         },
         sizeSmall: {
           borderRadius: variables.borderRadius,
-          padding: 10,
         },
 
         containedError: {

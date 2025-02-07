@@ -3,7 +3,6 @@ import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
 
 export type RequestCreateBank = {
-  factNo: string;
   id: string;
   name: string;
   use: string;

@@ -10,12 +10,12 @@ import TableData from './components/TableData';
 type Props = {};
 
 const ListBankPage = (props: Props) => {
-  const { onUpdateData, onUpdateLoading } = useAPIDataContext();
+  const { onUpdateData, onUpdateLoading, onSetFunctionRefreshData } = useAPIDataContext();
   const page = usePage();
   const limit = useLimit();
   const sort = useSort();
 
-  const { data, isFetching, total } = useListBank({
+  const { data, isFetching, total, refetch } = useListBank({
     limit: limit,
     page: page,
     keySort: sort?.field,
@@ -24,9 +24,10 @@ const ListBankPage = (props: Props) => {
   useEffect(() => {
     if (data) {
       onUpdateData({ rows: data, total });
+      onSetFunctionRefreshData(refetch);
     }
     onUpdateLoading(isFetching);
-  }, [data, isFetching, onUpdateData, onUpdateLoading, total]);
+  }, [data, isFetching, onSetFunctionRefreshData, onUpdateData, onUpdateLoading, refetch, total]);
 
   return (
     <Box display='grid' gap={SPACING.md}>

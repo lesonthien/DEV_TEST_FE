@@ -23,7 +23,7 @@ export default function EditorBankForm({
   loading: boolean;
   title: string;
   buttonLalel: string;
-  defaultValues: EditorBankFormRequest;
+  defaultValues?: EditorBankFormRequest;
 }) {
   const { t } = useTranslation();
 

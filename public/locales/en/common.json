@@ -90,5 +90,6 @@
   },
   "amount": "Amount",
   "username": "User Name",
-  "role": "Role"
+  "role": "Role",
+  "ok": "Ok"
 }

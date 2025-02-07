@@ -79,7 +79,7 @@ const AlertDialog = (props: Props) => {
     >
       {description && <Box sx={{ padding: 0, textAlign: 'center' }}>{description}</Box>}
 
-      {!!content && <Box mb={{ xs: 2, md: 4 }}>{content}</Box>}
+      {!!content && <Box>{content}</Box>}
 
       {!!errorMsg && <FormHelperText error>{errorMsg}</FormHelperText>}
     </Dialog>

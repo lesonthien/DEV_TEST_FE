@@ -43,7 +43,7 @@ export default {
   BASIC_DATA_GET_LIST_BANK: '/basic-data/bank',
   BASIC_DATA_CREATE_BANK: '/basic-data/bank',
   BASIC_DATA_UPDATE_BANK: '/basic-data/bank/{id}',
-  BASIC_DATA_DELETE_BANK: '/basic-data/bank',
+  BASIC_DATA_DELETE_BANK: '/basic-data/bank/{id}',
   BASIC_DATA_GET_DETAIL_BANK: '/basic-data/bank/{id}',
 
   // MARKET

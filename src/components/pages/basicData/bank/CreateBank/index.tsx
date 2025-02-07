@@ -16,10 +16,9 @@ export default function CreateBankPage() {
   const handleSubmit = useCallback(
     (values: EditorBankFormRequest) => {
       mutateAsync({
-        factNo: values.factNo,
         id: values.id,
         name: values.name,
-        use: values.use,
+        use: values.use ? '1' : '0',
         dateStop: new Date().toISOString(),
       })
         .then(() => {

@@ -1,4 +1,4 @@
-import { DialogProps } from '@material-ui/core';
+import { DialogProps } from '@mui/material/Dialog';
 
 export enum AlertAction {
   CANCEL = 0,
