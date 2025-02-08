@@ -141,7 +141,7 @@ function ResponsiveDrawer(props: Props) {
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.BASIC_DATA_DEPARTMENT,
+          route: Routes.BASIC_DATA_DESTICATION_ROUTE,
           module: ScreenName.BASIC_DATA_DESTINATION_ROUTE,
           title: t('menu.destination_route'),
         },

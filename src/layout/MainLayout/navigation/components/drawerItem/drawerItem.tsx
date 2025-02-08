@@ -162,6 +162,7 @@ export default function DrawerItem(props: DrawerItemProps) {
             disablePadding
             sx={{
               marginLeft: 2,
+              mt: 0.5,
             }}
           >
             {subItems.map((it) => (

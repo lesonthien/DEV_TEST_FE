@@ -49,6 +49,9 @@ export const Routes = {
   BASIC_DATA_SOURCE: '/basic-data/source',
   BASIC_DATA_SOURCE_CREATE: '/basic-data/source/create',
 
+  // CUSTOMER SOURCE
+  BASIC_DATA_DESTICATION_ROUTE: '/basic-data/destination-route',
+
   // MANAGEMENT TOUR
   MANAGEMENT_TOUR: '/management-tour',
   MANAGEMENT_TOUR_LIST: '/management-tour/tours',
