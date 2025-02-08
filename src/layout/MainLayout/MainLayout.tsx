@@ -160,6 +160,12 @@ function ResponsiveDrawer(props: Props) {
           title: t('Tour List'),
           module: ScreenName.MANAGEMENT_TOUR_LIST,
         },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.MANAGEMENT_TOUR_BANK_PAYMENT_INFORMATION,
+          title: t('Bank Payment'),
+          module: ScreenName.MANAGEMENT_TOUR_BANK_PAYMENT_INFORMATION,
+        },
       ],
       module: ScreenName.BASIC_DATA,
     },
