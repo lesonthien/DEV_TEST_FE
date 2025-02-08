@@ -6,6 +6,7 @@ import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksConte
 import { useListCustomerOrderTour } from 'src/services/managementTour/tour/getListCustomerOrderTour';
 
 import useColumns from './columns';
+import ActionHeader from './components/ActionHeader';
 
 const CustomerOrderTable = ({ name }: { name: string }) => {
   const page = usePage();
@@ -36,11 +37,11 @@ const CustomerOrderTable = ({ name }: { name: string }) => {
     <Table
       data={data}
       columns={columns}
-      enableTopToolbar={false}
       muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 310px)' } }}
       state={{
         density: 'compact',
       }}
+      renderTopToolbarCustomActions={() => <ActionHeader />}
     />
   );
 };

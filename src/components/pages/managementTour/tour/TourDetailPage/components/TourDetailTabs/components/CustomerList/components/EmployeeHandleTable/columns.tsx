@@ -41,33 +41,3 @@ const useColumns = () => {
 };
 
 export default useColumns;
-
-const data = [
-  {
-    groupId: 123,
-    status: 'Giữ chỗ',
-    paymentStatus: 'Đã Thanh toán',
-    employee: {
-      fullName: 'Nguyễn văn a',
-      userId: '123',
-    },
-  },
-  {
-    groupId: 123,
-    status: 'Giữ chỗ',
-    paymentStatus: 'Đã Thanh toán',
-    employee: {
-      fullName: 'Nguyễn văn a',
-      userId: '123',
-    },
-  },
-  {
-    groupId: 123,
-    status: 'Giữ chỗ',
-    paymentStatus: 'Đã Thanh toán',
-    employee: {
-      fullName: 'Nguyễn văn a',
-      userId: '123',
-    },
-  },
-];

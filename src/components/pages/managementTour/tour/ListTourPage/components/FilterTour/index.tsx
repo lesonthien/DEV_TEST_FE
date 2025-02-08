@@ -2,7 +2,7 @@ import { Box, Grid, Paper, Typography } from '@mui/material';
 import { endOfMonth, startOfMonth } from 'date-fns';
 import useTranslation from 'next-translate/useTranslation';
 import { FormProvider, useForm } from 'react-hook-form';
-import DateField from 'src/components/material/form/DateField';
+import DateField from 'src/components/material/form/DateInputField';
 import DropdownField from 'src/components/material/form/DropdownField';
 import FormTextField from 'src/components/material/form/FormTextField';
 import { PADDING, SPACING } from 'src/constants/grid';

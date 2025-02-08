@@ -4,7 +4,7 @@ import DatePicker from 'src/components/material/DatePicker';
 
 import { Props } from './types';
 
-const DateField = <E extends unknown>(props: Props<E>) => {
+const DateInputField = <E extends unknown>(props: Props<E>) => {
   const { name, helperText, ...others } = props;
 
   return (
@@ -28,4 +28,4 @@ const DateField = <E extends unknown>(props: Props<E>) => {
   );
 };
 
-export default DateField;
+export default DateInputField;

@@ -7,12 +7,12 @@ import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksConte
 import { FilterContextProvider } from 'src/context/filterContext/provider';
 import { useListCustomerBookTour } from 'src/services/managementTour/tour/getListCustomerBookTour';
 
-import CustomerOrderTable from '../CustomerOrderTable';
 import useColumns from './columns';
+import CustomerOrderTable from './components/CustomerOrderTable';
 
 const CustomerOrderTableMemo = React.memo(CustomerOrderTable);
 
-const CustomerBookTable = () => {
+const EmployeeHandleTable = () => {
   const page = usePage();
   const limit = useLimit();
   const sort = useSort();
@@ -70,4 +70,4 @@ const CustomerBookTable = () => {
   );
 };
 
-export default CustomerBookTable;
+export default EmployeeHandleTable;

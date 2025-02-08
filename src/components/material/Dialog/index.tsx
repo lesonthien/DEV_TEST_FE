@@ -37,7 +37,7 @@ const Dialog: FC<Props> = ({
         </DialogTitle>
       )}
 
-      <DialogContent>{children}</DialogContent>
+      <DialogContent sx={{ p: 0 }}>{children}</DialogContent>
 
       {footer && <DialogActions sx={{ padding: '0px 40px 24px 40px' }}>{footer}</DialogActions>}
     </DialogMaterial>

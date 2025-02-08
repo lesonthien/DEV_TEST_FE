@@ -21,33 +21,41 @@ const TextInfor = ({ left, right }: { left: React.ReactNode; right: React.ReactN
   );
 };
 
+export const TourDetailInfor = () => {
+  const data = useTourDetailContext();
+
+  return (
+    <ContentTabView headertext='Thông tin tour'>
+      <Box display='grid' gap={SPACING}>
+        <Box display='grid' gap={0.5}>
+          <TextInfor left='Tuyến' right={data.routeId} />
+          <TextInfor left='Hành trình' right={data.note} />
+          <TextInfor left='Tour Code' right={data.tourCode} />
+        </Box>
+
+        <Divider />
+
+        <Box display='grid' gap={0.5}>
+          <TextInfor left='Tổng số vé đoàn' right='20 (khách)' />
+
+          <Box>
+            <Checkbox label='Cho phép khách chọn ghế' checked />
+          </Box>
+
+          <TextInfor left='Ngày hết hạn bán vé' right={data.expiryDate} />
+          <TextInfor left='Ghi chú' right='Note' />
+        </Box>
+      </Box>
+    </ContentTabView>
+  );
+};
+
 const TourDetailInformation = () => {
   const data = useTourDetailContext();
 
   return (
     <Box display='grid' gap={SPACING}>
-      <ContentTabView headertext='Thông tin tour'>
-        <Box display='grid' gap={SPACING}>
-          <Box display='grid' gap={0.5}>
-            <TextInfor left='Tuyến' right={data.routeId} />
-            <TextInfor left='Hành trình' right={data.note} />
-            <TextInfor left='Tour Code' right={data.tourCode} />
-          </Box>
-
-          <Divider />
-
-          <Box display='grid' gap={0.5}>
-            <TextInfor left='Tổng số vé đoàn' right='20 (khách)' />
-
-            <Box>
-              <Checkbox label='Cho phép khách chọn ghế' checked />
-            </Box>
-
-            <TextInfor left='Ngày hết hạn bán vé' right={data.expiryDate} />
-            <TextInfor left='Ghi chú' right='Note' />
-          </Box>
-        </Box>
-      </ContentTabView>
+      <TourDetailInfor />
 
       <ContentTabView headertext='Phương tiện vận chuyển' padding={0}>
         <Box display='grid' gap={SPACING}>

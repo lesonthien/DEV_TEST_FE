@@ -16,7 +16,7 @@ const DatePickerComponent = <TDate extends unknown>(props: Props<TDate>) => {
         onChange={onChange}
         value={value}
         disablePast={error}
-        sx={{ width: '100%' }}
+        sx={{ width: '100%', marginBottom: '0px' }}
         format={DATE_TIME_FORMAT_FIELD}
         slotProps={{
           field: {

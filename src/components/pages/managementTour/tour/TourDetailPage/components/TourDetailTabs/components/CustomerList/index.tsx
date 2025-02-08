@@ -1,11 +1,11 @@
 import { DataContextProvider } from 'src/context/dataContext/provider';
 
-import CustomerBookTable from './components/CustomerBookTable';
+import EmployeeHandleTable from './components/EmployeeHandleTable';
 
 const CustomerList = () => {
   return (
     <DataContextProvider key='customer-data'>
-      <CustomerBookTable />
+      <EmployeeHandleTable />
     </DataContextProvider>
   );
 };
