@@ -1,11 +1,11 @@
 import { Box, Paper, Typography } from '@mui/material';
 import { isArray } from 'lodash';
 import useTranslation from 'next-translate/useTranslation';
-import { useRouter } from 'next/router';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Icon } from 'src/components/icons';
 import Button from 'src/components/material/Button';
+import CheckboxField from 'src/components/material/form/CheckboxField';
 import FormTextField from 'src/components/material/form/FormTextField';
 import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { SPACING } from 'src/constants/grid';
@@ -16,7 +16,6 @@ import { CreateDeptFormRequest } from './types';
 import { validation } from './validation';
 
 export default function CreateDeptPage() {
-  const router = useRouter();
   const { mutateAsync, status } = useCreateDept();
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslation();
@@ -24,37 +23,39 @@ export default function CreateDeptPage() {
   const resolver = useYupValidationResolver(validation);
   const methods = useForm<CreateDeptFormRequest>({
     resolver,
+    defaultValues: {
+      use: '0',
+      timeUpdate: new Date().toISOString(),
+      dateStop: '',
+    },
   });
 
-  const handleSubmit = useCallback(
+  const { watch, setValue, handleSubmit, control } = methods;
+
+  useEffect(() => {
+    const useValue = watch('use');
+    if (useValue === '1') {
+      setValue('dateStop', new Date().toISOString());
+    } else {
+      setValue('dateStop', '');
+    }
+  }, [setValue, watch]);
+
+  const handleFormSubmit = useCallback(
     (values: CreateDeptFormRequest) => {
-      mutateAsync({
-        id: values.id,
-        deptName: values.deptName,
-        factNo: values.factNo,
-        branchNo: values.branchNo,
-        use: values.use,
-        dateStop: new Date().toISOString(),
-        userUpdate: values.userUpdate,
-        timeUpdate: values.timeUpdate,
-        manager: values.manager,
-      })
-        .then((res) => {
+      mutateAsync(values)
+        .then(() => {
           enqueueSnackbar('Create dept success!', { variant: 'success' });
         })
         .catch((error) => {
           console.log('Error response:', error.response);
           if (isArray(error.response.data.message)) {
             error.response.data.message.forEach((item: string) => {
-              enqueueSnackbar(item, {
-                variant: 'error',
-              });
+              enqueueSnackbar(item, { variant: 'error' });
             });
             return;
           }
-          enqueueSnackbar('Create dept failed!', {
-            variant: 'error',
-          });
+          enqueueSnackbar('Create dept failed!', { variant: 'error' });
         });
     },
     [enqueueSnackbar, mutateAsync],
@@ -81,43 +82,37 @@ export default function CreateDeptPage() {
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
 
-              <FormTextField
-                name='use'
-                label={t('Use')}
-                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
-              />
-              <FormTextField
-                name='dateStop'
-                label={t('Date Stop')}
-                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
-              />
+              <CheckboxField name='use' label={t('Use')} />
+
+              <FormTextField name='dateStop' label={t('Date Stop')} disabled />
+
               <FormTextField
                 name='factNo'
                 label={t('Fact No')}
+                sx={{ display: 'none' }}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
+
               <FormTextField
                 name='userUpdate'
                 label={t('User Update')}
+                disabled
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
-              <FormTextField
-                name='timeUpdate'
-                label={t('Time Update')}
-                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
-              />
+
+              <FormTextField name='timeUpdate' label={t('Time Update')} disabled />
 
               <FormTextField
                 name='branchNo'
                 label={t('Branch Id')}
+                sx={{ display: 'none' }}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
-
-              {/* <AutoCompleteRoleField name='role' /> */}
 
               <FormTextField
                 name='manager'
                 label={t('Manager')}
+                sx={{ display: 'none' }}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
             </Box>
@@ -127,7 +122,7 @@ export default function CreateDeptPage() {
                 label={t('Create')}
                 fullWidth
                 type='submit'
-                onClick={methods.handleSubmit(handleSubmit)}
+                onClick={handleSubmit(handleFormSubmit)}
                 loading={status === 'pending'}
               />
             </Box>

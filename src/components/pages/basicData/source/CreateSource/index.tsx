@@ -10,45 +10,38 @@ import FormTextField from 'src/components/material/form/FormTextField';
 import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
-import useCreateCountry from 'src/services/basicData/country/createCountry';
+import useCreateCustomerSource from 'src/services/basicData/customerSource/createCustomerSource';
 
-import { CreateCountryFormRequest } from './types';
+import { CreateSourceFormRequest } from './types';
 import { validation } from './validation';
 
-export default function CreateCountryPage() {
+export default function CreateCustomerSourcePage() {
   const router = useRouter();
+  const { mutateAsync, status } = useCreateCustomerSource();
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslation();
 
   const resolver = useYupValidationResolver(validation);
-  const methods = useForm<CreateCountryFormRequest>({
+  const methods = useForm<CreateSourceFormRequest>({
     resolver,
-    defaultValues: {
-      id: '',
-      vietNamName: '',
-      englishName: '',
-      chineseName: '',
-      userUpdate: '',
-      timeUpdate: '',
-    },
   });
 
-  const { mutateAsync, status } = useCreateCountry();
-
   const handleSubmit = useCallback(
-    (values: CreateCountryFormRequest) => {
+    (values: CreateSourceFormRequest) => {
       mutateAsync({
+        factNo: values.factNo,
         id: values.id,
-        vietNamName: values.vietNamName,
-        englishName: values.englishName,
-        chineseName: values.chineseName,
+        name: values.name,
+        use: values.use,
+        dateStop: new Date().toISOString(),
         userUpdate: values.userUpdate,
         timeUpdate: values.timeUpdate,
       })
-        .then(() => {
-          enqueueSnackbar('Create Country success!', { variant: 'success' });
+        .then((res) => {
+          enqueueSnackbar('Create dept success!', { variant: 'success' });
         })
         .catch((error) => {
+          console.log('Error response:', error.response);
           if (isArray(error.response.data.message)) {
             error.response.data.message.forEach((item: string) => {
               enqueueSnackbar(item, {
@@ -57,7 +50,7 @@ export default function CreateCountryPage() {
             });
             return;
           }
-          enqueueSnackbar('Create Country failed!', {
+          enqueueSnackbar('Create dept failed!', {
             variant: 'error',
           });
         });
@@ -69,7 +62,7 @@ export default function CreateCountryPage() {
     <Box sx={{ position: 'relative' }}>
       <Box component={Paper} py={5} px={10}>
         <Typography textAlign='center' variant='h2'>
-          Create Country
+          Create Customer Source
         </Typography>
 
         <Box mt={2} component='form'>
@@ -77,38 +70,42 @@ export default function CreateCountryPage() {
             <Box display='grid' gap={SPACING.md}>
               <FormTextField
                 name='id'
-                label={t('Code Country')}
+                label={t('Code Source')}
+                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
+              />
+              <FormTextField
+                name='mame'
+                label={t('Customer Source Name')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
 
               <FormTextField
-                name='vietNamName'
-                label={t('VietNamese Name')}
-                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
-              />
-
-              <FormTextField
-                name='englishName'
-                label={t('English Name')}
+                name='use'
+                label={t('Use')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
               <FormTextField
-                name='chineseName'
-                label={t('Chinese Name')}
+                name='dateStop'
+                label={t('Date Stop')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
-
+              <FormTextField
+                name='factNo'
+                label={t('Fact No')}
+                InputProps={{ startAdornment: <Icon name='user-interface' /> }}
+              />
               <FormTextField
                 name='userUpdate'
                 label={t('User Update')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
-
               <FormTextField
                 name='timeUpdate'
-                label={t('Time Update ')}
+                label={t('Time Update')}
                 InputProps={{ startAdornment: <Icon name='user-interface' /> }}
               />
+
+              {/* <AutoCompleteRoleField name='role' /> */}
             </Box>
 
             <Box mt={2}>

@@ -78,7 +78,7 @@ export default function themeTypography(theme: IThemeOption): TypographyOptions 
     },
 
     body1: {
-      fontSize: '1rem',
+      fontSize: '0.825rem',
       fontWeight: 400,
       lineHeight: '1.334em',
     },

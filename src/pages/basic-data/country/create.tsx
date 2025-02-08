@@ -3,7 +3,7 @@ import useTranslation from 'next-translate/useTranslation';
 import Head from 'next/head';
 import { useEffect } from 'react';
 import { serverSideAuthentication } from 'src/auth/session';
-import CreateCountryPage from 'src/components/pages/basicData/country/CreateCountry';
+import CreateCountryPage from 'src/components/pages/basicData/country/CreateCountryPage';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import { ModuleContextProvider } from 'src/context/moduleContext/provider';
@@ -14,7 +14,10 @@ const Page = () => {
   const { onSetBreadcrum } = useLayoutAPI();
 
   useEffect(() => {
-    onSetBreadcrum([{ label: 'Country', link: Routes.BASIC_DATA_COUNTRY }, { label: 'Create' }]);
+    onSetBreadcrum([
+      { label: 'Basic Data - List Country', link: Routes.BASIC_DATA_COUNTRY },
+      { label: 'Create' },
+    ]);
   }, [onSetBreadcrum]);
 
   return (

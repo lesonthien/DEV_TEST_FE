@@ -44,6 +44,7 @@ function ResponsiveDrawer(props: Props) {
       showDivider: true,
       icon: <Icon name='settings' />,
       title: t('menu.system_setting'),
+      route: Routes.SYSTEM_SETTINGS,
       subItems: [
         {
           icon: <Icon name='account' />,
@@ -93,6 +94,7 @@ function ResponsiveDrawer(props: Props) {
     {
       showDivider: true,
       icon: <Icon name='settings' />,
+      route: Routes.BASIC_DATA,
       title: t('menu.basic_data'),
       subItems: [
         {
@@ -109,33 +111,39 @@ function ResponsiveDrawer(props: Props) {
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.BASIC_DATA_DEPARTMENT,
-          title: t('menu.regional_market'),
-          module: ScreenName.BASIC_DATA_REGIONAL_MARKET,
-        },
-        {
-          icon: <Icon name='account' />,
-          route: Routes.BASIC_DATA_DEPARTMENT,
-          module: ScreenName.BASIC_DATA_DESTINATION_ROUTE,
-          title: t('menu.destination_route'),
-        },
-        {
-          icon: <Icon name='account' />,
-          route: Routes.BASIC_DATA_DEPARTMENT,
+          route: Routes.BASIC_DATA_BANK,
           title: t('menu.bank'),
-          module: ScreenName.BASIC_DATA_CBANK,
+          module: ScreenName.BASIC_DATA_BANK,
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.BASIC_DATA_DEPARTMENT,
-          module: ScreenName.BASIC_DATA_GIFT,
+          route: Routes.BASIC_DATA_MARKET,
+          title: t('menu.regional_market'),
+          module: ScreenName.BASIC_DATA_MARKET,
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.BASIC_DATA_GIFT,
           title: t('menu.gift'),
+          module: ScreenName.BASIC_DATA_GIFT,
         },
         {
           icon: <Icon name='account' />,
-          route: Routes.BASIC_DATA_DEPARTMENT,
+          route: Routes.BASIC_DATA_SOURCE,
           module: ScreenName.BASIC_DATA_CUSTOMER_SOURCE,
           title: t('menu.customer_source'),
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.BASIC_DATA_PLANED_SALE,
+          title: t('menu.planned_sales'),
+          module: ScreenName.BASIC_DATA_PLAN,
+        },
+        {
+          icon: <Icon name='account' />,
+          route: Routes.BASIC_DATA_DESTICATION_ROUTE,
+          module: ScreenName.BASIC_DATA_DESTINATION_ROUTE,
+          title: t('menu.destination_route'),
         },
       ],
       module: ScreenName.BASIC_DATA,
@@ -144,6 +152,7 @@ function ResponsiveDrawer(props: Props) {
       showDivider: true,
       icon: <Icon name='settings' />,
       title: t('Manage Tour'),
+      route: Routes.MANAGEMENT_TOUR,
       subItems: [
         {
           icon: <Icon name='account' />,

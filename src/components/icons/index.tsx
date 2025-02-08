@@ -35,6 +35,7 @@ import SupportAgentRoundedIcon from '@mui/icons-material/SupportAgentRounded';
 import { useTheme } from '@mui/material/styles';
 import { SxProps, Theme } from '@mui/system';
 
+import Spinner from '../material/Spinner';
 import { Email } from './email';
 import { Facebook } from './facebook';
 import { Google } from './google';
@@ -120,11 +121,12 @@ type Props = {
   size?: string | number;
   color?: ColorTypes;
   fill?: string;
+  loading?: boolean;
 };
 
 export const Icon = (props: Props) => {
   const theme = useTheme();
-  const { name, ...others } = props;
+  const { loading, name, ...others } = props;
   const Component: any = icons[name];
   const colors = {
     action: theme.palette.action.active,
@@ -135,6 +137,10 @@ export const Icon = (props: Props) => {
     warning: theme.palette.warning.main,
     info: theme.palette.info.main,
   };
+
+  if (loading) {
+    return <Spinner size={24} />;
+  }
 
   return (
     <Component {...others} style={{ ...props.sx }} color={others.color && colors[others.color]} />

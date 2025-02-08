@@ -1,4 +1,4 @@
-export type CreateCountryFormRequest = {
+export type EditorCountryFormRequest = {
   id: string;
   vietNamName: string;
   englishName: string;

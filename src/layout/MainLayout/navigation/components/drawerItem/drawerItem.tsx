@@ -31,7 +31,7 @@ export default function DrawerItem(props: DrawerItemProps) {
     (route: string) => {
       const path = `/${router.pathname.split('/').slice(1).join('/')}`;
       return (
-        path === route ||
+        path.includes(route) ||
         (router.pathname.split('/')[1] === route.split('/')[1] && subItems?.length === 0)
       );
     },
@@ -162,6 +162,7 @@ export default function DrawerItem(props: DrawerItemProps) {
             disablePadding
             sx={{
               marginLeft: 2,
+              mt: 0.5,
             }}
           >
             {subItems.map((it) => (
