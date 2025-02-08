@@ -1,9 +1,6 @@
 import { Typography } from '@mui/material';
-import { parse } from 'date-fns';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
-import { DATE_FORMAT_DATE_OF_BIRTH } from 'src/constants/constants';
-import { formatDate } from 'src/libs/date';
 import { Customer } from 'src/types/customer';
 
 const useColumns = () => {
@@ -12,35 +9,31 @@ const useColumns = () => {
   const columns: MRT_ColumnDef<Customer>[] = [
     {
       accessorKey: 'fullName',
-      header: t('Full Name'),
-    },
-    {
-      accessorKey: 'dateOfBirth',
-      header: t('Birth Date'),
+      header: t('Nhân viên xử lý'),
+      size: 100,
       Cell: ({ row }) => {
-        if (!row.original.dateOfBirth) {
-          return null;
-        }
-        const dateStr = row.original.dateOfBirth;
-        const parsedDate = parse(dateStr, 'dd/MM/yyyy', new Date());
-        return <Typography>{formatDate(parsedDate, DATE_FORMAT_DATE_OF_BIRTH)}</Typography>;
+        return <Typography fontWeight='bold'>{row.original.fullName}</Typography>;
       },
     },
     {
-      accessorKey: 'phoneNumber',
-      header: t('Phone number'),
+      accessorKey: 'agency',
+      header: t('Trạng thái'),
+      size: 100,
+      Cell: ({ row }) => {
+        return <Typography fontWeight='bold'>Giữ chỗ</Typography>;
+      },
     },
     {
-      accessorKey: 'ticketType',
-      header: t('Ticket type'),
-    },
-    {
-      accessorKey: 'roomType',
-      header: t('Room type'),
-    },
-    {
-      accessorKey: 'seatNumber',
-      header: t('Seat number'),
+      accessorKey: 'agency',
+      header: t('Thanh toán'),
+      size: 100,
+      Cell: ({ row }) => {
+        return (
+          <Typography fontWeight='bold' color='success'>
+            Đã thanh toán
+          </Typography>
+        );
+      },
     },
   ];
 
@@ -48,3 +41,33 @@ const useColumns = () => {
 };
 
 export default useColumns;
+
+const data = [
+  {
+    groupId: 123,
+    status: 'Giữ chỗ',
+    paymentStatus: 'Đã Thanh toán',
+    employee: {
+      fullName: 'Nguyễn văn a',
+      userId: '123',
+    },
+  },
+  {
+    groupId: 123,
+    status: 'Giữ chỗ',
+    paymentStatus: 'Đã Thanh toán',
+    employee: {
+      fullName: 'Nguyễn văn a',
+      userId: '123',
+    },
+  },
+  {
+    groupId: 123,
+    status: 'Giữ chỗ',
+    paymentStatus: 'Đã Thanh toán',
+    employee: {
+      fullName: 'Nguyễn văn a',
+      userId: '123',
+    },
+  },
+];

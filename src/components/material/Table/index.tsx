@@ -33,6 +33,9 @@ export default function Table<T extends MRT_RowData>(props: PropsTable<T>) {
       return {
         sx: {
           backgroundColor: staticRowIndex % 2 === 0 ? colors.grey[50] : 'white',
+          ':hover': {
+            backgroundColor: colors.lightBlue[100],
+          },
         },
       };
     },

@@ -7,8 +7,10 @@ import { useListCustomerOrderTour } from 'src/services/managementTour/tour/getLi
 
 import useColumns from './columns';
 
-const CustomerTable = () => {
+const CustomerOrderTable = ({ name }: { name: string }) => {
   const page = usePage();
+  console.log('render', name);
+
   const limit = useLimit();
   const sort = useSort();
   const { columns } = useColumns();
@@ -36,8 +38,11 @@ const CustomerTable = () => {
       columns={columns}
       enableTopToolbar={false}
       muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 310px)' } }}
+      state={{
+        density: 'compact',
+      }}
     />
   );
 };
 
-export default CustomerTable;
+export default CustomerOrderTable;

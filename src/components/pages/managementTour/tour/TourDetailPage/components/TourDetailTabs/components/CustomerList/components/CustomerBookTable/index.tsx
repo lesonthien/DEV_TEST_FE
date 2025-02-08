@@ -1,11 +1,16 @@
+import { colors } from '@mui/material';
 import { useParams } from 'next/navigation';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Table from 'src/components/material/Table';
-import { useAPIDataContext } from 'src/context/dataContext/provider';
+import { DataContextProvider, useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
+import { FilterContextProvider } from 'src/context/filterContext/provider';
 import { useListCustomerBookTour } from 'src/services/managementTour/tour/getListCustomerBookTour';
 
+import CustomerOrderTable from '../CustomerOrderTable';
 import useColumns from './columns';
+
+const CustomerOrderTableMemo = React.memo(CustomerOrderTable);
 
 const CustomerBookTable = () => {
   const page = usePage();
@@ -35,7 +40,32 @@ const CustomerBookTable = () => {
       data={data}
       columns={columns}
       enableTopToolbar={false}
-      muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 310px)' } }}
+      enableRowNumbers={false}
+      muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 240px)' } }}
+      renderDetailPanel={({ row }) => {
+        return (
+          <FilterContextProvider key={`${row.original.fullName}-filter`}>
+            <DataContextProvider key={`${row.original.fullName}-data`}>
+              <CustomerOrderTableMemo key={row.original.fullName} name={row.original.fullName} />
+            </DataContextProvider>
+          </FilterContextProvider>
+        );
+      }}
+      muiTableBodyRowProps={({}) => {
+        return {
+          sx: {
+            backgroundColor: 'white',
+            ':hover': {
+              backgroundColor: colors.lightBlue[100],
+            },
+          },
+        };
+      }}
+      muiDetailPanelProps={{
+        sx: {
+          backgroundColor: 'grey.300',
+        },
+      }}
     />
   );
 };

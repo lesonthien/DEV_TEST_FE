@@ -10,10 +10,24 @@ const TourDetailTabs = () => {
   return (
     <Box>
       <ScrollableTabs
-        tabProps={{ p: PADDING }}
+        tabProps={{ p: 0 }}
         tabs={[
-          { component: <TourSettings />, label: 'Chiết tính' },
-          { component: <TourProgram />, label: 'Chương trình tour' },
+          {
+            component: (
+              <Box p={PADDING}>
+                <TourSettings />
+              </Box>
+            ),
+            label: 'Chiết tính',
+          },
+          {
+            component: (
+              <Box p={PADDING}>
+                <TourProgram />
+              </Box>
+            ),
+            label: 'Chương trình tour',
+          },
           { component: <CustomerList />, label: 'Danh sách khách' },
           { component: <TourProgram />, label: 'Điều tour' },
           { component: <TourProgram />, label: 'Log điều tour' },
