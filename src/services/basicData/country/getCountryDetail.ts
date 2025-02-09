@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { Country } from 'src/types/basicData/country';
 import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
-import { ScreenRecord } from 'src/types/systemSettings/screen';
 
 export type Request = PagingDataRequest & {};
 
 export type Response = {
-  data: PagingDataResponse<ScreenRecord>;
+  data: PagingDataResponse<Country>;
 };
 
 export function getCountryDetail(request: Request): Promise<Response> {

@@ -1,9 +1,10 @@
 import { Box, Button, Grid, Paper } from '@mui/material';
 import React from 'react';
-import AutoCompleteField from 'src/components/material/form/AutoCompleteField';
+import CheckboxField from 'src/components/material/form/CheckboxField';
 import DateField from 'src/components/material/form/DateInputField';
 import FormTextField from 'src/components/material/form/FormTextField';
 import RadioGroupField from 'src/components/material/form/RadioGroupField';
+import { AutoCompleteCountryField } from 'src/components/ui/AutoCompleteCountry';
 import { PADDING, SPACING } from 'src/constants/grid';
 
 const CustomerOrderItem = React.memo(({ index }: { index: number }) => {
@@ -18,18 +19,10 @@ const CustomerOrderItem = React.memo(({ index }: { index: number }) => {
 
             <FormTextField name={`customerList.${index}.phoneNumber`} label={'Phone number'} />
 
-            <AutoCompleteField
-              name={`customerList.${index}.roomType`}
-              options={[
-                { label: 'Người lớn' },
-                { label: 'Trẻ em' },
-                { label: 'Trẻ nhỏ' },
-                { label: 'Trẻ sơ sinh' },
-              ]}
-              getItemLabel={(item) => item.label}
-              getItemValue={(item) => item}
-              label='Loại phòng'
-            />
+            <CheckboxField name='isSingleRoom' label='Ở phòng đơn' />
+            <CheckboxField name='customertype' label='Khách nước ngoài' />
+
+            <AutoCompleteCountryField label='Country' name={`customerList.${index}.country`} />
 
             <RadioGroupField
               radioControlProps={{

@@ -21,7 +21,7 @@ export default function Checkbox(props: Props) {
             onBlur={onBlur}
             {...others}
             color='primary'
-            sx={{ position: 'absolute', top: 1.5, zIndex: 1 }}
+            sx={{ position: 'absolute', top: 0, zIndex: 1 }}
           />
         }
         label={<Typography sx={{ mt: '12px', ml: 5 }}>{label}</Typography>}

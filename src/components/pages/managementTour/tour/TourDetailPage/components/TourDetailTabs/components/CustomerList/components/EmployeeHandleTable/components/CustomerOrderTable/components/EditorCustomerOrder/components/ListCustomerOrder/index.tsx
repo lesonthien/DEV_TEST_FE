@@ -33,6 +33,15 @@ export default function ListCustomerOrder() {
               name: '',
               use: false,
               dateStop: new Date(),
+              country: {
+                id: 'VN                  ',
+                vietNamName: 'VIỆT NAM',
+                englishName: 'VIET NAM',
+                chineseName: null,
+                userUpdate: 'system',
+                timeUpdate: '06102009143025',
+                factNo: 'VN                  ',
+              },
             })
           }
         />

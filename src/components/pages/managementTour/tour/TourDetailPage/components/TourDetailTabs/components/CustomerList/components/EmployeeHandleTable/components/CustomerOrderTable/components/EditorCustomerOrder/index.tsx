@@ -1,5 +1,4 @@
 import { Box, Grid } from '@mui/material';
-import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import AutoCompleteField from 'src/components/material/form/AutoCompleteField';
 import DateField from 'src/components/material/form/DateInputField';
@@ -13,10 +12,7 @@ import ListCustomerOrder from './components/ListCustomerOrder';
 import { EditorCustomerOrderFormRequest } from './types';
 import { validation } from './validation';
 
-export default function EditorCustomerOrder({
-  loading,
-  buttonLabel,
-}: {
+export default function EditorCustomerOrder({}: {
   onSubmit(values: EditorCustomerOrderFormRequest): void;
   loading: boolean;
   buttonLabel: string;
@@ -29,10 +25,6 @@ export default function EditorCustomerOrder({
     resolver,
     defaultValues: { customerList: [] },
   });
-
-  const handleSubmit = useCallback((values: { customerList: EditorCustomerOrderFormRequest[] }) => {
-    console.log(values);
-  }, []);
 
   return (
     <Box>
