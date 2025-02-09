@@ -1,5 +1,7 @@
+import { Typography } from '@mui/material';
 import { MRT_ColumnDef } from 'material-react-table';
 import useTranslation from 'next-translate/useTranslation';
+import { formatMoney } from 'src/libs/utils';
 import { Planned } from 'src/types/basicData/planned';
 
 const useColumns = () => {
@@ -17,6 +19,13 @@ const useColumns = () => {
     {
       accessorKey: 'planSale',
       header: t('Plannes Sales'),
+      Cell: ({ row }) => {
+        return (
+          <Typography fontWeight={700} color='success'>
+            {formatMoney(row.original.planSale)}
+          </Typography>
+        );
+      },
     },
   ];
 

@@ -1,9 +1,9 @@
-import { Button } from '@mui/material';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import CheckinPermission from 'src/components/CheckinPermission';
+import Button from 'src/components/material/Button';
 import { PADDING, SPACING } from 'src/constants/grid';
 import { Routes } from 'src/constants/route';
 import { useAPIDataContext } from 'src/context/dataContext/provider';

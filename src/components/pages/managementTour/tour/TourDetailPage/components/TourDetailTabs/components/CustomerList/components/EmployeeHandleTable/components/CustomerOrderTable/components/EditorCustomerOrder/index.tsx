@@ -1,10 +1,10 @@
 import { Box, Grid } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import Button from 'src/components/material/Button';
 import AutoCompleteField from 'src/components/material/form/AutoCompleteField';
 import DateField from 'src/components/material/form/DateInputField';
 import { TourDetailInfor } from 'src/components/pages/managementTour/tour/TourDetailPage/components/TourDetailInfo';
+import { AutoCompleteCustomerSourceField } from 'src/components/ui/AutoCompleteCustomerSource';
 import ContentTabView from 'src/components/ui/ContentTabView';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
@@ -52,16 +52,19 @@ export default function EditorCustomerOrder({
                       getItemValue={(item) => item}
                       name='employeeHandler'
                     />
-                    <DateField name='orderDate' label='Ngày đặt chỗ' />
-                    <DateField name='orderDate' label='Ngày hết hạn đặt chỗ' />
 
                     <AutoCompleteField
-                      label='Nguồn khách'
+                      label='Nhân viên bán'
                       options={[]}
                       getItemLabel={(item) => item}
                       getItemValue={(item) => item}
-                      name='sourceCustomer'
+                      name='employeeHandler'
                     />
+
+                    <DateField name='orderDate' label='Ngày đặt chỗ' />
+                    <DateField name='orderDate' label='Ngày hết hạn đặt chỗ' />
+
+                    <AutoCompleteCustomerSourceField label='Nguồn khách' name='sourceCustomer' />
                   </Box>
                 </ContentTabView>
               </Box>
@@ -69,14 +72,6 @@ export default function EditorCustomerOrder({
 
             <Grid item md={10}>
               <ListCustomerOrder />
-              <Box mt={2} display='flex' gap={2}>
-                <Button
-                  label={buttonLabel}
-                  type='submit'
-                  onClick={methods.handleSubmit(handleSubmit)}
-                  loading={loading}
-                />
-              </Box>
             </Grid>
           </Grid>
         </FormProvider>

@@ -7,3 +7,6 @@ export const useTourCopyContext = () => useContext(TourCopyContext);
 
 export const TourCutContext = createContext<State['tourCut']>(undefined);
 export const useTourCutContext = () => useContext(TourCutContext);
+
+export const TourClickOpenDetailContext = createContext<State['tourCut']>(undefined);
+export const useTourClickOpenDetailContext = () => useContext(TourClickOpenDetailContext);

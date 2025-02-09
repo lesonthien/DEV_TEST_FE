@@ -230,8 +230,7 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
           borderRadius: variables.borderRadius,
           lineHeight: 1,
           textTransform: 'none',
-          fontSize: '1rem',
-          padding: '12px 32px',
+          padding: '12px 28px',
         },
         endIcon: {
           marginLeft: 12,
@@ -289,16 +288,6 @@ export default function componentStyleOverrides(theme: IThemeOption): Components
           //   transition: "all 0.3s ease-in-out",
           //   opacity: 0.2,
           // },
-          '&:hover::before': {
-            left: 0,
-          },
-          '&:hover': {
-            backgroundColor: theme.colors.primary.dark,
-          },
-          '&:hover .MuiButton-endIcon': {
-            transform: 'translateX(6px)',
-            transition: 'transform 0.3s ease-in-out',
-          },
           '&:not(:hover) .MuiButton-endIcon': {
             left: 0,
             transition: 'all 0.3s ease-in-out',

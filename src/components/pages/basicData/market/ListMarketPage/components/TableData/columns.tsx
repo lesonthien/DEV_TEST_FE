@@ -9,10 +9,6 @@ const useColumns = () => {
 
   const columns: MRT_ColumnDef<Market>[] = [
     {
-      accessorKey: 'factNo',
-      header: t('factNo'),
-    },
-    {
       accessorKey: 'id',
       header: t('Code'),
       muiTableBodyCellProps: { sx: { width: '100px' } }, // Chỉ giữ lại chiều rộng

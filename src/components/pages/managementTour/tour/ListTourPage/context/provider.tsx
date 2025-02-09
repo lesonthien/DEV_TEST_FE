@@ -2,7 +2,7 @@ import React, { createContext, useContext, useMemo, useReducer } from 'react';
 import { Tour } from 'src/types/managementTour/tour';
 
 import { API, Actions, ActionsTypes, State } from './actions';
-import { TourCopyContext, TourCutContext } from './hooksContext';
+import { TourClickOpenDetailContext, TourCopyContext, TourCutContext } from './hooksContext';
 
 const initialState: State = {
   tourCopy: undefined,
@@ -22,6 +22,12 @@ const reducer = (state: State, action: Actions): State => {
         ...state,
         tourCut: action.payload,
         tourCopy: null,
+      };
+
+    case ActionsTypes.ON_CLICK_TOUR_OPEN_DETAL:
+      return {
+        ...state,
+        tourClickOpenDetail: action.payload,
       };
 
     default:
@@ -48,16 +54,25 @@ export const TourListContextProvider: React.FC<{
       dispatch({ type: ActionsTypes.ON_CUT_TOUR, payload });
     };
 
+    const onSetTourClickOpenDetail = (payload?: Tour | null) => {
+      dispatch({ type: ActionsTypes.ON_CLICK_TOUR_OPEN_DETAL, payload });
+    };
+
     return {
       onSetTourCopy,
       onSetTourCut,
+      onSetTourClickOpenDetail,
     };
   }, []);
 
   return (
     <APIContext.Provider value={actionContext}>
       <TourCutContext.Provider value={state.tourCut}>
-        <TourCopyContext.Provider value={state.tourCopy}>{children}</TourCopyContext.Provider>
+        <TourCopyContext.Provider value={state.tourCopy}>
+          <TourClickOpenDetailContext.Provider value={state.tourClickOpenDetail}>
+            {children}
+          </TourClickOpenDetailContext.Provider>
+        </TourCopyContext.Provider>
       </TourCutContext.Provider>
     </APIContext.Provider>
   );

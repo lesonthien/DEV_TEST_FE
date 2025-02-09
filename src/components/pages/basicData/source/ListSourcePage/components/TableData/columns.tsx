@@ -21,11 +21,6 @@ const useColumns = () => {
       muiTableHeadCellProps: { sx: { width: '400px' } },
     },
     {
-      accessorKey: 'factNo',
-      header: t('factNo'),
-      enableHiding: true, // Ẩn cột theo mặc định
-    },
-    {
       accessorKey: 'use',
       header: t('Use'),
       Cell: ({ row }) => <Checkbox checked={row.original.use === '1'} disabled />,

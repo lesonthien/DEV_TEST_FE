@@ -45,6 +45,25 @@ export const TourDetailInfor = () => {
           <TextInfor left='Ngày hết hạn bán vé' right={data.expiryDate} />
           <TextInfor left='Ghi chú' right='Note' />
         </Box>
+
+        <Box
+          border='solid 1px'
+          p={1}
+          borderColor={colors.grey[400]}
+          borderRadius={'8px'}
+          display='grid'
+          gap={1}
+        >
+          <Box display='grid' gap={1}>
+            <TextInfor left='Ngày đi' right={data.departureDate} />
+            <TextInfor left='Code đi' right={data.departureCode} />
+          </Box>
+          <Divider />
+          <Box display='grid' gap={1}>
+            <TextInfor left='Ngày về' right={data.returnDate} />
+            <TextInfor left='Code về' right={data.returnCode} />
+          </Box>
+        </Box>
       </Box>
     </ContentTabView>
   );
@@ -55,7 +74,28 @@ const TourDetailInformation = () => {
 
   return (
     <Box display='grid' gap={SPACING}>
-      <TourDetailInfor />
+      <ContentTabView headertext='Thông tin tour'>
+        <Box display='grid' gap={SPACING}>
+          <Box display='grid' gap={0.5}>
+            <TextInfor left='Tuyến' right={data.routeId} />
+            <TextInfor left='Hành trình' right={data.note} />
+            <TextInfor left='Tour Code' right={data.tourCode} />
+          </Box>
+
+          <Divider />
+
+          <Box display='grid' gap={0.5}>
+            <TextInfor left='Tổng số vé đoàn' right='20 (khách)' />
+
+            <Box>
+              <Checkbox label='Cho phép khách chọn ghế' checked />
+            </Box>
+
+            <TextInfor left='Ngày hết hạn bán vé' right={data.expiryDate} />
+            <TextInfor left='Ghi chú' right='Note' />
+          </Box>
+        </Box>
+      </ContentTabView>
 
       <ContentTabView headertext='Phương tiện vận chuyển' padding={0}>
         <Box display='grid' gap={SPACING}>
@@ -80,20 +120,34 @@ const TourDetailInformation = () => {
               display='grid'
               gap={1}
             >
-              <Box>
+              <Box display='grid' gap={1}>
                 <TextInfor left='Ngày đi' right={data.departureDate} />
                 <TextInfor left='Code đi' right={data.departureCode} />
               </Box>
               <Divider />
-              <Box>
+              <Box display='grid' gap={1}>
                 <TextInfor left='Ngày về' right={data.returnDate} />
                 <TextInfor left='Code về' right={data.returnCode} />
               </Box>
             </Box>
 
             <Box>
-              <TextInfor left='Giá' right={formatMoney(5450000)} />
-              <TextInfor left='Tip' right={formatMoney(200000)} />
+              <TextInfor
+                left='Giá'
+                right={
+                  <Typography color='success' fontWeight='700'>
+                    {formatMoney(5450000)}
+                  </Typography>
+                }
+              />
+              <TextInfor
+                left='Tip'
+                right={
+                  <Typography color='success' fontWeight='700'>
+                    {formatMoney(400000)}
+                  </Typography>
+                }
+              />
             </Box>
           </Box>
           <Table

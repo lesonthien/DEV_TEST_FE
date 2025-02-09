@@ -23,12 +23,13 @@ const useListTour = (request: Request) => {
     queryKey: [endpoints.BASIC_DATA_GET_LIST_COUNTRY, request],
     queryFn: async ({ pageParam }) => {
       return await (
-        await getListTour({ ...request, page: pageParam })
+        await getListTour({ ...request, page: pageParam + 1 })
       ).data;
     },
     initialPageParam: 0,
     getNextPageParam: (_lastGroup, groups) => groups.length,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
+    refetchOnMount: true,
   });
 };
 

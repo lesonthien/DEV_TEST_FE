@@ -7,18 +7,7 @@ const TableData = () => {
   const { columns } = useColumns();
   const { rows: data } = useData();
 
-  return (
-    <Table
-      columns={columns}
-      data={data}
-      initialState={{ columnVisibility: { factNo: false } }}
-      muiTableProps={{
-        sx: {
-          '& .MuiTableCell-root': { border: '1px solid #ccc' }, // Thêm border cho toàn bộ bảng
-        },
-      }}
-    />
-  );
+  return <Table columns={columns} data={data} />;
 };
 
 export default TableData;

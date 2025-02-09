@@ -1,33 +1,22 @@
-import { Box, Button, DialogContent } from '@mui/material';
-import { useState } from 'react';
+import { Box } from '@mui/material';
 import CheckinPermission from 'src/components/CheckinPermission';
-import Dialog from 'src/components/material/Dialog';
+import Button from 'src/components/material/Button';
 import { ActionEnum } from 'src/types/user';
 
-import AddCustomerOrder from './AddCustomerOrder';
+import { useModal } from './AddCustomerOrder/useDialog';
 
 const ActionHeader = () => {
-  const [show, setShow] = useState(false);
+  const { Dialog, open } = useModal();
 
   return (
     <Box>
       <CheckinPermission actions={[ActionEnum.CREATE]}>
-        <Button variant='contained' color='primary' size='small' onClick={() => setShow(true)}>
+        <Button variant='contained' color='primary' size='small' onClick={open}>
           Thêm khách
         </Button>
       </CheckinPermission>
 
-      <Dialog
-        open={show}
-        onClose={() => setShow(false)}
-        fullScreen
-        title='Thêm khách hàng'
-        sx={{ padding: 0 }}
-      >
-        <DialogContent>
-          <AddCustomerOrder />
-        </DialogContent>
-      </Dialog>
+      <Dialog />
     </Box>
   );
 };
