@@ -16,6 +16,8 @@ import { formatString } from 'src/libs/utils';
 import useListTour from 'src/services/managementTour/tour/getListTour';
 import { FilterTourRequest } from 'src/types/managementTour/tour';
 
+import { useTourClickOpenDetailContext } from '../../context/hooksContext';
+import { useAPITourListContext } from '../../context/provider';
 import useColumns from './columns';
 import ActionHeader from './components/ActionHeader';
 import { getColorRecordTour } from './helper';
@@ -25,14 +27,17 @@ const ListTourPage = () => {
   const limit = useLimit();
   const sort = useSort();
   const { columns } = useColumns();
-  const filter = useFilterObjectContext<FilterTourRequest>();
-  const { onUpdateLoading, onUpdateData, onSetFunctionRefreshData } = useAPIDataContext();
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const rowVirtualizerInstanceRef = useRef<MRT_RowVirtualizer>(null);
+  const { onSetTourClickOpenDetail } = useAPITourListContext();
+  const { onUpdateLoading, onUpdateData, onSetFunctionRefreshData } = useAPIDataContext();
+  const filter = useFilterObjectContext<FilterTourRequest>();
+
+  const tourClickOpenDetail = useTourClickOpenDetailContext();
 
   const { data, isFetching, fetchNextPage, refetch } = useListTour({
     limit: limit,
-    page: page,
+    page: page + 1,
     keySort: sort?.field,
     typeSort: sort?.by,
     routeId: filter?.routeId,
@@ -110,14 +115,18 @@ const ListTourPage = () => {
               const url = formatString(Routes.MANAGEMENT_TOUR_DETAIL, {
                 tourId: row.original.tourId,
               });
+              onSetTourClickOpenDetail(row.original);
               window.open(url, '_blank');
             },
             sx: {
-              backgroundColor: getColorRecordTour(row.original)
-                ? getColorRecordTour(row.original)
-                : staticRowIndex % 2 === 0
-                  ? colors.grey[100]
-                  : 'white',
+              backgroundColor:
+                tourClickOpenDetail?.tourId === row.original.tourId
+                  ? colors.lightBlue[100]
+                  : getColorRecordTour(row.original)
+                    ? getColorRecordTour(row.original)
+                    : staticRowIndex % 2 === 0
+                      ? colors.grey[100]
+                      : 'white',
               ':hover': {
                 backgroundColor: colors.lightBlue[50],
               },

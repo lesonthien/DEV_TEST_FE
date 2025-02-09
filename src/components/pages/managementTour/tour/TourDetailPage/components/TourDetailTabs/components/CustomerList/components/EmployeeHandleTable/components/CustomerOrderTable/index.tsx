@@ -3,19 +3,22 @@ import { useEffect } from 'react';
 import Table from 'src/components/material/Table';
 import { useAPIDataContext } from 'src/context/dataContext/provider';
 import { useLimit, usePage, useSort } from 'src/context/filterContext/hooksContext';
-import { useListCustomerBookTour } from 'src/services/managementTour/tour/getListCustomerBookTour';
+import { useListCustomerOrderTour } from 'src/services/managementTour/tour/getListCustomerOrderTour';
 
 import useColumns from './columns';
+import ActionHeader from './components/ActionHeader';
 
-const CustomerBookTable = () => {
+const CustomerOrderTable = ({ name }: { name: string }) => {
   const page = usePage();
+  console.log('render', name);
+
   const limit = useLimit();
   const sort = useSort();
   const { columns } = useColumns();
   const params = useParams();
   const { onUpdateData, onUpdateLoading } = useAPIDataContext();
 
-  const { data, isFetching, total } = useListCustomerBookTour({
+  const { data, isFetching, total } = useListCustomerOrderTour({
     limit: limit,
     page: page,
     keySort: sort?.field,
@@ -34,10 +37,13 @@ const CustomerBookTable = () => {
     <Table
       data={data}
       columns={columns}
-      enableTopToolbar={false}
       muiTableContainerProps={{ sx: { maxHeight: 'calc(100vh - 310px)' } }}
+      state={{
+        density: 'compact',
+      }}
+      renderTopToolbarCustomActions={() => <ActionHeader />}
     />
   );
 };
 
-export default CustomerBookTable;
+export default CustomerOrderTable;

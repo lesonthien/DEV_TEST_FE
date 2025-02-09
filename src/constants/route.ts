@@ -54,6 +54,9 @@ export const Routes = {
 
   // MANAGEMENT TOUR
   MANAGEMENT_TOUR: '/management-tour',
+  // TOUR LIST
   MANAGEMENT_TOUR_LIST: '/management-tour/tours',
   MANAGEMENT_TOUR_DETAIL: '/management-tour/tours/:tourId',
+  // BANK PAYMENT
+  MANAGEMENT_TOUR_BANK_PAYMENT_INFORMATION: '/management-tour/bank-payment-information',
 };

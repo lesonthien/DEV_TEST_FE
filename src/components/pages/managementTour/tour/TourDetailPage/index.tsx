@@ -5,7 +5,7 @@ import SpinnerCenter from 'src/components/material/Spinner/SpinnerCenter';
 import { SPACING } from 'src/constants/grid';
 import useDetailTour from 'src/services/managementTour/tour/getDetailTour';
 
-import TourDetailInformation from './components/TourDetailInformation';
+import TourDetailInformation from './components/TourDetailInfo';
 import TourDetailTabs from './components/TourDetailTabs';
 import { TourDetailContextProvider } from './context/provider';
 

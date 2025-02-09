@@ -26,3 +26,13 @@ export type Customer = {
   address: string;
   gift: string;
 };
+
+export type CustomerSource = {
+  id: number;
+  name: string;
+  use: string;
+  dateStop: string;
+  userUpdate: string;
+  timeUpdate: string;
+  factNo: string;
+};

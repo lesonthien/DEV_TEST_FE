@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import Button from 'src/components/material/Button';
 import CheckboxField from 'src/components/material/form/CheckboxField';
-import DateField from 'src/components/material/form/DateField';
+import DateField from 'src/components/material/form/DateInputField';
 import FormTextField from 'src/components/material/form/FormTextField';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';

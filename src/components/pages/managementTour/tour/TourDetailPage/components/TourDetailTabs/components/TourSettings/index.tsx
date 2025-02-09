@@ -5,7 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import Button from 'src/components/material/Button';
 import AutoCompleteField from 'src/components/material/form/AutoCompleteField';
 import CheckboxField from 'src/components/material/form/CheckboxField';
-import DateField from 'src/components/material/form/DateField';
+import DateField from 'src/components/material/form/DateInputField';
 import FormTextField from 'src/components/material/form/FormTextField';
 import NumberField from 'src/components/material/form/NumberField';
 import RadioGroupField from 'src/components/material/form/RadioGroupField';

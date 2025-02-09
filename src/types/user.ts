@@ -38,6 +38,7 @@ export enum UserRole {
 }
 
 export enum ScreenName {
+  // DASHBOARD_MODULE
   DASHBOARD = 'dashboard',
   DASHBOARD_PAGE = 'dashboard.page',
 
@@ -65,7 +66,10 @@ export enum ScreenName {
 
   // MANAGEMENT_TOUR
   MANAGEMENT_TOUR = 'managenment_tour',
+  //TOUR LIST
   MANAGEMENT_TOUR_LIST = 'managenment_tour.tour_list',
+  // BANK PAYMENT INFORMATION
+  MANAGEMENT_TOUR_BANK_PAYMENT_INFORMATION = 'managenment_tour.bank_payment_information',
 }
 
 export const ScreenOptions = [
@@ -94,6 +98,10 @@ export const ScreenOptions = [
 
   { value: ScreenName.MANAGEMENT_TOUR, label: 'Management Tour' },
   { value: ScreenName.MANAGEMENT_TOUR_LIST, label: 'Management Tour List' },
+  {
+    value: ScreenName.MANAGEMENT_TOUR_BANK_PAYMENT_INFORMATION,
+    label: 'Management Tour Bank Payment Information',
+  },
 ];
 
 export enum ActionEnum {
