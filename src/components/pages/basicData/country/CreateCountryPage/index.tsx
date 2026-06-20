@@ -29,15 +29,16 @@ export default function CreateCountryPage() {
           router.push(Routes.BASIC_DATA_COUNTRY);
         })
         .catch((error) => {
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
+          const messages = error?.response?.data?.message;
+          if (isArray(messages)) {
+            messages.forEach((item: string) => {
               enqueueSnackbar(item, {
                 variant: 'error',
               });
             });
             return;
           }
-          enqueueSnackbar('Create Country failed!', {
+          enqueueSnackbar(messages || error?.message || 'Create Country failed!', {
             variant: 'error',
           });
         });

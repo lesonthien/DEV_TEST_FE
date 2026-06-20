@@ -37,9 +37,12 @@ const ActionColumn = ({ record }: { record: Bank }) => {
           refreshData();
         })
         .catch((error) => {
-          enqueueSnackbar('Delete record failed!', {
-            variant: 'error',
-          });
+          enqueueSnackbar(
+            error?.response?.data?.message || error?.message || 'Delete record failed!',
+            {
+              variant: 'error',
+            },
+          );
         })
         .finally(() => {
           setLoading(false);

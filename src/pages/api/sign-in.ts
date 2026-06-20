@@ -14,7 +14,9 @@ export default withSession(async (request: NextIronRequest, res: NextApiResponse
       await request.session.save();
       return res.status(200).json(response.data || []);
     })
-    .catch((error: { response: { status: number; data: any } }) => {
-      return res.status(error.response.data.statusCode).send(error.response.data);
+    .catch((error: { response?: { status: number; data: any } }) => {
+      const statusCode = error?.response?.data?.statusCode || error?.response?.status || 500;
+      const data = error?.response?.data || { message: 'An unexpected error occurred' };
+      return res.status(statusCode).send(data);
     });
 });
