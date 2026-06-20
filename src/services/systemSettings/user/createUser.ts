@@ -46,7 +46,7 @@ const useCreateUser = () => {
           enqueueSnackbar(error?.response?.data?.message || error?.message, {
             variant: 'error',
           });
-          return error;
+          throw error;
         })
         .finally(() => setLoading(false));
     },

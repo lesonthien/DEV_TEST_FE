@@ -38,15 +38,16 @@ export default function CreateScreenPage() {
           enqueueSnackbar('Create screen success!', { variant: 'success' });
         })
         .catch((error) => {
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
+          const messages = error?.response?.data?.message;
+          if (isArray(messages)) {
+            messages.forEach((item: string) => {
               enqueueSnackbar(item, {
                 variant: 'error',
               });
             });
             return;
           }
-          enqueueSnackbar('Create screen failed!', {
+          enqueueSnackbar(messages || error?.message || 'Create screen failed!', {
             variant: 'error',
           });
         });

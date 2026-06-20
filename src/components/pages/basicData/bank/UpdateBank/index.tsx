@@ -36,15 +36,16 @@ export default function UpdateBankPage({ data }: { data: Bank }) {
           enqueueSnackbar('Update bank success!', { variant: 'success' });
         })
         .catch((error) => {
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
+          const messages = error?.response?.data?.message;
+          if (isArray(messages)) {
+            messages.forEach((item: string) => {
               enqueueSnackbar(item, {
                 variant: 'error',
               });
             });
             return;
           }
-          enqueueSnackbar('Update bank failed!', {
+          enqueueSnackbar(messages || error?.message || 'Update bank failed!', {
             variant: 'error',
           });
         });

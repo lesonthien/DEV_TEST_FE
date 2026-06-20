@@ -26,15 +26,16 @@ export default function CreateBankPage() {
           enqueueSnackbar('Create bank success!', { variant: 'success' });
         })
         .catch((error) => {
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
+          const messages = error?.response?.data?.message;
+          if (isArray(messages)) {
+            messages.forEach((item: string) => {
               enqueueSnackbar(item, {
                 variant: 'error',
               });
             });
             return;
           }
-          enqueueSnackbar('Create dept failed!', {
+          enqueueSnackbar(messages || error?.message || 'Create bank failed!', {
             variant: 'error',
           });
         });

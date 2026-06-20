@@ -39,8 +39,10 @@ const useUpdateProfile = () => {
           return response;
         })
         .catch((error) => {
-          enqueueSnackbar(error?.message, { variant: 'error' });
-          return error;
+          enqueueSnackbar(error?.response?.data?.message || error?.message, {
+            variant: 'error',
+          });
+          throw error;
         })
         .finally(() => setLoading(false));
     },

@@ -7,7 +7,7 @@ export default withSession(async (request: NextIronRequest, res: NextApiResponse
 
     await request.session.save();
     res.status(200).json([]);
-  } catch (error) {
-    res.status(500).json(error || []);
+  } catch (error: any) {
+    res.status(500).json({ message: error?.message || 'Logout failed' });
   }
 });

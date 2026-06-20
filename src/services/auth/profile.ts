@@ -43,7 +43,7 @@ const useProfile = () => {
         return response;
       })
       .catch((error) => {
-        return error;
+        throw error;
       })
       .finally(() => setLoading(false));
   }, [dispatch]);
