@@ -44,8 +44,8 @@ export default function TourSettingsForm() {
     },
   });
 
-  const handleSubmit = useCallback((values: TourSettingsFormType) => {
-    console.log(values);
+  const handleSubmit = useCallback((_values: TourSettingsFormType) => {
+    // TODO: implement form submission
   }, []);
 
   return (

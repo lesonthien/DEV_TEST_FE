@@ -10,7 +10,6 @@ import ActionHeader from './components/ActionHeader';
 
 const CustomerOrderTable = ({ name }: { name: string }) => {
   const page = usePage();
-  console.log('render', name);
 
   const limit = useLimit();
   const sort = useSort();
