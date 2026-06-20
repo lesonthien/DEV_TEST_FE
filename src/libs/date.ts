@@ -11,8 +11,7 @@ export const formatDate = (
     const date = new Date(value);
 
     return format(date, formatString);
-  } catch (error) {
-    console.log(error);
+  } catch {
     return 'Invalid Datetime';
   }
 };

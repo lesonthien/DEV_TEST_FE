@@ -3,7 +3,6 @@
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { appWithTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
@@ -52,8 +51,6 @@ function App({ Component, pageProps, router }: AppProps) {
         <meta name='apple-mobile-web-app-capable' content='yes' />
       </Head>
       <QueryClientProvider client={queryClient}>
-        <ReactQueryDevtools initialIsOpen={false} buttonPosition='bottom-left' />
-
         <Provider store={store}>
           <ThemeProvider theme={themes()}>
             <CssBaseline />

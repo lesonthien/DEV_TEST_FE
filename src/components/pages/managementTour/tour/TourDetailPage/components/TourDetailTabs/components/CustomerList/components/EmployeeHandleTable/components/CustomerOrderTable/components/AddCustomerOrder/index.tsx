@@ -5,7 +5,7 @@ const AddCustomerOrder = () => {
     <EditorCustomerOrder
       buttonLabel='Add'
       loading={false}
-      onSubmit={(values) => console.log(values)}
+      onSubmit={() => { /* TODO: implement submit */ }}
     />
   );
 };

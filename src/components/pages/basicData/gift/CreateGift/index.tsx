@@ -40,7 +40,6 @@ export default function CreateMarketPage() {
           enqueueSnackbar('Create Regional market success!', { variant: 'success' });
         })
         .catch((error) => {
-          console.log('Error response:', error.response);
           if (isArray(error.response.data.message)) {
             error.response.data.message.forEach((item: string) => {
               enqueueSnackbar(item, {

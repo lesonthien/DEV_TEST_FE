@@ -21,11 +21,12 @@ const expirationTime = new Date(time);
 
 export const withSession = (handler: NextIronHandler) =>
   withIronSession(handler, {
-    password: process.env.NEXT_PUBLIC_SESSION_PASSWORD_KEY || 'PASS_TEST_PRODUCTION_KEY_SESSION',
+    password: process.env.SESSION_PASSWORD_KEY || '',
     cookieName: COOKIE_TOKEN_NAME,
     cookieOptions: {
-      // secure: process.env.NODE_ENV === 'production',
-      secure: false,
+      secure: process.env.NODE_ENV === 'production',
+      httpOnly: true,
+      sameSite: 'strict' as const,
       expires: expirationTime,
     },
   });
