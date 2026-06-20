@@ -1,34 +1,17 @@
-import { useQuery } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createListFetcher, ListRequest, useListQuery } from 'src/services/shared';
 import { Country } from 'src/types/basicData/country';
-import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 
-export type Request = PagingDataRequest & {};
+export type Request = ListRequest;
 
 export type Response = {
-  data: PagingDataResponse<Country>;
+  data: import('src/types/paging').PagingDataResponse<Country>;
 };
 
-export function getCountryDetail(request: Request): Promise<Response> {
-  return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
-    params: {
-      url: endpoints.BASIC_DATA_GET_LIST_COUNTRY,
-      ...request,
-    },
-  });
-}
+export const getCountryDetail = createListFetcher<Country>(endpoints.BASIC_DATA_GET_LIST_COUNTRY);
 
 const useListCountry = (request: Request) => {
-  const { data, ...others } = useQuery({
-    queryKey: [endpoints.BASIC_DATA_GET_LIST_COUNTRY, request],
-    queryFn: () => getCountryDetail(request),
-  });
-  return {
-    data: data?.data.rows || [],
-    total: data?.data.total || 0,
-    ...others,
-  };
+  return useListQuery<Country>(endpoints.BASIC_DATA_GET_LIST_COUNTRY, request);
 };
 
 export default useListCountry;

@@ -1,5 +1,4 @@
 import { Box, Paper, Typography } from '@mui/material';
-import { isArray } from 'lodash';
 import useTranslation from 'next-translate/useTranslation';
 import { useRouter } from 'next/router';
 import { useCallback } from 'react';
@@ -11,6 +10,7 @@ import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 import useCreateMarket from 'src/services//basicData/market/createMarket';
+import { handleMutationError } from 'src/services/shared';
 
 import { CreateMarketFormRequest } from './types';
 import { validation } from './validation';
@@ -36,22 +36,11 @@ export default function CreateMarketPage() {
         userUpdate: values.userUpdate,
         timeUpdate: values.timeUpdate,
       })
-        .then((res) => {
+        .then(() => {
           enqueueSnackbar('Create Regional market success!', { variant: 'success' });
         })
         .catch((error) => {
-          console.log('Error response:', error.response);
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
-              enqueueSnackbar(item, {
-                variant: 'error',
-              });
-            });
-            return;
-          }
-          enqueueSnackbar('Create Regional market failed!', {
-            variant: 'error',
-          });
+          handleMutationError(error, enqueueSnackbar, 'Create Regional market failed!');
         });
     },
     [enqueueSnackbar, mutateAsync],

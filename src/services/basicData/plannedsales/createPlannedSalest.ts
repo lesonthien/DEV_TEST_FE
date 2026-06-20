@@ -1,6 +1,5 @@
-import { useMutation } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createMutationFetcher, useCreateMutation } from 'src/services/shared';
 
 export type RequestCreatePlannedSales = {
   factNo: string;
@@ -10,22 +9,15 @@ export type RequestCreatePlannedSales = {
 };
 
 export type ResponseCreatePlannedSales = {
-  data: {};
+  data: Record<string, unknown>;
 };
 
-export function createPlannedSales(
-  request: RequestCreatePlannedSales,
-): Promise<ResponseCreatePlannedSales> {
-  return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: endpoints.BASIC_DATA_CREATE_PLANNED_SALES,
-    ...request,
-  });
-}
+export const createPlannedSales = createMutationFetcher<RequestCreatePlannedSales>(
+  endpoints.BASIC_DATA_CREATE_PLANNED_SALES,
+);
 
 const useCreatePlannedSales = () => {
-  return useMutation({
-    mutationFn: createPlannedSales,
-  });
+  return useCreateMutation<RequestCreatePlannedSales>(endpoints.BASIC_DATA_CREATE_PLANNED_SALES);
 };
 
 export default useCreatePlannedSales;

@@ -1,10 +1,10 @@
-import { isArray } from 'lodash';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect } from 'react';
 import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { Routes } from 'src/constants/route';
 import { useLayoutAPI } from 'src/context/layoutContext/provider';
 import useUpdateBank from 'src/services/basicData/bank/updateBank';
+import { handleMutationError } from 'src/services/shared';
 import { Bank } from 'src/types/basicData/bank';
 
 import EditorBankForm from '../components/EditorBankForm';
@@ -36,17 +36,7 @@ export default function UpdateBankPage({ data }: { data: Bank }) {
           enqueueSnackbar('Update bank success!', { variant: 'success' });
         })
         .catch((error) => {
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
-              enqueueSnackbar(item, {
-                variant: 'error',
-              });
-            });
-            return;
-          }
-          enqueueSnackbar('Update bank failed!', {
-            variant: 'error',
-          });
+          handleMutationError(error, enqueueSnackbar, 'Update bank failed!');
         });
     },
     [enqueueSnackbar, mutateAsync, router],

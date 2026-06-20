@@ -1,37 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
-import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
+import { createListFetcher, ListRequest, useListQuery } from 'src/services/shared';
 import { ScreenRecord } from 'src/types/systemSettings/screen';
 
-export type Request = PagingDataRequest & {
+export type Request = ListRequest & {
   anceObj?: string;
 };
 
 export type Response = {
-  data: PagingDataResponse<ScreenRecord>;
+  data: import('src/types/paging').PagingDataResponse<ScreenRecord>;
 };
 
-export function getListScreen(request: Request): Promise<Response> {
-  return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
-    params: {
-      url: endpoints.SYSTEM_SETTINGS_GET_LIST_SCREEN,
-      ...request,
-    },
-  });
-}
+export const getListScreen = createListFetcher<ScreenRecord>(endpoints.SYSTEM_SETTINGS_GET_LIST_SCREEN);
 
 const useListScreen = (request: Request) => {
-  const { data, ...others } = useQuery({
-    queryKey: [endpoints.SYSTEM_SETTINGS_GET_LIST_SCREEN, request],
-    queryFn: () => getListScreen(request),
-  });
-
-  return {
-    data: data?.data.rows || [],
-    total: data?.data.total || 0,
-    ...others,
-  };
+  return useListQuery<ScreenRecord>(endpoints.SYSTEM_SETTINGS_GET_LIST_SCREEN, request);
 };
 
 export default useListScreen;

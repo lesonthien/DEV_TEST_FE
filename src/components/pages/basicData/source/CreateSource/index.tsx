@@ -1,5 +1,4 @@
 import { Box, Paper, Typography } from '@mui/material';
-import { isArray } from 'lodash';
 import useTranslation from 'next-translate/useTranslation';
 import { useRouter } from 'next/router';
 import { useCallback } from 'react';
@@ -11,6 +10,7 @@ import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 import useCreateCustomerSource from 'src/services/basicData/customerSource/createCustomerSource';
+import { handleMutationError } from 'src/services/shared';
 
 import { CreateSourceFormRequest } from './types';
 import { validation } from './validation';
@@ -37,22 +37,11 @@ export default function CreateCustomerSourcePage() {
         userUpdate: values.userUpdate,
         timeUpdate: values.timeUpdate,
       })
-        .then((res) => {
-          enqueueSnackbar('Create dept success!', { variant: 'success' });
+        .then(() => {
+          enqueueSnackbar('Create customer source success!', { variant: 'success' });
         })
         .catch((error) => {
-          console.log('Error response:', error.response);
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
-              enqueueSnackbar(item, {
-                variant: 'error',
-              });
-            });
-            return;
-          }
-          enqueueSnackbar('Create dept failed!', {
-            variant: 'error',
-          });
+          handleMutationError(error, enqueueSnackbar, 'Create customer source failed!');
         });
     },
     [enqueueSnackbar, mutateAsync],

@@ -1,34 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createListFetcher, ListRequest, useListQuery } from 'src/services/shared';
 import { CustomerSource } from 'src/types/customer';
-import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
 
-export type Request = PagingDataRequest & {};
+export type Request = ListRequest;
 
 export type Response = {
-  data: PagingDataResponse<CustomerSource>;
+  data: import('src/types/paging').PagingDataResponse<CustomerSource>;
 };
 
-export function getListCustomerSource(request: Request): Promise<Response> {
-  return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
-    params: {
-      url: endpoints.BASIC_DATA_GET_LIST_CUSTOMER_SOURCE,
-      ...request,
-    },
-  });
-}
+export const getListCustomerSource = createListFetcher<CustomerSource>(
+  endpoints.BASIC_DATA_GET_LIST_CUSTOMER_SOURCE,
+);
 
 const useListCustomerSource = (request: Request) => {
-  const { data, ...others } = useQuery({
-    queryKey: [endpoints.BASIC_DATA_GET_LIST_CUSTOMER_SOURCE, request],
-    queryFn: () => getListCustomerSource(request),
-  });
-  return {
-    ...others,
-    data: data?.data.rows || [],
-    total: data?.data.total || 0,
-  };
+  return useListQuery<CustomerSource>(endpoints.BASIC_DATA_GET_LIST_CUSTOMER_SOURCE, request);
 };
 
 export default useListCustomerSource;

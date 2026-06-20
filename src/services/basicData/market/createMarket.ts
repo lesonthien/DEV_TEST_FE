@@ -1,6 +1,5 @@
-import { useMutation } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createMutationFetcher, useCreateMutation } from 'src/services/shared';
 
 export type RequestCreateMarket = {
   factNo: string;
@@ -12,20 +11,13 @@ export type RequestCreateMarket = {
 };
 
 export type ResponseCreateMarket = {
-  data: {};
+  data: Record<string, unknown>;
 };
 
-export function createMarket(request: RequestCreateMarket): Promise<ResponseCreateMarket> {
-  return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: endpoints.BASIC_DATA_CREATE_MARKET,
-    ...request,
-  });
-}
+export const createMarket = createMutationFetcher<RequestCreateMarket>(endpoints.BASIC_DATA_CREATE_MARKET);
 
 const useCreateMarket = () => {
-  return useMutation({
-    mutationFn: createMarket,
-  });
+  return useCreateMutation<RequestCreateMarket>(endpoints.BASIC_DATA_CREATE_MARKET);
 };
 
 export default useCreateMarket;

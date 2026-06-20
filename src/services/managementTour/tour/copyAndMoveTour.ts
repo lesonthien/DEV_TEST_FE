@@ -1,6 +1,5 @@
-import { useMutation } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createMutationFetcher, useCreateMutation } from 'src/services/shared';
 
 export enum TourAction {
   COPY = 1,
@@ -15,20 +14,13 @@ export type Request = {
 };
 export type Response = {
   status: number;
-  data: any;
+  data: unknown;
 };
 
-export function copyAndMoveTour(request: Request): Promise<Response> {
-  return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: endpoints.MANAGEMENT_TOUR_COPY_MOVE_TOUR,
-    ...request,
-  });
-}
+export const copyAndMoveTour = createMutationFetcher<Request>(endpoints.MANAGEMENT_TOUR_COPY_MOVE_TOUR);
 
 const useCopyAndMoveTour = () => {
-  return useMutation({
-    mutationFn: copyAndMoveTour,
-  });
+  return useCreateMutation<Request>(endpoints.MANAGEMENT_TOUR_COPY_MOVE_TOUR);
 };
 
 export default useCopyAndMoveTour;
