@@ -1,6 +1,6 @@
-import { useMutation } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createMutationFetcher, useCreateMutation } from 'src/services/shared';
+
 export type RequestCreateDept = {
   id: string;
   deptName: string;
@@ -14,20 +14,13 @@ export type RequestCreateDept = {
 };
 
 export type ResponseCreateDept = {
-  data: {};
+  data: Record<string, unknown>;
 };
 
-export function createDept(request: RequestCreateDept): Promise<ResponseCreateDept> {
-  return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: endpoints.BASIC_DATA_CREATE_DEPT,
-    ...request,
-  });
-}
+export const createDept = createMutationFetcher<RequestCreateDept>(endpoints.BASIC_DATA_CREATE_DEPT);
 
 const useCreateDept = () => {
-  return useMutation({
-    mutationFn: createDept,
-  });
+  return useCreateMutation<RequestCreateDept>(endpoints.BASIC_DATA_CREATE_DEPT);
 };
 
 export default useCreateDept;

@@ -1,6 +1,5 @@
-import { useMutation } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createMutationFetcher, useCreateMutation } from 'src/services/shared';
 
 export type RequestCreateScreen = {
   id: string;
@@ -10,20 +9,13 @@ export type RequestCreateScreen = {
 };
 
 export type ResponseCreateScreen = {
-  data: {};
+  data: Record<string, unknown>;
 };
 
-export function createScreen(request: RequestCreateScreen): Promise<ResponseCreateScreen> {
-  return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: endpoints.SYSTEM_SETTINGS_CREATE_SCREEN,
-    ...request,
-  });
-}
+export const createScreen = createMutationFetcher<RequestCreateScreen>(endpoints.SYSTEM_SETTINGS_CREATE_SCREEN);
 
 const useCreateScreen = () => {
-  return useMutation({
-    mutationFn: createScreen,
-  });
+  return useCreateMutation<RequestCreateScreen>(endpoints.SYSTEM_SETTINGS_CREATE_SCREEN);
 };
 
 export default useCreateScreen;

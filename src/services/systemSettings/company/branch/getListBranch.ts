@@ -1,37 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
-import { PagingDataRequest, PagingDataResponse } from 'src/types/paging';
+import { createListFetcher, ListRequest, useListQuery } from 'src/services/shared';
 import { Branch } from 'src/types/systemSettings/company';
 
-export type GetListRequest = PagingDataRequest & {
+export type GetListRequest = ListRequest & {
   factNo?: string;
 };
 
 export type GetListResponse = {
-  data: PagingDataResponse<Branch>;
+  data: import('src/types/paging').PagingDataResponse<Branch>;
 };
 
-export function getListBranch(request: GetListRequest): Promise<GetListResponse> {
-  return internalApiInstance.get(endpoints.LOCAL_API_PREFIX_AUTH, {
-    params: {
-      url: endpoints.SYSTEM_SETTINGS_GET_LIST_COMPANY_BRANCH,
-      ...request,
-    },
-  });
-}
+export const getListBranch = createListFetcher<Branch>(endpoints.SYSTEM_SETTINGS_GET_LIST_COMPANY_BRANCH);
 
 const useListBranch = (request: GetListRequest) => {
-  const { data, ...others } = useQuery({
-    queryKey: [endpoints.SYSTEM_SETTINGS_GET_LIST_COMPANY_BRANCH, request],
-    queryFn: () => getListBranch(request),
-  });
-
-  return {
-    data: data?.data.rows || [],
-    total: data?.data.total || 0,
-    ...others,
-  };
+  return useListQuery<Branch>(endpoints.SYSTEM_SETTINGS_GET_LIST_COMPANY_BRANCH, request);
 };
 
 export default useListBranch;

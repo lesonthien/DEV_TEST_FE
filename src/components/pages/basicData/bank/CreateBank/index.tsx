@@ -1,9 +1,9 @@
-import { isArray } from 'lodash';
 import { useRouter } from 'next/router';
 import { useCallback } from 'react';
 import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { Routes } from 'src/constants/route';
 import useCreateBank from 'src/services//basicData/bank/createBank';
+import { handleMutationError } from 'src/services/shared';
 
 import EditorBankForm from '../components/EditorBankForm';
 import { EditorBankFormRequest } from '../components/EditorBankForm/types';
@@ -26,17 +26,7 @@ export default function CreateBankPage() {
           enqueueSnackbar('Create bank success!', { variant: 'success' });
         })
         .catch((error) => {
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
-              enqueueSnackbar(item, {
-                variant: 'error',
-              });
-            });
-            return;
-          }
-          enqueueSnackbar('Create dept failed!', {
-            variant: 'error',
-          });
+          handleMutationError(error, enqueueSnackbar, 'Create bank failed!');
         });
     },
     [enqueueSnackbar, mutateAsync, router],

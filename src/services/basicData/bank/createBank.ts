@@ -1,6 +1,5 @@
-import { useMutation } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createMutationFetcher, useCreateMutation } from 'src/services/shared';
 
 export type RequestCreateBank = {
   id: string;
@@ -10,20 +9,13 @@ export type RequestCreateBank = {
 };
 
 export type ResponseCreateBank = {
-  data: {};
+  data: Record<string, unknown>;
 };
 
-export function createBank(request: RequestCreateBank): Promise<ResponseCreateBank> {
-  return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: endpoints.BASIC_DATA_CREATE_BANK,
-    ...request,
-  });
-}
+export const createBank = createMutationFetcher<RequestCreateBank>(endpoints.BASIC_DATA_CREATE_BANK);
 
 const useCreateBank = () => {
-  return useMutation({
-    mutationFn: createBank,
-  });
+  return useCreateMutation<RequestCreateBank>(endpoints.BASIC_DATA_CREATE_BANK);
 };
 
 export default useCreateBank;

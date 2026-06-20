@@ -1,5 +1,4 @@
 import { Box, Paper, Typography } from '@mui/material';
-import { isArray } from 'lodash';
 import useTranslation from 'next-translate/useTranslation';
 import { useRouter } from 'next/router';
 import { useCallback } from 'react';
@@ -11,6 +10,7 @@ import useSnackbar from 'src/components/material/Snackbar/useSnackbar';
 import { SPACING } from 'src/constants/grid';
 import useYupValidationResolver from 'src/helpers/useYupValidationResolver';
 import useCreatePlannedSales from 'src/services/basicData/plannedsales/createPlannedSalest';
+import { handleMutationError } from 'src/services/shared';
 
 import { CreatePlannedSalesFormRequest } from './types';
 import { validation } from './validation';
@@ -34,22 +34,11 @@ export default function CreatePlannedPage() {
         month: values.month,
         planSale: values.planSale,
       })
-        .then((res) => {
-          enqueueSnackbar('Create dept success!', { variant: 'success' });
+        .then(() => {
+          enqueueSnackbar('Create planned sales success!', { variant: 'success' });
         })
         .catch((error) => {
-          console.log('Error response:', error.response);
-          if (isArray(error.response.data.message)) {
-            error.response.data.message.forEach((item: string) => {
-              enqueueSnackbar(item, {
-                variant: 'error',
-              });
-            });
-            return;
-          }
-          enqueueSnackbar('Create dept failed!', {
-            variant: 'error',
-          });
+          handleMutationError(error, enqueueSnackbar, 'Create planned sales failed!');
         });
     },
     [enqueueSnackbar, mutateAsync],

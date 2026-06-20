@@ -1,7 +1,6 @@
-import { useMutation } from '@tanstack/react-query';
-import { formatString } from 'src/libs/utils';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { useUpdateMutation } from 'src/services/shared';
+
 export type RequestCreateCountry = {
   id: string;
   vietNamName: string;
@@ -12,19 +11,11 @@ export type RequestCreateCountry = {
 };
 
 export type ResponseCreateCountry = {
-  data: {};
+  data: Record<string, unknown>;
 };
-
-export function updateCountry(request: RequestCreateCountry): Promise<ResponseCreateCountry> {
-  return internalApiInstance.patch(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: formatString(endpoints.BASIC_DATA_UPDATE_COUNTRY, { id: request.id }),
-    ...request,
-  });
-}
 
 const useUpdateCountry = () => {
-  return useMutation({
-    mutationFn: updateCountry,
-  });
+  return useUpdateMutation<RequestCreateCountry>(endpoints.BASIC_DATA_UPDATE_COUNTRY);
 };
+
 export default useUpdateCountry;

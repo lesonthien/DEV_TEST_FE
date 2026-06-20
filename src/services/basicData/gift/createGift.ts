@@ -1,6 +1,5 @@
-import { useMutation } from '@tanstack/react-query';
-import { internalApiInstance } from 'src/providers/authProvider';
 import endpoints from 'src/services/endpoints';
+import { createMutationFetcher, useCreateMutation } from 'src/services/shared';
 
 export type RequestCreateGift = {
   factNo: string;
@@ -12,20 +11,13 @@ export type RequestCreateGift = {
 };
 
 export type ResponseCreateGift = {
-  data: {};
+  data: Record<string, unknown>;
 };
 
-export function createGift(request: RequestCreateGift): Promise<ResponseCreateGift> {
-  return internalApiInstance.post(endpoints.LOCAL_API_PREFIX_AUTH, {
-    url: endpoints.BASIC_DATA_CREATE_GIFT,
-    ...request,
-  });
-}
+export const createGift = createMutationFetcher<RequestCreateGift>(endpoints.BASIC_DATA_CREATE_GIFT);
 
 const useCreateGift = () => {
-  return useMutation({
-    mutationFn: createGift,
-  });
+  return useCreateMutation<RequestCreateGift>(endpoints.BASIC_DATA_CREATE_GIFT);
 };
 
 export default useCreateGift;
