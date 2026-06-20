@@ -14,6 +14,8 @@
     "build:dev": "NODE_ENV=development next build",
     "build:staging": "NODE_ENV=staging next build",
     "build:prod": "set NODE_ENV=production && next build",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
     "prepare": "husky install"
   },
   "dependencies": {
@@ -63,6 +65,10 @@
     "yup": "^1.1.1"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^30.0.0",
     "@types/js-cookie": "^3.0.3",
     "@types/lodash": "^4.14.194",
     "@types/react": "^18.2.0",
@@ -75,8 +81,12 @@
     "eslint-plugin-prettier": "^5.2.3",
     "eslint-plugin-sonarjs": "^3.0.1",
     "husky": "^8.0.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1",
     "lint-staged": "^13.2.2",
     "next-translate-plugin": "^2.0.5",
+    "ts-jest": "^29.4.11",
     "typescript": "^5.0.4"
   },
   "husky": {
